@@ -186,9 +186,7 @@ internal sealed class MainMenu : Form
         var candidate = new Simulation(content); candidate.Load(dialog.FileName);
         if (candidate.State.CustomMissionName.Length == 0) throw new ArgumentException("请选择关卡编辑器保存的自定义关卡。");
         if (!ShowAward()) return;
-        var career = game.State.Career;
-        game.Load(dialog.FileName); game.State.Career = career;
-        game.State.CustomMissionSourcePath = Path.GetFullPath(dialog.FileName);
+        game.StartCustomMission(dialog.FileName);
         OpenBattle();
     }
     private void RestartFailedVoyage()

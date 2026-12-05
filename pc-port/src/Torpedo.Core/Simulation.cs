@@ -574,7 +574,9 @@ public sealed partial class Simulation
         File.WriteAllText(temp, JsonSerializer.Serialize(State, new JsonSerializerOptions { WriteIndented = true }));
         File.Move(temp, path, true);
     }
-    public void Load(string path)
+    public void Load(string path) => Load(path, restoreBoatIdentity: true);
+
+    private void Load(string path, bool restoreBoatIdentity)
     {
         var next = JsonSerializer.Deserialize<GameState>(File.ReadAllText(path)) ?? throw new InvalidDataException("空存档。");
         if (next.CustomMap != null && (string.IsNullOrWhiteSpace(next.CustomMissionName) || next.MissionIndex != 0))
@@ -668,7 +670,9 @@ public sealed partial class Simulation
         }
         next.Version = 4; Map = restoredMap;
         if (next.Career.Medals.All(n => n >= 3)) next.Career.MedalLimitUnlocked = true;
-        State = next; EnsureImplicitRadioEvents(); RestoreBoatIdentity(); MaintainInfiniteAmmunition(); Tell("已读取航行存档。");
+        State = next; EnsureImplicitRadioEvents();
+        if (restoreBoatIdentity) RestoreBoatIdentity();
+        MaintainInfiniteAmmunition(); Tell("已读取航行存档。");
         if (!rebuildLegacyEvents && State.CustomMissionName.Length == 0 && !State.LegacyCarrierRepairApplied) RestoreOverwrittenCarrier();
         State.LegacyCarrierRepairApplied = true;
         FixRexDepartureRegion();

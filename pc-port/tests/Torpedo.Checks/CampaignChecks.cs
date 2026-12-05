@@ -267,6 +267,19 @@ internal static class CampaignChecks
         game.Start(0, false);
         if (game.State.RegionalHunt != null || game.Map.IsCustom || game.Player.Position != original.Player.Position)
             throw new Exception("区域关卡影响了原版自由猎杀");
+        game.SelectBoatProfile("original-2");
+        game.Execute(new(CommandKind.SetAimMode, 1));
+        game.State.GodMode = true;
+        game.State.NavigationMode = NavigationMode.Target;
+        game.Player.Health = 1;
+        var parameters = game.State.Submarine;
+        game.StartCustomMission(path);
+        if (game.State.RegionalHunt == null || game.Player.Position != Offset(original.Player.Position) ||
+            game.Player.Type != 2 || game.State.BoatId != "original-2" || game.Boats.SelectedId != "original-2" ||
+            game.State.Submarine != parameters || game.Player.Health != parameters.MaximumHealth ||
+            !game.State.Realistic || !game.State.GodMode || game.State.NavigationMode != NavigationMode.Target ||
+            game.State.Ammunition != game.FrontCapacity || game.State.RearAmmunition != game.RearCapacity)
+            throw new Exception("打开自定义关卡没有保留当前潜艇、操控或作弊设置");
         Console.WriteLine("PASS: 区域自由猎杀的原版坐标、原事件及航线、扩展港口和全图增援。");
     }
 }
