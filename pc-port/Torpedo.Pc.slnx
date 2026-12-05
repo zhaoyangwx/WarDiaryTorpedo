@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Torpedo.Core/Torpedo.Core.csproj" />
+    <Project Path="src/Torpedo.Desktop/Torpedo.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Torpedo.Checks/Torpedo.Checks.csproj" />
+  </Folder>
+</Solution>

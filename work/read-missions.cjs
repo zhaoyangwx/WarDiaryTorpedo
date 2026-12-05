@@ -1,0 +1,6 @@
+const fs=require('fs');let b=fs.readFileSync('pc-port/content/original/h'),p=0; const i=()=>{let v=b.readInt32BE(p);p+=4;return v},s=()=>{let n=b.readUInt16BE(p);p+=2;let v=b.subarray(p,p+n).toString();p+=n;return v};let files=[];for(let n=0;n<48;n++)files.push({offset:i(),name:s(),len:i()});
+for(const name of ['Mission 7','Mission 12']){b=fs.readFileSync('pc-port/content/original/'+name);p=2;const u=()=>b[p++],sb=()=>{let n=u();return n>127?n-256:n};let nr=u();for(let j=0;j<nr;j++){let n=u();p+=2*n};let ns=u(),ships=[];for(let j=0;j<ns;j++){let x=u()*12,y=u()*12,type=u(),goal=u(),event=sb(),hidden=u(),hp=u(),formation=u(),heading=u(),route=sb();if(route>=0)p+=2;ships.push({j,x,y,type,goal,event,hidden,hp})};let ne=u(),events=[];for(let j=0;j<ne;j++){let x=u()*12,y=u()*12,active=u(),flags=u(),type=u(),shape=u();let wh=[];if(shape===0)wh=[u()*12];else wh=[u()*12,u()*12];let links=[];for(let z=0;z<3;z++){let n=u(),l=[];while(n--)l.push(u());links.push(l)}let args=[];let counts={9:1,16:1,1:1,7:1,14:1,13:1,4:1,5:3,6:3,10:2};if(type===2){let kind=u();args.push(kind);if(kind===1||kind===3)args.push(u());else if(kind===2)args.push(u(),u());args.push(u())}else for(let k=0;k<(counts[type]||0);k++)args.push(u());events.push({j,x,y,active,flags,type,shape,wh,links,args})}console.log(name,JSON.stringify({ships,events}));}
+
+
+
+

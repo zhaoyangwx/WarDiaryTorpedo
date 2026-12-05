@@ -1,0 +1,1618 @@
+{
+  "Version": 4,
+  "MissionIndex": 0,
+  "CustomMissionName": "航母群·无尽海战",
+  "CustomBriefing": "自定义自由海战：开局 8 支航母编队，共 56 艘敌舰（16 航母、16 巡洋舰、24 驱逐舰）。\n每 45 秒尝试补充 1 支编队，每支 2 航母、2 巡洋舰、3 驱逐舰；存活敌舰上限 112 艘，达到上限后等待空位，出入口被占用时延后重试。\n8 条开阔海域巡逻航线轮换刷新，无总波数限制，已有敌舰不会因距离远而消失。\n在水面接敌时，航母仍按原逻辑出动战机。西侧 (360,1080) 是补给点，可补满鱼雷。抵达地图西侧边界可返航结算。\n潜艇参数及作弊开关沿用生成关卡时的本机设置；可在战斗数据编辑器继续调整。",
+  "CustomObjectiveText": "自由猎杀航母编队；无限增援，西侧补给点补满鱼雷，地图西边界可返航。",
+  "CustomRoutes": {
+    "0": [
+      [
+        {
+          "X": 528,
+          "Y": 600
+        },
+        {
+          "X": 528,
+          "Y": 672
+        },
+        {
+          "X": 432,
+          "Y": 672
+        },
+        {
+          "X": 432,
+          "Y": 528
+        },
+        {
+          "X": 528,
+          "Y": 528
+        }
+      ],
+      [
+        {
+          "X": 768,
+          "Y": 600
+        },
+        {
+          "X": 768,
+          "Y": 672
+        },
+        {
+          "X": 672,
+          "Y": 672
+        },
+        {
+          "X": 672,
+          "Y": 528
+        },
+        {
+          "X": 768,
+          "Y": 528
+        }
+      ],
+      [
+        {
+          "X": 528,
+          "Y": 900
+        },
+        {
+          "X": 528,
+          "Y": 972
+        },
+        {
+          "X": 432,
+          "Y": 972
+        },
+        {
+          "X": 432,
+          "Y": 828
+        },
+        {
+          "X": 528,
+          "Y": 828
+        }
+      ],
+      [
+        {
+          "X": 768,
+          "Y": 900
+        },
+        {
+          "X": 768,
+          "Y": 972
+        },
+        {
+          "X": 672,
+          "Y": 972
+        },
+        {
+          "X": 672,
+          "Y": 828
+        },
+        {
+          "X": 768,
+          "Y": 828
+        }
+      ],
+      [
+        {
+          "X": 528,
+          "Y": 1200
+        },
+        {
+          "X": 528,
+          "Y": 1272
+        },
+        {
+          "X": 432,
+          "Y": 1272
+        },
+        {
+          "X": 432,
+          "Y": 1128
+        },
+        {
+          "X": 528,
+          "Y": 1128
+        }
+      ],
+      [
+        {
+          "X": 768,
+          "Y": 1200
+        },
+        {
+          "X": 768,
+          "Y": 1272
+        },
+        {
+          "X": 672,
+          "Y": 1272
+        },
+        {
+          "X": 672,
+          "Y": 1128
+        },
+        {
+          "X": 768,
+          "Y": 1128
+        }
+      ],
+      [
+        {
+          "X": 528,
+          "Y": 1500
+        },
+        {
+          "X": 528,
+          "Y": 1572
+        },
+        {
+          "X": 432,
+          "Y": 1572
+        },
+        {
+          "X": 432,
+          "Y": 1428
+        },
+        {
+          "X": 528,
+          "Y": 1428
+        }
+      ],
+      [
+        {
+          "X": 768,
+          "Y": 1500
+        },
+        {
+          "X": 768,
+          "Y": 1572
+        },
+        {
+          "X": 672,
+          "Y": 1572
+        },
+        {
+          "X": 672,
+          "Y": 1428
+        },
+        {
+          "X": 768,
+          "Y": 1428
+        }
+      ]
+    ]
+  },
+  "CustomFleetWaves": {
+    "Enabled": true,
+    "Interval": 45,
+    "Remaining": 45,
+    "MaxActiveShips": 112,
+    "Carriers": 2,
+    "Cruisers": 2,
+    "Destroyers": 3,
+    "RouteSource": 0,
+    "Routes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "NextRoute": 0,
+    "SpawnedGroups": 8
+  },
+  "Vessels": [
+    {
+      "Id": 0,
+      "Type": 2,
+      "Position": {
+        "X": 600,
+        "Y": 1080
+      },
+      "Heading": 90,
+      "Health": 99,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Behavior": 0
+    },
+    {
+      "Id": 100,
+      "Type": 5,
+      "Position": {
+        "X": 528,
+        "Y": 600
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": 0,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 2,
+      "Dynamic": true,
+      "Waypoint": 1,
+      "RouteFlags": 1,
+      "Formation": 1,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": -1
+    },
+    {
+      "Id": 101,
+      "Type": 5,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 540.0138888888888
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 6,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 100
+    },
+    {
+      "Id": 102,
+      "Type": 4,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 540.8888888888888
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 7,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 100
+    },
+    {
+      "Id": 103,
+      "Type": 4,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 505.11111111111114
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 10,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 100
+    },
+    {
+      "Id": 104,
+      "Type": 3,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 505.98611111111114
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 11,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 100
+    },
+    {
+      "Id": 105,
+      "Type": 3,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 470.20833333333337
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 14,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 100
+    },
+    {
+      "Id": 106,
+      "Type": 3,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 471.08333333333337
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 15,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 100
+    },
+    {
+      "Id": 107,
+      "Type": 5,
+      "Position": {
+        "X": 768,
+        "Y": 600
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": 1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 2,
+      "Dynamic": true,
+      "Waypoint": 1,
+      "RouteFlags": 1,
+      "Formation": 1,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": -1
+    },
+    {
+      "Id": 108,
+      "Type": 5,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 540.0138888888888
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 6,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 107
+    },
+    {
+      "Id": 109,
+      "Type": 4,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 540.8888888888888
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 7,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 107
+    },
+    {
+      "Id": 110,
+      "Type": 4,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 505.11111111111114
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 10,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 107
+    },
+    {
+      "Id": 111,
+      "Type": 3,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 505.98611111111114
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 11,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 107
+    },
+    {
+      "Id": 112,
+      "Type": 3,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 470.20833333333337
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 14,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 107
+    },
+    {
+      "Id": 113,
+      "Type": 3,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 471.08333333333337
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 15,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 107
+    },
+    {
+      "Id": 114,
+      "Type": 5,
+      "Position": {
+        "X": 528,
+        "Y": 900
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": 2,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 2,
+      "Dynamic": true,
+      "Waypoint": 1,
+      "RouteFlags": 1,
+      "Formation": 1,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": -1
+    },
+    {
+      "Id": 115,
+      "Type": 5,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 840.0138888888888
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 6,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 114
+    },
+    {
+      "Id": 116,
+      "Type": 4,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 840.8888888888888
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 7,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 114
+    },
+    {
+      "Id": 117,
+      "Type": 4,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 805.1111111111111
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 10,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 114
+    },
+    {
+      "Id": 118,
+      "Type": 3,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 805.9861111111111
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 11,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 114
+    },
+    {
+      "Id": 119,
+      "Type": 3,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 770.2083333333333
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 14,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 114
+    },
+    {
+      "Id": 120,
+      "Type": 3,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 771.0833333333333
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 15,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 114
+    },
+    {
+      "Id": 121,
+      "Type": 5,
+      "Position": {
+        "X": 768,
+        "Y": 900
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": 3,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 2,
+      "Dynamic": true,
+      "Waypoint": 1,
+      "RouteFlags": 1,
+      "Formation": 1,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": -1
+    },
+    {
+      "Id": 122,
+      "Type": 5,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 840.0138888888888
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 6,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 121
+    },
+    {
+      "Id": 123,
+      "Type": 4,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 840.8888888888888
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 7,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 121
+    },
+    {
+      "Id": 124,
+      "Type": 4,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 805.1111111111111
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 10,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 121
+    },
+    {
+      "Id": 125,
+      "Type": 3,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 805.9861111111111
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 11,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 121
+    },
+    {
+      "Id": 126,
+      "Type": 3,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 770.2083333333333
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 14,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 121
+    },
+    {
+      "Id": 127,
+      "Type": 3,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 771.0833333333333
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 15,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 121
+    },
+    {
+      "Id": 128,
+      "Type": 5,
+      "Position": {
+        "X": 528,
+        "Y": 1200
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": 4,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 2,
+      "Dynamic": true,
+      "Waypoint": 1,
+      "RouteFlags": 1,
+      "Formation": 1,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": -1
+    },
+    {
+      "Id": 129,
+      "Type": 5,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 1140.013888888889
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 6,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 128
+    },
+    {
+      "Id": 130,
+      "Type": 4,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 1140.888888888889
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 7,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 128
+    },
+    {
+      "Id": 131,
+      "Type": 4,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 1105.111111111111
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 10,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 128
+    },
+    {
+      "Id": 132,
+      "Type": 3,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 1105.986111111111
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 11,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 128
+    },
+    {
+      "Id": 133,
+      "Type": 3,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 1070.2083333333335
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 14,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 128
+    },
+    {
+      "Id": 134,
+      "Type": 3,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 1071.0833333333335
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 15,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 128
+    },
+    {
+      "Id": 135,
+      "Type": 5,
+      "Position": {
+        "X": 768,
+        "Y": 1200
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": 5,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 2,
+      "Dynamic": true,
+      "Waypoint": 1,
+      "RouteFlags": 1,
+      "Formation": 1,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": -1
+    },
+    {
+      "Id": 136,
+      "Type": 5,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 1140.013888888889
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 6,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 135
+    },
+    {
+      "Id": 137,
+      "Type": 4,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 1140.888888888889
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 7,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 135
+    },
+    {
+      "Id": 138,
+      "Type": 4,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 1105.111111111111
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 10,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 135
+    },
+    {
+      "Id": 139,
+      "Type": 3,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 1105.986111111111
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 11,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 135
+    },
+    {
+      "Id": 140,
+      "Type": 3,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 1070.2083333333335
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 14,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 135
+    },
+    {
+      "Id": 141,
+      "Type": 3,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 1071.0833333333335
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 15,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 135
+    },
+    {
+      "Id": 142,
+      "Type": 5,
+      "Position": {
+        "X": 528,
+        "Y": 1500
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": 6,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 2,
+      "Dynamic": true,
+      "Waypoint": 1,
+      "RouteFlags": 1,
+      "Formation": 1,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": -1
+    },
+    {
+      "Id": 143,
+      "Type": 5,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 1440.013888888889
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 6,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 142
+    },
+    {
+      "Id": 144,
+      "Type": 4,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 1440.888888888889
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 7,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 142
+    },
+    {
+      "Id": 145,
+      "Type": 4,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 1405.111111111111
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 10,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 142
+    },
+    {
+      "Id": 146,
+      "Type": 3,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 1405.986111111111
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 11,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 142
+    },
+    {
+      "Id": 147,
+      "Type": 3,
+      "Position": {
+        "X": 503.7916666666667,
+        "Y": 1370.2083333333335
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 14,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 142
+    },
+    {
+      "Id": 148,
+      "Type": 3,
+      "Position": {
+        "X": 552.7916666666666,
+        "Y": 1371.0833333333335
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 15,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 142
+    },
+    {
+      "Id": 149,
+      "Type": 5,
+      "Position": {
+        "X": 768,
+        "Y": 1500
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": 7,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 2,
+      "Dynamic": true,
+      "Waypoint": 1,
+      "RouteFlags": 1,
+      "Formation": 1,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": -1
+    },
+    {
+      "Id": 150,
+      "Type": 5,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 1440.013888888889
+      },
+      "Heading": 90,
+      "Health": 30,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 6,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 149
+    },
+    {
+      "Id": 151,
+      "Type": 4,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 1440.888888888889
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 7,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 149
+    },
+    {
+      "Id": 152,
+      "Type": 4,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 1405.111111111111
+      },
+      "Heading": 90,
+      "Health": 10,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 10,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 149
+    },
+    {
+      "Id": 153,
+      "Type": 3,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 1405.986111111111
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 11,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 149
+    },
+    {
+      "Id": 154,
+      "Type": 3,
+      "Position": {
+        "X": 743.7916666666666,
+        "Y": 1370.2083333333335
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 14,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 149
+    },
+    {
+      "Id": 155,
+      "Type": 3,
+      "Position": {
+        "X": 792.7916666666666,
+        "Y": 1371.0833333333335
+      },
+      "Heading": 90,
+      "Health": 2,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 4,
+      "Dynamic": true,
+      "Waypoint": 0,
+      "RouteFlags": 1,
+      "Formation": 15,
+      "FormationCruiseSpeed": 12,
+      "EscortLeaderId": 149
+    }
+  ],
+  "Events": [
+    {
+      "Id": 2,
+      "Enabled": true,
+      "Exists": true,
+      "ShipOffset": 0,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Definition": {
+        "Position": {
+          "X": 0,
+          "Y": 1188
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 0,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 2376,
+        "Links": [
+          [],
+          [],
+          []
+        ],
+        "Parameters": []
+      },
+      "Links": [
+        [],
+        [],
+        []
+      ],
+      "CustomText": ""
+    },
+    {
+      "Id": 3,
+      "Enabled": true,
+      "Exists": true,
+      "ShipOffset": 0,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Definition": {
+        "Position": {
+          "X": 360,
+          "Y": 1080
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 1,
+        "Shape": 0,
+        "Width": 36,
+        "Height": 36,
+        "Links": [
+          [],
+          [],
+          []
+        ],
+        "Parameters": [
+          1
+        ]
+      },
+      "Links": [
+        [],
+        [],
+        []
+      ],
+      "CustomText": ""
+    },
+    {
+      "Id": 4,
+      "Enabled": true,
+      "Exists": true,
+      "ShipOffset": 0,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Definition": {
+        "Position": {
+          "X": 600,
+          "Y": 1080
+        },
+        "Active": true,
+        "Flags": 8,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 12,
+        "Links": [
+          [],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          0,
+          1
+        ]
+      },
+      "Links": [
+        [
+          4
+        ],
+        [],
+        []
+      ],
+      "CustomText": "航母群无尽海战开始！\n开局 56 艘，每 45 秒尝试补充 7 艘。西侧 (360,1080) 可补给；西边界返航。"
+    }
+  ],
+  "Submarine": {
+    "MaximumSpeed": 50,
+    "TurnRate": 120,
+    "MaximumHealth": 99,
+    "Acceleration": 16,
+    "SubmergedSpeedFactor": 0.75,
+    "LaunchInterval": 0.1,
+    "AutomaticTorpedoDamage": 10,
+    "AutomaticTorpedoBonusDamage": 20,
+    "ManualTorpedoDamage": 15,
+    "ManualTorpedoBonusDamage": 20,
+    "AutomaticTorpedoSpeed": 120,
+    "ManualTorpedoSpeed": 120,
+    "AutomaticTorpedoRange": 1200,
+    "ManualTorpedoRange": 1200,
+    "ManualAimRange": 300,
+    "AutomaticAimRange": 1200,
+    "OffscreenMarkerRange": 600,
+    "AutomaticAimAngle": 80,
+    "FrontArc": 80,
+    "RearArc": 80,
+    "ArrivalRadius": 6
+  },
+  "AutomaticTubes": {
+    "Front": 12,
+    "Rear": 9
+  },
+  "ManualTubes": {
+    "Front": 12,
+    "Rear": 9
+  },
+  "Ammunition": 12,
+  "RearAmmunition": 9,
+  "Realistic": false,
+  "NavigationMode": 1,
+  "NoticeMode": 1,
+  "GodMode": true,
+  "BoatId": "custom-1fc7ae6257d34be496cecc179212a478",
+  "BoatName": "黑鱼号",
+  "Depth": 0,
+  "Throttle": 0,
+  "Paused": false,
+  "InBattle": false,
+  "AutoFastForward": false,
+  "MusicEnabled": true,
+  "MusicVolume": 60,
+  "SystemMidi": true,
+  "ReinforcementClock": 0,
+  "RadioTaskClock": 0,
+  "ShowDetectionRanges": false,
+  "ShowEventBoundaries": false
+}

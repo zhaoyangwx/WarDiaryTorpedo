@@ -1,0 +1,160 @@
+using Torpedo.Core;
+
+namespace Torpedo.Desktop;
+
+internal static class Program
+{
+    [STAThread]
+    private static int Main(string[] args)
+    {
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
+        ApplicationConfiguration.Initialize();
+        string root = FindRoot(args);
+        try
+        {
+            string target = Path.Combine(root, "pc-port", "content", "original");
+            LegacyContent.Import(Path.Combine(root, "prototype", "鱼雷战纪.jar"), target);
+            var content = new LegacyContent(target);
+            // Smoke rendering does not need to open an audio device.
+            if (!args.Contains("--smoke"))
+            {
+                try { MidiPlayer.Initialize(content, Path.Combine(AppContext.BaseDirectory, "audio", "TimGM6mb.sf2")); }
+                catch (Exception audioError)
+                {
+                    string audioLog = Path.Combine(root, "pc-port", "outputs", "audio-error.txt");
+                    Directory.CreateDirectory(Path.GetDirectoryName(audioLog)!);
+                    File.WriteAllText(audioLog, audioError.ToString());
+                    MessageBox.Show("音乐初始化失败，将继续无声运行。\n" + audioError.Message, "音频", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            if (args.Contains("--smoke"))
+            {
+                using var form = new MainForm(content, root);
+                // WinForms omits invisible child windows in DrawToBitmap. Create
+                // a real offscreen window so smoke captures exercise their paint.
+                form.StartPosition = FormStartPosition.Manual;
+                form.Location = new Point(-20000, -20000); form.Show();
+                Application.DoEvents();
+                form.RenderSmoke(Path.Combine(root, "pc-port", "outputs", "smoke"));
+                form.Close();
+                using var menu = new MainMenu(content, root) { StartPosition = FormStartPosition.Manual, Location = new Point(-20000, -20000) };
+                menu.Show(); Application.DoEvents(); menu.RenderSmoke(Path.Combine(root, "pc-port", "outputs", "smoke")); menu.Close();
+                var region = new Simulation(content);
+                region.StartRegion(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "regions", "bay-andaman-malacca.dat")), "区域海图检查");
+                region.State.RegionalPlaces = System.Text.Json.JsonSerializer.Deserialize<RegionalPlace[]>(File.ReadAllText(
+                    Path.Combine(AppContext.BaseDirectory, "regions", "bay-andaman-malacca.places.json"))) ?? [];
+                using var regionArt = new OriginalArt(content);
+                using var regionPreview = regionArt.StrategicMap(region, true);
+                regionPreview.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "regional-map.png"));
+                foreach (var (name, placeName) in new[] { ("original-harbour", "墨吉港"), ("expanded-harbour", "Chennai"),
+                    ("singapore", "Singapore"), ("bangkok", "Bangkok"), ("jaffna", "Jaffna"), ("sittwe", "Sittwe") })
+                {
+                    var place = region.State.RegionalPlaces.FirstOrDefault(p => p.Name == placeName && p.TileSprite == 0);
+                    if (place == null) continue;
+                    var position = place.Position;
+                    var bounds = new Rectangle(Math.Clamp((int)position.X - 132, 0, regionArt.Map.Width - 264),
+                        Math.Clamp((int)(position.Y * .75) - 108, 0, regionArt.Map.Height - 216), 264, 216);
+                    using var detail = new Bitmap(bounds.Width * 3, bounds.Height * 3);
+                    using (var graphics = Graphics.FromImage(detail))
+                    {
+                        OriginalArt.Configure(graphics);
+                        graphics.DrawImage(regionArt.Map, new Rectangle(Point.Empty, detail.Size), bounds, GraphicsUnit.Pixel);
+                    }
+                    detail.Save(Path.Combine(root, "pc-port", "outputs", "smoke", $"regional-{name}.png"));
+                }
+                var ports = region.State.RegionalPlaces.Where(p => p.Port && p.TileSprite == 0).ToArray();
+                using var portSheet = new Bitmap(960, ((ports.Length + 3) / 4) * 176);
+                using (var graphics = Graphics.FromImage(portSheet))
+                {
+                    OriginalArt.Configure(graphics);
+                    graphics.Clear(Color.FromArgb(17, 33, 39));
+                    for (int i = 0; i < ports.Length; i++)
+                    {
+                        var port = ports[i];
+                        var tile = region.State.RegionalPlaces.FirstOrDefault(p => p.Name == port.Name && p.TileSprite != 0);
+                        var position = tile == null ? port.Position : new WorldPoint(tile.Position.X + 12, tile.Position.Y + 12);
+                        int left = i % 4 * 240, top = i / 4 * 176;
+                        var bounds = new Rectangle(Math.Clamp((int)position.X - 60, 0, regionArt.Map.Width - 120),
+                            Math.Clamp((int)(position.Y * .75) - 39, 0, regionArt.Map.Height - 78), 120, 78);
+                        graphics.DrawImage(regionArt.Map, new Rectangle(left, top + 20, 240, 156), bounds, GraphicsUnit.Pixel);
+                        TextRenderer.DrawText(graphics, port.Name, SystemFonts.DefaultFont, new Point(left + 4, top + 2), Color.White);
+                    }
+                }
+                portSheet.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "regional-ports.png"));
+                using var shoreWindow = new Form { StartPosition = FormStartPosition.Manual,
+                    Location = new Point(-20000, -20000), ClientSize = new Size(1120, 730) };
+                using var shoreCanvas = new SeaCanvas(region, regionArt) { Dock = DockStyle.Fill };
+                shoreWindow.Controls.Add(shoreCanvas);
+                shoreWindow.Show();
+                Application.DoEvents();
+                shoreCanvas.CenterOn(new(3852, 3432));
+                shoreCanvas.SetWorldZoom(8);
+                if (!shoreCanvas.Follow) throw new InvalidOperationException("放大改变了自动取景状态。");
+                using var shore = new Bitmap(shoreCanvas.Width, shoreCanvas.Height);
+                shoreCanvas.DrawToBitmap(shore, shoreCanvas.ClientRectangle);
+                shore.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "regional-sumatra-8x.png"));
+                shoreCanvas.Follow = false;
+                shoreCanvas.SetWorldZoom(4);
+                if (shoreCanvas.Follow) throw new InvalidOperationException("缩小改变了自由观察状态。");
+                const int visibleShips = 112, offscreenShips = 700;
+                for (int i = 0; i < visibleShips + offscreenShips; i++)
+                    region.State.Vessels.Add(new Vessel
+                    {
+                        Id = 1000 + i, Type = 3 + i % 6, Heading = i * 19 % 360, Health = 2,
+                        Position = i < visibleShips ? new(1288 + i % 14 * 34, 1344 + i / 14 * 40) :
+                            new(3000 + i % 24 * 38, 2320 + i / 24 * 30)
+                    });
+                shoreCanvas.SetWorldZoom(2);
+                shoreCanvas.CenterOn(new(1500, 1490));
+                shoreCanvas.DrawToBitmap(shore, shoreCanvas.ClientRectangle);
+                shore.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "regional-dense-fleet.png"));
+                region.State.ShowDetectionRanges = region.State.ShowEventBoundaries = true;
+                region.State.Events.Add(new RuntimeEvent { Id = 70, Enabled = true,
+                    Definition = new(new(1610, 1470), true, 1, 3, 0, 276, 276, [[], [], []], []) });
+                shoreCanvas.DrawToBitmap(shore, shoreCanvas.ClientRectangle);
+                shore.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "regional-dense-overlays.png"));
+                shoreWindow.Close();
+                using var missionEditor = new MissionEditor(content, root)
+                {
+                    StartPosition = FormStartPosition.CenterScreen, ClientSize = new(1440, 900), Opacity = 0,
+                    ShowInTaskbar = false,
+                };
+                missionEditor.Show();
+                Application.DoEvents();
+                missionEditor.SmokeClipboard(Path.Combine(root, "pc-port", "outputs", "smoke", "mission-editor-clipboard.png"));
+                missionEditor.Close();
+                foreach (bool editPlaces in new[] { false, true })
+                {
+                    using var mapEditor = new TerrainEditor(content, root, editPlaces)
+                    {
+                        StartPosition = FormStartPosition.CenterScreen, Opacity = 0, ShowInTaskbar = false,
+                    };
+                    mapEditor.Show();
+                    Application.DoEvents();
+                    mapEditor.SmokeEdit(Path.Combine(root, "pc-port", "outputs", "smoke",
+                        editPlaces ? "place-editor.png" : "terrain-editor.png"));
+                    mapEditor.Close();
+                }
+                return 0;
+            }
+            using var mainMenu = new MainMenu(content, root);
+            Application.Run(mainMenu); return 0;
+        }
+        catch (Exception ex)
+        {
+            string path = Path.Combine(root, "pc-port", "outputs", "startup-error.txt");
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllText(path, ex.ToString());
+            if (!args.Contains("--smoke")) MessageBox.Show(ex.Message, "鱼雷战纪启动失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return 1;
+        }
+        finally { MidiPlayer.Shutdown(); }
+    }
+    private static string FindRoot(string[] args)
+    {
+        int index = Array.IndexOf(args, "--root");
+        if (index >= 0 && index + 1 < args.Length) return Path.GetFullPath(args[index + 1]);
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory != null; directory = directory.Parent)
+            if (File.Exists(Path.Combine(directory.FullName, "prototype", "鱼雷战纪.jar"))) return directory.FullName;
+        return Environment.CurrentDirectory;
+    }
+}

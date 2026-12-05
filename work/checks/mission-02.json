@@ -1,0 +1,1778 @@
+{
+  "CustomMap": null,
+  "RegionalPlaces": [],
+  "RegionalHunt": null,
+  "CustomMissionName": "",
+  "CustomMissionSourcePath": "",
+  "LegacyCarrierRepairApplied": false,
+  "CustomBriefing": "",
+  "CustomObjectiveText": "",
+  "CustomRoutes": {},
+  "CustomFleetWaves": null,
+  "Version": 4,
+  "InBattle": false,
+  "PendingMedal": -1,
+  "Submarine": {
+    "MaximumSpeed": 15,
+    "TurnRate": 120,
+    "MaximumHealth": 6,
+    "Acceleration": 6,
+    "SubmergedSpeedFactor": 0.75,
+    "LaunchInterval": 1.5,
+    "AutomaticTorpedoDamage": 5,
+    "AutomaticTorpedoBonusDamage": 6,
+    "ManualTorpedoDamage": 8,
+    "ManualTorpedoBonusDamage": 8,
+    "AutomaticTorpedoSpeed": 120,
+    "ManualTorpedoSpeed": 40,
+    "AutomaticTorpedoRange": 527.34375,
+    "ManualTorpedoRange": 175.78125,
+    "ManualAimRange": 88,
+    "AutomaticAimRange": 176,
+    "OffscreenMarkerRange": 176,
+    "AutomaticAimAngle": 22,
+    "FrontArc": 45,
+    "RearArc": 45,
+    "ArrivalRadius": 6
+  },
+  "AutomaticTubes": {
+    "Front": 6,
+    "Rear": 0
+  },
+  "ManualTubes": {
+    "Front": 4,
+    "Rear": 0
+  },
+  "NoticeMode": 1,
+  "Notices": [
+    {
+      "Text": "\u5E26\u6211\u4EEC\u51FA\u6D77\u5427\uFF0C\u957F\u5B98\u3002\u7F57\u76D8\u4E0A\u4EE5\u9EC4\u8272\u6807\u7B7E\u6807\u6CE8\u7684\u5C31\u662F\u76EE\u6807\uFF0C\u8BF7\u8DDF\u968F\u6307\u793A\u9760\u8FD1\u76EE\u6807\u3002\u6309\u201C5\u201D\u5173\u95ED\u5BF9\u8BDD\u6846\u3002",
+      "Action": 0,
+      "RequiresChoice": false
+    },
+    {
+      "Text": "\u6570\u5B574\u548C6\u952E\u63A7\u5236\u5DE6\u53F3\u8F6C\u5411\u30022\u952E\u52A0\u901F\uFF0C8\u952E\u51CF\u901F\u3002",
+      "Action": 0,
+      "RequiresChoice": false
+    }
+  ],
+  "NoticeRemaining": 3,
+  "Events": [
+    {
+      "Id": 0,
+      "Definition": {
+        "Position": {
+          "X": 0,
+          "Y": 0
+        },
+        "Active": true,
+        "Flags": 0,
+        "Type": 12,
+        "Shape": 3,
+        "Width": 0,
+        "Height": 0,
+        "Links": [
+          [],
+          [],
+          []
+        ],
+        "Parameters": []
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 0,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 1,
+      "Definition": {
+        "Position": {
+          "X": 0,
+          "Y": 0
+        },
+        "Active": true,
+        "Flags": 0,
+        "Type": 17,
+        "Shape": 3,
+        "Width": 0,
+        "Height": 0,
+        "Links": [
+          [],
+          [],
+          []
+        ],
+        "Parameters": []
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 0,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 2,
+      "Definition": {
+        "Position": {
+          "X": 228,
+          "Y": 984
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 132,
+        "Links": [
+          [
+            0
+          ],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          132,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          2
+        ],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 3,
+      "Definition": {
+        "Position": {
+          "X": 252,
+          "Y": 972
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 16,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 180,
+        "Links": [
+          [],
+          [],
+          [
+            4
+          ]
+        ],
+        "Parameters": [
+          6
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          6
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 4,
+      "Definition": {
+        "Position": {
+          "X": 312,
+          "Y": 972
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 300,
+        "Links": [
+          [
+            2,
+            15,
+            16
+          ],
+          [],
+          [
+            28
+          ]
+        ],
+        "Parameters": [
+          0,
+          134,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          4,
+          17,
+          18
+        ],
+        [],
+        [
+          30
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 5,
+      "Definition": {
+        "Position": {
+          "X": 192,
+          "Y": 924
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 24,
+        "Height": 24,
+        "Links": [
+          [
+            3
+          ],
+          [
+            23
+          ],
+          []
+        ],
+        "Parameters": [
+          0,
+          130,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": false,
+      "Links": [
+        [
+          5
+        ],
+        [
+          25
+        ],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 1,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 6,
+      "Definition": {
+        "Position": {
+          "X": 528,
+          "Y": 72
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 12,
+        "Links": [
+          [],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          142,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 7,
+      "Definition": {
+        "Position": {
+          "X": 636,
+          "Y": 36
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 6,
+        "Height": 12,
+        "Links": [
+          [],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          143,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 8,
+      "Definition": {
+        "Position": {
+          "X": 276,
+          "Y": 972
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 204,
+        "Links": [
+          [
+            6,
+            1
+          ],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          133,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          8,
+          3
+        ],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 9,
+      "Definition": {
+        "Position": {
+          "X": 576,
+          "Y": 1104
+        },
+        "Active": false,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 0,
+        "Width": 144,
+        "Height": 144,
+        "Links": [
+          [
+            7
+          ],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          145,
+          4
+        ]
+      },
+      "Exists": true,
+      "Enabled": false,
+      "Links": [
+        [
+          9
+        ],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 10,
+      "Definition": {
+        "Position": {
+          "X": 564,
+          "Y": 768
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 1,
+        "Shape": 0,
+        "Width": 36,
+        "Height": 36,
+        "Links": [
+          [],
+          [],
+          [
+            26
+          ]
+        ],
+        "Parameters": [
+          1
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          28
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 11,
+      "Definition": {
+        "Position": {
+          "X": 564,
+          "Y": 636
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 16,
+        "Shape": 1,
+        "Width": 648,
+        "Height": 12,
+        "Links": [
+          [],
+          [],
+          [
+            20
+          ]
+        ],
+        "Parameters": [
+          1
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          22
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 12,
+      "Definition": {
+        "Position": {
+          "X": 876,
+          "Y": 1044
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 16,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 840,
+        "Links": [
+          [],
+          [],
+          [
+            20
+          ]
+        ],
+        "Parameters": [
+          1
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          22
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 13,
+      "Definition": {
+        "Position": {
+          "X": 528,
+          "Y": 1452
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 16,
+        "Shape": 1,
+        "Width": 720,
+        "Height": 12,
+        "Links": [
+          [],
+          [],
+          [
+            20
+          ]
+        ],
+        "Parameters": [
+          1
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          22
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 14,
+      "Definition": {
+        "Position": {
+          "X": 156,
+          "Y": 1236
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 16,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 408,
+        "Links": [
+          [],
+          [],
+          [
+            20
+          ]
+        ],
+        "Parameters": [
+          1
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          22
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 15,
+      "Definition": {
+        "Position": {
+          "X": 1020,
+          "Y": 396
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 6,
+        "Height": 12,
+        "Links": [
+          [
+            7
+          ],
+          [],
+          [
+            14
+          ]
+        ],
+        "Parameters": [
+          0,
+          141,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          9
+        ],
+        [],
+        [
+          16
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 16,
+      "Definition": {
+        "Position": {
+          "X": 1056,
+          "Y": 468
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 9,
+        "Shape": 1,
+        "Width": 6,
+        "Height": 12,
+        "Links": [
+          [
+            9,
+            10,
+            11,
+            12
+          ],
+          [],
+          []
+        ],
+        "Parameters": [
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          11,
+          12,
+          13,
+          14
+        ],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 17,
+      "Definition": {
+        "Position": {
+          "X": 300,
+          "Y": 972
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 16,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 252,
+        "Links": [
+          [],
+          [],
+          [
+            4
+          ]
+        ],
+        "Parameters": [
+          7
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          6
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 18,
+      "Definition": {
+        "Position": {
+          "X": 276,
+          "Y": 852
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 16,
+        "Shape": 1,
+        "Width": 60,
+        "Height": 12,
+        "Links": [
+          [],
+          [],
+          [
+            4
+          ]
+        ],
+        "Parameters": [
+          7
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          6
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 19,
+      "Definition": {
+        "Position": {
+          "X": 276,
+          "Y": 1092
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 16,
+        "Shape": 1,
+        "Width": 60,
+        "Height": 12,
+        "Links": [
+          [],
+          [],
+          [
+            4
+          ]
+        ],
+        "Parameters": [
+          7
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          6
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 20,
+      "Definition": {
+        "Position": {
+          "X": 276,
+          "Y": 840
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 84,
+        "Height": 12,
+        "Links": [
+          [
+            2,
+            15,
+            16
+          ],
+          [],
+          [
+            28
+          ]
+        ],
+        "Parameters": [
+          0,
+          134,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          4,
+          17,
+          18
+        ],
+        [],
+        [
+          30
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 21,
+      "Definition": {
+        "Position": {
+          "X": 276,
+          "Y": 1104
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 84,
+        "Height": 12,
+        "Links": [
+          [
+            2,
+            15,
+            16
+          ],
+          [],
+          [
+            28
+          ]
+        ],
+        "Parameters": [
+          0,
+          134,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          4,
+          17,
+          18
+        ],
+        [],
+        [
+          30
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 22,
+      "Definition": {
+        "Position": {
+          "X": 744,
+          "Y": 36
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 12,
+        "Links": [
+          [],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          144,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 23,
+      "Definition": {
+        "Position": {
+          "X": 348,
+          "Y": 1044
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 16,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 840,
+        "Links": [
+          [],
+          [],
+          [
+            5
+          ]
+        ],
+        "Parameters": [
+          5
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [],
+        [],
+        [
+          7
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 24,
+      "Definition": {
+        "Position": {
+          "X": 360,
+          "Y": 1044
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 2,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 840,
+        "Links": [
+          [
+            21,
+            22
+          ],
+          [],
+          [
+            24
+          ]
+        ],
+        "Parameters": [
+          0,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          23,
+          24
+        ],
+        [],
+        [
+          26
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 25,
+      "Definition": {
+        "Position": {
+          "X": 192,
+          "Y": 924
+        },
+        "Active": false,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 24,
+        "Height": 24,
+        "Links": [
+          [
+            23
+          ],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          131,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": false,
+      "Links": [
+        [
+          25
+        ],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 1,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 26,
+      "Definition": {
+        "Position": {
+          "X": 564,
+          "Y": 768
+        },
+        "Active": true,
+        "Flags": 16,
+        "Type": 5,
+        "Shape": 1,
+        "Width": 12,
+        "Height": 12,
+        "Links": [
+          [
+            24
+          ],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          135,
+          1
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          26
+        ],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 27,
+      "Definition": {
+        "Position": {
+          "X": 564,
+          "Y": 780
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 0,
+        "Width": 72,
+        "Height": 72,
+        "Links": [
+          [
+            25
+          ],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          137,
+          2
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          27
+        ],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 28,
+      "Definition": {
+        "Position": {
+          "X": 564,
+          "Y": 768
+        },
+        "Active": true,
+        "Flags": 1,
+        "Type": 5,
+        "Shape": 0,
+        "Width": 12,
+        "Height": 12,
+        "Links": [
+          [
+            26
+          ],
+          [
+            7
+          ],
+          [
+            27
+          ]
+        ],
+        "Parameters": [
+          0,
+          138,
+          3
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          28
+        ],
+        [
+          9
+        ],
+        [
+          29
+        ]
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 29,
+      "Definition": {
+        "Position": {
+          "X": 516,
+          "Y": 588
+        },
+        "Active": true,
+        "Flags": 16,
+        "Type": 7,
+        "Shape": 1,
+        "Width": 24,
+        "Height": 12,
+        "Links": [
+          [
+            27
+          ],
+          [],
+          []
+        ],
+        "Parameters": [
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          29
+        ],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    },
+    {
+      "Id": 30,
+      "Definition": {
+        "Position": {
+          "X": 324,
+          "Y": 576
+        },
+        "Active": true,
+        "Flags": 16,
+        "Type": 2,
+        "Shape": 1,
+        "Width": 24,
+        "Height": 12,
+        "Links": [
+          [
+            17,
+            18,
+            19
+          ],
+          [],
+          []
+        ],
+        "Parameters": [
+          0,
+          0
+        ]
+      },
+      "Exists": true,
+      "Enabled": true,
+      "Links": [
+        [
+          19,
+          20,
+          21
+        ],
+        [],
+        []
+      ],
+      "DeleteLinks": [],
+      "ShipOffset": 1,
+      "Counter": 0,
+      "TriggerCount": 0,
+      "Cooldown": 0,
+      "Generated": false,
+      "RadioGenerated": false,
+      "SourceMinefieldId": -1,
+      "DepartedActors": [],
+      "CustomText": ""
+    }
+  ],
+  "AirRaids": [],
+  "Bombs": [],
+  "Shells": [],
+  "Career": {
+    "CompletedMissions": [],
+    "TotalShipsSunk": 0,
+    "TotalTonnage": 0,
+    "Rank": 0,
+    "UnlockedBoat": 0,
+    "TotalScore": 0,
+    "Medals": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "MedalLimitUnlocked": false,
+    "Finished": false,
+    "Stage": 0,
+    "News": []
+  },
+  "TonnageSunk": 0,
+  "MissionScore": 0,
+  "BonusPercent": 0,
+  "ObjectiveComplete": false,
+  "PendingObjectiveReturn": false,
+  "ObjectiveText": -1,
+  "ReinforcementClock": 10,
+  "ReinforcementInterval": 10,
+  "ReinforcementChance": 0,
+  "ReinforcementEnabled": false,
+  "RadioTask": null,
+  "RadioTaskClock": 15,
+  "RandomSeed": 128243712011056,
+  "EnemyLastContact": null,
+  "ReferenceCenter": {
+    "X": 192,
+    "Y": 924
+  },
+  "AutoFastForward": true,
+  "PreventAutomaticSurface": false,
+  "ShowDetectionRanges": false,
+  "ShowEventBoundaries": false,
+  "MusicEnabled": true,
+  "MusicVolume": 60,
+  "SystemMidi": true,
+  "ForcedSurfaceFlashSeconds": 0,
+  "NavigationMode": 0,
+  "NavigationTarget": null,
+  "NavigationPath": [],
+  "MissionIndex": 2,
+  "Realistic": false,
+  "Vessels": [
+    {
+      "Id": 0,
+      "Type": 0,
+      "Position": {
+        "X": 192,
+        "Y": 924
+      },
+      "Heading": 45,
+      "Speed": 0,
+      "OrderedSpeed": 0,
+      "Health": 6,
+      "SinkingRemaining": 0,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 0,
+      "MoveTarget": null,
+      "RegionalCourse": [],
+      "Dynamic": false,
+      "CustomFleetMember": false,
+      "RadioGenerated": false,
+      "AttackCooldown": 0,
+      "Waypoint": 0,
+      "RouteSpeed": 0,
+      "RouteFlags": 0,
+      "ContactSeen": false,
+      "Alerted": false,
+      "Formation": 0,
+      "FormationCruiseSpeed": 0,
+      "EscortLeaderId": -1,
+      "BehaviorStack": [],
+      "TargetId": -1,
+      "BombingRunSeconds": 0,
+      "BombCooldown": 0,
+      "AircraftCooldown": 0,
+      "LeaveAfterMove": false,
+      "Anchored": false,
+      "RetireWhenOffscreen": false,
+      "WaveReleased": false,
+      "Parked": false,
+      "PreviousGoalDistance": -1,
+      "Friendly": true
+    },
+    {
+      "Id": 1,
+      "Type": 7,
+      "Position": {
+        "X": 576,
+        "Y": 1104
+      },
+      "Heading": 0,
+      "Speed": 0,
+      "OrderedSpeed": 0,
+      "Health": 1,
+      "SinkingRemaining": 0,
+      "Route": 0,
+      "RouteSource": 2,
+      "Active": false,
+      "EventId": 15,
+      "Objective": 5,
+      "Behavior": 2,
+      "MoveTarget": null,
+      "RegionalCourse": [],
+      "Dynamic": false,
+      "CustomFleetMember": false,
+      "RadioGenerated": false,
+      "AttackCooldown": 0,
+      "Waypoint": 0,
+      "RouteSpeed": 2,
+      "RouteFlags": 1,
+      "ContactSeen": false,
+      "Alerted": false,
+      "Formation": 0,
+      "FormationCruiseSpeed": 0,
+      "EscortLeaderId": -1,
+      "BehaviorStack": [],
+      "TargetId": -1,
+      "BombingRunSeconds": 0,
+      "BombCooldown": 0,
+      "AircraftCooldown": 0,
+      "LeaveAfterMove": false,
+      "Anchored": false,
+      "RetireWhenOffscreen": false,
+      "WaveReleased": false,
+      "Parked": false,
+      "PreviousGoalDistance": -1,
+      "Friendly": false
+    },
+    {
+      "Id": 2,
+      "Type": 14,
+      "Position": {
+        "X": 564,
+        "Y": 768
+      },
+      "Heading": 0,
+      "Speed": 0,
+      "OrderedSpeed": 0,
+      "Health": 6,
+      "SinkingRemaining": 0,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 0,
+      "MoveTarget": null,
+      "RegionalCourse": [],
+      "Dynamic": false,
+      "CustomFleetMember": false,
+      "RadioGenerated": false,
+      "AttackCooldown": 0,
+      "Waypoint": 0,
+      "RouteSpeed": 0,
+      "RouteFlags": 0,
+      "ContactSeen": false,
+      "Alerted": false,
+      "Formation": 0,
+      "FormationCruiseSpeed": 0,
+      "EscortLeaderId": -1,
+      "BehaviorStack": [],
+      "TargetId": -1,
+      "BombingRunSeconds": 0,
+      "BombCooldown": 0,
+      "AircraftCooldown": 0,
+      "LeaveAfterMove": false,
+      "Anchored": false,
+      "RetireWhenOffscreen": false,
+      "WaveReleased": false,
+      "Parked": false,
+      "PreviousGoalDistance": -1,
+      "Friendly": true
+    }
+  ],
+  "Torpedoes": [],
+  "Effects": [],
+  "Wakes": [],
+  "TerrainEdits": [],
+  "Log": [
+    "00:00:00  \u5DF2\u51FA\u822A\u3002\u975E\u7784\u51C6\u65F6\u5DE6\u952E\u64CD\u8235\uFF1B\u624B\u52A8\u6A21\u5F0F\u53F3\u952E\u5F00\u5173\u7784\u51C6\u5668\uFF0C\u9F20\u6807\u8DDF\u968F\uFF0C\u5DE6\u952E\u6216\u7A7A\u683C\u53D1\u5C04\u3002",
+    "00:00:00  \u5E26\u6211\u4EEC\u51FA\u6D77\u5427\uFF0C\u957F\u5B98\u3002\u7F57\u76D8\u4E0A\u4EE5\u9EC4\u8272\u6807\u7B7E\u6807\u6CE8\u7684\u5C31\u662F\u76EE\u6807\uFF0C\u8BF7\u8DDF\u968F\u6307\u793A\u9760\u8FD1\u76EE\u6807\u3002\u6309\u201C5\u201D\u5173\u95ED\u5BF9\u8BDD\u6846\u3002",
+    "00:00:00  \u6570\u5B574\u548C6\u952E\u63A7\u5236\u5DE6\u53F3\u8F6C\u5411\u30022\u952E\u52A0\u901F\uFF0C8\u952E\u51CF\u901F\u3002"
+  ],
+  "Depth": 0,
+  "PendingDepth": null,
+  "DepthChangeSeconds": 0,
+  "InstrumentDepthFrom": 0,
+  "InstrumentDepthTo": 0,
+  "DepthAnimationSeconds": 0,
+  "Throttle": 0,
+  "TargetHeading": null,
+  "AimOffset": 0,
+  "AttackMode": false,
+  "Paused": false,
+  "GodMode": false,
+  "DestructibleTerrain": false,
+  "BoatId": "original-0",
+  "BoatName": "",
+  "Completed": false,
+  "Failed": false,
+  "Ammunition": 0,
+  "RearAmmunition": 0,
+  "NextMissionIndex": 0,
+  "ReloadSeconds": 0,
+  "FireAnimationSeconds": 0,
+  "EncounterFlashSeconds": 0,
+  "TimeScale": 1,
+  "Seconds": 0.05,
+  "ShipsSunk": 0,
+  "ActiveMinefieldId": -1,
+  "Smoke": [],
+  "Bubbles": [],
+  "ScopeWaves": [
+    {
+      "Position": {
+        "X": 110.9296875,
+        "Y": 50.0625
+      },
+      "Age": 0.03333333333333333,
+      "Animation": 8,
+      "Duration": 0.813,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 87.9296875,
+        "Y": 44.0625
+      },
+      "Age": 0.03333333333333333,
+      "Animation": 7,
+      "Duration": 0.839,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 60.9296875,
+        "Y": 48.0625
+      },
+      "Age": 0.03333333333333333,
+      "Animation": 8,
+      "Duration": 0.95,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 41.9296875,
+        "Y": 48.0625
+      },
+      "Age": 0.03333333333333333,
+      "Animation": 8,
+      "Duration": 0.971,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 121.9296875,
+        "Y": 47.0625
+      },
+      "Age": 0.03333333333333333,
+      "Animation": 8,
+      "Duration": 0.925,
+      "Repeats": 0
+    }
+  ],
+  "ScopeImpacts": [],
+  "ScopeWaveClock": 0.03333333333333333,
+  "SmokeClock": 50,
+  "BubbleClock": 0,
+  "ParticleRemainder": 3.552713678800501E-15,
+  "SurfaceWakeClock": 0.45,
+  "AiMillisecondRemainder": 3.552713678800501E-15
+}

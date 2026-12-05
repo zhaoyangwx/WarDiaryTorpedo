@@ -1,0 +1,4 @@
+System.InvalidOperationException: Sequence contains no matching element
+   at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source, Func`2 predicate)
+   at Torpedo.Desktop.Program.Main(String[] args) in C:\Users\Administrator\Source\Repos\WarDiaryTorpedo\pc-port\src\Torpedo.Desktop\Program.cs:line 52

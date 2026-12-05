@@ -1,0 +1,22 @@
+[
+  {
+    "File": "meltysynth.2.4.1.nupkg",
+    "Sha256": "C88EF3F36BBABD7F0BF63D2223712208080EF962B1604D080D1BE385CCABEE90",
+    "Source": "https://www.nuget.org/packages/MeltySynth/2.4.1"
+  },
+  {
+    "File": "naudio.core.2.0.0.nupkg",
+    "Sha256": "AC3E6E6DD4A0A6E7CD8CDC827AB3B43791A0D9BAD43218C438BE6A68DC058413",
+    "Source": "https://www.nuget.org/packages/naudio.core/2.0.0"
+  },
+  {
+    "File": "naudio.wasapi.2.0.0.nupkg",
+    "Sha256": "82947B2777C96DB591150696B3E688A12B5F900F0FC46CEE316B92A53B550912",
+    "Source": "https://www.nuget.org/packages/naudio.wasapi/2.0.0"
+  },
+  {
+    "File": "content/audio/TimGM6mb.sf2",
+    "Sha256": "C5378B62028C920CB11E4803327983FEE2F2CDFF5DC89C708E39DA417E51C854",
+    "Source": "https://github.com/arbruijn/TimGM6mb/blob/master/TimGM6mb.sf2"
+  }
+]

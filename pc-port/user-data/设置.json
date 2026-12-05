@@ -1,0 +1,12 @@
+{
+  "Language": "\u7B80\u4F53\u4E2D\u6587",
+  "Music": true,
+  "Volume": 60,
+  "SystemMidi": true,
+  "ManualAim": false,
+  "GodMode": true,
+  "NoticeMode": 0,
+  "NavigationMode": 1,
+  "PreventSurface": false,
+  "AutoFast": true
+}

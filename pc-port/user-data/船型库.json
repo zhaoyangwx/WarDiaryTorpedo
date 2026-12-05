@@ -1,0 +1,154 @@
+{
+  "Version": 1,
+  "SelectedId": "custom-1fc7ae6257d34be496cecc179212a478",
+  "Profiles": [
+    {
+      "Id": "original-0",
+      "Name": "\u7687\u5BB6\u6D77\u519B\u5927\u65E0\u754F\u53F7",
+      "Hull": 0,
+      "Parameters": {
+        "MaximumSpeed": 15,
+        "TurnRate": 120,
+        "MaximumHealth": 6,
+        "Acceleration": 4,
+        "SubmergedSpeedFactor": 0.75,
+        "LaunchInterval": 1.5,
+        "AutomaticTorpedoDamage": 5,
+        "AutomaticTorpedoBonusDamage": 6,
+        "ManualTorpedoDamage": 8,
+        "ManualTorpedoBonusDamage": 8,
+        "AutomaticTorpedoSpeed": 120,
+        "ManualTorpedoSpeed": 40,
+        "AutomaticTorpedoRange": 527.34375,
+        "ManualTorpedoRange": 175.78125,
+        "ManualAimRange": 88,
+        "AutomaticAimRange": 176,
+        "OffscreenMarkerRange": 176,
+        "AutomaticAimAngle": 22,
+        "FrontArc": 45,
+        "RearArc": 45,
+        "ArrivalRadius": 6
+      },
+      "AutomaticTubes": {
+        "Front": 6,
+        "Rear": 0
+      },
+      "ManualTubes": {
+        "Front": 4,
+        "Rear": 0
+      },
+      "Original": true
+    },
+    {
+      "Id": "original-1",
+      "Name": "\u7687\u5BB6\u6D77\u519B\u65AF\u5854\u514B\u53F7",
+      "Hull": 1,
+      "Parameters": {
+        "MaximumSpeed": 18,
+        "TurnRate": 72,
+        "MaximumHealth": 8,
+        "Acceleration": 4,
+        "SubmergedSpeedFactor": 0.75,
+        "LaunchInterval": 1.5,
+        "AutomaticTorpedoDamage": 5,
+        "AutomaticTorpedoBonusDamage": 6,
+        "ManualTorpedoDamage": 8,
+        "ManualTorpedoBonusDamage": 8,
+        "AutomaticTorpedoSpeed": 120,
+        "ManualTorpedoSpeed": 40,
+        "AutomaticTorpedoRange": 527.34375,
+        "ManualTorpedoRange": 175.78125,
+        "ManualAimRange": 88,
+        "AutomaticAimRange": 176,
+        "OffscreenMarkerRange": 176,
+        "AutomaticAimAngle": 22,
+        "FrontArc": 45,
+        "RearArc": 45,
+        "ArrivalRadius": 6
+      },
+      "AutomaticTubes": {
+        "Front": 9,
+        "Rear": 1
+      },
+      "ManualTubes": {
+        "Front": 6,
+        "Rear": 1
+      },
+      "Original": true
+    },
+    {
+      "Id": "original-2",
+      "Name": "\u7687\u5BB6\u6D77\u519B\u57CE\u5821\u53F7",
+      "Hull": 2,
+      "Parameters": {
+        "MaximumSpeed": 21,
+        "TurnRate": 51,
+        "MaximumHealth": 14,
+        "Acceleration": 4,
+        "SubmergedSpeedFactor": 0.75,
+        "LaunchInterval": 1.5,
+        "AutomaticTorpedoDamage": 5,
+        "AutomaticTorpedoBonusDamage": 6,
+        "ManualTorpedoDamage": 8,
+        "ManualTorpedoBonusDamage": 8,
+        "AutomaticTorpedoSpeed": 120,
+        "ManualTorpedoSpeed": 40,
+        "AutomaticTorpedoRange": 527.34375,
+        "ManualTorpedoRange": 175.78125,
+        "ManualAimRange": 88,
+        "AutomaticAimRange": 176,
+        "OffscreenMarkerRange": 176,
+        "AutomaticAimAngle": 22,
+        "FrontArc": 45,
+        "RearArc": 45,
+        "ArrivalRadius": 6
+      },
+      "AutomaticTubes": {
+        "Front": 12,
+        "Rear": 3
+      },
+      "ManualTubes": {
+        "Front": 8,
+        "Rear": 3
+      },
+      "Original": true
+    },
+    {
+      "Id": "custom-1fc7ae6257d34be496cecc179212a478",
+      "Name": "\u9ED1\u9C7C\u53F7",
+      "Hull": 2,
+      "Parameters": {
+        "MaximumSpeed": 50,
+        "TurnRate": 120,
+        "MaximumHealth": 99,
+        "Acceleration": 16,
+        "SubmergedSpeedFactor": 0.75,
+        "LaunchInterval": 0.1,
+        "AutomaticTorpedoDamage": 10,
+        "AutomaticTorpedoBonusDamage": 20,
+        "ManualTorpedoDamage": 15,
+        "ManualTorpedoBonusDamage": 20,
+        "AutomaticTorpedoSpeed": 120,
+        "ManualTorpedoSpeed": 120,
+        "AutomaticTorpedoRange": 1200,
+        "ManualTorpedoRange": 1200,
+        "ManualAimRange": 300,
+        "AutomaticAimRange": 1200,
+        "OffscreenMarkerRange": 600,
+        "AutomaticAimAngle": 80,
+        "FrontArc": 80,
+        "RearArc": 80,
+        "ArrivalRadius": 6
+      },
+      "AutomaticTubes": {
+        "Front": 12,
+        "Rear": 9
+      },
+      "ManualTubes": {
+        "Front": 12,
+        "Rear": 9
+      },
+      "Original": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Torpedo.Core/0.6.2": {
+        "runtime": {
+          "Torpedo.Core.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Torpedo.Core/0.6.2": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
