@@ -271,11 +271,12 @@ public sealed partial class Simulation
                 State.NoticeMode = (NoticeMode)(int)command.Value; State.NoticeRemaining = 3; return true;
             case CommandKind.ConfirmNotice:
                 if (State.Notices.Count == 0) return false;
-                var notice = State.Notices[0];
-                State.Notices.RemoveAt(0); State.NoticeRemaining = 3;
-                if (command.Value > 0 && notice.Action == NoticeAction.ReturnToBase)
+                var notice = DismissNotice();
+                if (notice.Action == NoticeAction.ReturnToBase)
                 {
-                    if (Encounter) PresentNotice(Content.Chinese[128]); else CompleteMission();
+                    if (command.Value <= 0) PresentNotice(Content.Chinese[121]);
+                    else if (Encounter) PresentNotice(Content.Chinese[128]);
+                    else CompleteMission();
                 }
                 return true;
             case CommandKind.Pause: State.Paused = !State.Paused; return true;
@@ -535,10 +536,18 @@ public sealed partial class Simulation
         if (!State.GodMode) return;
         State.Ammunition = FrontCapacity; State.RearAmmunition = RearCapacity;
     }
-    public void PresentNotice(string text, NoticeAction action = NoticeAction.None)
+    public void PresentNotice(string text, NoticeAction action = NoticeAction.None, bool allowRepeat = false)
     {
-        if (string.IsNullOrWhiteSpace(text) || State.Notices.Any(n => n.Text == text && n.Action == action)) return;
+        if (string.IsNullOrWhiteSpace(text) || State.Notices.Count >= 500 ||
+            !allowRepeat && State.Notices.Any(n => n.Text == text && n.Action == action)) return;
         State.Notices.Add(new(text, action)); Tell(text);
+    }
+    private MissionNotice DismissNotice()
+    {
+        var notice = State.Notices[0];
+        State.Notices.RemoveAt(0);
+        State.NoticeRemaining = 3;
+        return notice;
     }
     public void AdvancePresentation(double realSeconds)
     {
@@ -546,7 +555,7 @@ public sealed partial class Simulation
         State.ForcedSurfaceFlashSeconds = Math.Max(0, State.ForcedSurfaceFlashSeconds - Math.Max(0, realSeconds));
         if (State.Notices.Count == 0 || State.NoticeMode != NoticeMode.Timed) return;
         State.NoticeRemaining -= Math.Max(0, realSeconds);
-        if (State.NoticeRemaining <= 0) Execute(new(CommandKind.ConfirmNotice));
+        if (State.NoticeRemaining <= 0) DismissNotice();
     }
     public void ApplyConfiguration(SubmarineParameters parameters, TubeLayout automatic, TubeLayout manual, int frontLoaded, int rearLoaded, double health)
     {

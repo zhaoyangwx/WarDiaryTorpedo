@@ -1,0 +1,432 @@
+{
+  "CustomMap": null,
+  "RegionalPlaces": [],
+  "RegionalHunt": null,
+  "CustomMissionName": "",
+  "CustomMissionSourcePath": "",
+  "LegacyCarrierRepairApplied": false,
+  "CustomBriefing": "",
+  "CustomObjectiveText": "",
+  "CustomRoutes": {},
+  "CustomFleetWaves": null,
+  "Version": 4,
+  "InBattle": false,
+  "PendingMedal": -1,
+  "Submarine": {
+    "MaximumSpeed": 100,
+    "TurnRate": 60,
+    "MaximumHealth": 50,
+    "Acceleration": 1000,
+    "SubmergedSpeedFactor": 0.75,
+    "LaunchInterval": 0.05,
+    "AutomaticTorpedoDamage": 5,
+    "AutomaticTorpedoBonusDamage": 6,
+    "ManualTorpedoDamage": 8,
+    "ManualTorpedoBonusDamage": 8,
+    "AutomaticTorpedoSpeed": 1,
+    "ManualTorpedoSpeed": 7,
+    "AutomaticTorpedoRange": 200,
+    "ManualTorpedoRange": 1000,
+    "ManualAimRange": 88,
+    "AutomaticAimRange": 176,
+    "OffscreenMarkerRange": 176,
+    "AutomaticAimAngle": 22,
+    "FrontArc": 45,
+    "RearArc": 45,
+    "ArrivalRadius": 6
+  },
+  "AutomaticTubes": {
+    "Front": 21,
+    "Rear": 7
+  },
+  "ManualTubes": {
+    "Front": 17,
+    "Rear": 11
+  },
+  "NoticeMode": 1,
+  "Notices": [],
+  "NoticeRemaining": 3,
+  "Events": [],
+  "AirRaids": [],
+  "Bombs": [],
+  "Shells": [],
+  "Career": {
+    "CompletedMissions": [],
+    "TotalShipsSunk": 0,
+    "TotalTonnage": 0,
+    "Rank": 0,
+    "UnlockedBoat": 0,
+    "TotalScore": 0,
+    "Medals": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "MedalLimitUnlocked": false,
+    "Finished": false,
+    "Stage": 0,
+    "News": []
+  },
+  "TonnageSunk": 0,
+  "MissionScore": 0,
+  "BonusPercent": 0,
+  "ObjectiveComplete": false,
+  "PendingObjectiveReturn": false,
+  "ObjectiveText": -1,
+  "ReinforcementClock": 0,
+  "ReinforcementInterval": 10,
+  "ReinforcementChance": 0,
+  "ReinforcementEnabled": false,
+  "RadioTask": null,
+  "RadioTaskClock": 999999999.000001,
+  "RandomSeed": 44568161428537,
+  "EnemyLastContact": null,
+  "ReferenceCenter": {
+    "X": 757.6562499999977,
+    "Y": 312
+  },
+  "AutoFastForward": true,
+  "PreventAutomaticSurface": false,
+  "ShowDetectionRanges": false,
+  "ShowEventBoundaries": false,
+  "MusicEnabled": true,
+  "MusicVolume": 60,
+  "SystemMidi": true,
+  "ForcedSurfaceFlashSeconds": 0,
+  "NavigationMode": 0,
+  "NavigationTarget": null,
+  "NavigationPath": [],
+  "MissionIndex": 0,
+  "Realistic": false,
+  "Vessels": [
+    {
+      "Id": 0,
+      "Type": 0,
+      "Position": {
+        "X": 757.6562499999977,
+        "Y": 312
+      },
+      "Heading": 0,
+      "Speed": 100,
+      "OrderedSpeed": 100,
+      "Health": 50,
+      "SinkingRemaining": 0,
+      "Route": -1,
+      "RouteSource": 0,
+      "Active": true,
+      "EventId": -1,
+      "Objective": 0,
+      "Behavior": 0,
+      "MoveTarget": null,
+      "RegionalCourse": [],
+      "Dynamic": false,
+      "CustomFleetMember": false,
+      "RadioGenerated": false,
+      "AttackCooldown": 0,
+      "Waypoint": 0,
+      "RouteSpeed": 0,
+      "RouteFlags": 0,
+      "ContactSeen": false,
+      "Alerted": false,
+      "Formation": 0,
+      "FormationCruiseSpeed": 0,
+      "EscortLeaderId": -1,
+      "BehaviorStack": [],
+      "TargetId": -1,
+      "BombingRunSeconds": 0,
+      "BombCooldown": 0,
+      "AircraftCooldown": 0,
+      "LeaveAfterMove": false,
+      "Anchored": false,
+      "RetireWhenOffscreen": false,
+      "WaveReleased": false,
+      "Parked": false,
+      "PreviousGoalDistance": -1,
+      "Friendly": true
+    }
+  ],
+  "Torpedoes": [
+    {
+      "ShooterId": 0,
+      "Position": {
+        "X": 666.9765624999977,
+        "Y": 312
+      },
+      "Previous": {
+        "X": 666.9602864583311,
+        "Y": 312
+      },
+      "Heading": 0,
+      "Life": 203.79999999999922,
+      "WakeClock": 0.05000000000000013,
+      "Speed": 0.9765625
+    }
+  ],
+  "Effects": [],
+  "Wakes": [
+    {
+      "Position": {
+        "X": 655.6276041666666,
+        "Y": 312
+      },
+      "Age": 1.0000000000000013,
+      "Animation": 5,
+      "Duration": 3,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666,
+        "Y": 312
+      },
+      "Age": 1.0000000000000013,
+      "Animation": 5,
+      "Duration": 1.206,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.0651041666665,
+        "Y": 312
+      },
+      "Age": 0.9333333333333346,
+      "Animation": 5,
+      "Duration": 2.082,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.130208333333,
+        "Y": 312
+      },
+      "Age": 0.8666666666666677,
+      "Animation": 5,
+      "Duration": 1.421,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.1953124999995,
+        "Y": 312
+      },
+      "Age": 0.8000000000000008,
+      "Animation": 5,
+      "Duration": 1.714,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.2604166666661,
+        "Y": 312
+      },
+      "Age": 0.733333333333334,
+      "Animation": 5,
+      "Duration": 1.924,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.3417968749992,
+        "Y": 312
+      },
+      "Age": 0.6500000000000004,
+      "Animation": 5,
+      "Duration": 1.602,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.4069010416657,
+        "Y": 312
+      },
+      "Age": 0.5833333333333335,
+      "Animation": 5,
+      "Duration": 1.986,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.4720052083322,
+        "Y": 312
+      },
+      "Age": 0.5166666666666666,
+      "Animation": 5,
+      "Duration": 1.54,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 704.4557291666655,
+        "Y": 312
+      },
+      "Age": 0.49999999999999994,
+      "Animation": 5,
+      "Duration": 3,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.5371093749987,
+        "Y": 312
+      },
+      "Age": 0.44999999999999996,
+      "Animation": 5,
+      "Duration": 1.804,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.6022135416653,
+        "Y": 312
+      },
+      "Age": 0.3833333333333333,
+      "Animation": 5,
+      "Duration": 1.315,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.6835937499984,
+        "Y": 312
+      },
+      "Age": 0.3,
+      "Animation": 5,
+      "Duration": 1.206,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.7486979166649,
+        "Y": 312
+      },
+      "Age": 0.2333333333333333,
+      "Animation": 5,
+      "Duration": 1.403,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.8138020833314,
+        "Y": 312
+      },
+      "Age": 0.16666666666666666,
+      "Animation": 5,
+      "Duration": 1.328,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.878906249998,
+        "Y": 312
+      },
+      "Age": 0.09999999999999999,
+      "Animation": 5,
+      "Duration": 1.686,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 666.9440104166645,
+        "Y": 312
+      },
+      "Age": 0.03333333333333333,
+      "Animation": 5,
+      "Duration": 1.287,
+      "Repeats": 0
+    }
+  ],
+  "TerrainEdits": [],
+  "Log": [
+    "00:00:00  \u5DF2\u51FA\u822A\u3002\u975E\u7784\u51C6\u65F6\u5DE6\u952E\u64CD\u8235\uFF1B\u624B\u52A8\u6A21\u5F0F\u53F3\u952E\u5F00\u5173\u7784\u51C6\u5668\uFF0C\u9F20\u6807\u8DDF\u968F\uFF0C\u5DE6\u952E\u6216\u7A7A\u683C\u53D1\u5C04\u3002",
+    "00:00:00  \u524D\u90E8\u9C7C\u96F7\u53D1\u5C04\u3002"
+  ],
+  "Depth": 0,
+  "PendingDepth": null,
+  "DepthChangeSeconds": 0,
+  "InstrumentDepthFrom": 0,
+  "InstrumentDepthTo": 0,
+  "DepthAnimationSeconds": 0,
+  "Throttle": 4,
+  "TargetHeading": null,
+  "AimOffset": 0,
+  "AttackMode": false,
+  "Paused": false,
+  "GodMode": false,
+  "DestructibleTerrain": false,
+  "BoatId": "original-0",
+  "BoatName": "",
+  "Completed": false,
+  "Failed": false,
+  "Ammunition": 20,
+  "RearAmmunition": 7,
+  "NextMissionIndex": 0,
+  "ReloadSeconds": 0,
+  "FireAnimationSeconds": 0.6500000000000011,
+  "EncounterFlashSeconds": 0,
+  "TimeScale": 1,
+  "Seconds": 1.0000000000000013,
+  "ShipsSunk": 0,
+  "ActiveMinefieldId": -1,
+  "Smoke": [],
+  "Bubbles": [],
+  "ScopeWaves": [
+    {
+      "Position": {
+        "X": 36.6953125,
+        "Y": 45
+      },
+      "Age": 0.2833333333333333,
+      "Animation": 7,
+      "Duration": 0.828,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 121.6953125,
+        "Y": 47
+      },
+      "Age": 0.2833333333333333,
+      "Animation": 8,
+      "Duration": 0.961,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 55.6953125,
+        "Y": 49
+      },
+      "Age": 0.2833333333333333,
+      "Animation": 8,
+      "Duration": 0.887,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 65.6953125,
+        "Y": 47
+      },
+      "Age": 0.2833333333333333,
+      "Animation": 8,
+      "Duration": 0.94,
+      "Repeats": 0
+    },
+    {
+      "Position": {
+        "X": 47.6953125,
+        "Y": 44
+      },
+      "Age": 0.2833333333333333,
+      "Animation": 7,
+      "Duration": 1.037,
+      "Repeats": 0
+    }
+  ],
+  "ScopeImpacts": [],
+  "ScopeWaveClock": 0.2833333333333333,
+  "SmokeClock": 100,
+  "BubbleClock": 0,
+  "ParticleRemainder": 7.105427357601002E-14,
+  "SurfaceWakeClock": 2.1510571102112408E-16,
+  "AiMillisecondRemainder": 7.105427357601002E-14
+}

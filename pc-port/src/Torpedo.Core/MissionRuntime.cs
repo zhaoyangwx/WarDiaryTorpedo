@@ -292,6 +292,8 @@ public sealed partial class Simulation
         foreach (var item in eventScan)
         {
             if (!item.Exists || !item.Enabled) continue;
+            // Air zones each get their surface tick before the queued warnings pause play.
+            if (NoticePaused && item.Definition.Type != 3) continue;
             if (item.Definition.Type != 3) item.Cooldown = Math.Max(0, item.Cooldown - dt);
             var definition = item.Definition;
             if (definition.Type == 2 && definition.Parameters.FirstOrDefault() == 1)
@@ -310,7 +312,6 @@ public sealed partial class Simulation
                     if (allowed && Inside(definition, ship.Position)) TriggerEvent(item.Id, ship.Id);
                 }
             if ((definition.Flags & 8) != 0) TriggerEvent(item.Id, -1);
-            if (NoticePaused) break;
         }
         if (Player.Health <= 0 && !State.Failed) { State.Failed = true; PresentNotice(Content.Chinese[89]); }
     }
@@ -550,7 +551,7 @@ public sealed partial class Simulation
     {
         double angle = RandomPositive() % 360; var d = Direction(angle);
         var start = new WorldPoint(Player.Position.X + d.X * 208, Player.Position.Y + d.Y * 208);
-        SpawnNativeAirRaid(start, Player, 208); PresentNotice(Content.Chinese[87]);
+        SpawnNativeAirRaid(start, Player, 208); PresentNotice(Content.Chinese[87], allowRepeat: true);
     }
     private void SpawnNativeAirRaid(WorldPoint start, Vessel target, double range)
     {

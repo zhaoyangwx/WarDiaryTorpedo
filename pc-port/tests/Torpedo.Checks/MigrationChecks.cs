@@ -115,7 +115,17 @@ internal static class MigrationChecks
         game.Step(.1); Check(game.State.Seconds > clock, "即时横幅仍暂停模拟");
         game.AdvancePresentation(3.01); Check(game.State.Notices.Count == 0, "即时横幅未在三秒后关闭");
         game.PresentNotice("返回基地？", NoticeAction.ReturnToBase); game.AdvancePresentation(3.01);
-        Check(!game.State.Completed, "超时替玩家确认返回基地");
+        Check(!game.State.Completed && game.State.Notices.Count == 0, "返航提示超时被当成了玩家选择");
+        foreach (var mode in new[] { NoticeMode.OriginalPause, NoticeMode.Timed })
+        {
+            game = Isolated(); game.State.NoticeMode = mode;
+            game.State.Events.Add(new RuntimeEvent { Id = 2, Enabled = true, Definition = new(water, true, 1, 0, 0, 12, 12, [[], [], []], []) });
+            game.UpdateMission(.05);
+            Check(game.State.Notices.Single().Action == NoticeAction.ReturnToBase, "返航区没有请求确认");
+            game.Execute(new(CommandKind.ConfirmNotice, 0));
+            Check(!game.State.Completed && game.State.Notices.Single().Text == content.Chinese[121],
+                "手动取消返航后未显示原版提示");
+        }
 
         var edge = FindDepthTransition(content.Map);
         foreach (bool prevent in new[] { false, true })
@@ -146,6 +156,20 @@ internal static class MigrationChecks
         game.State.Events.Add(new RuntimeEvent { Id = 2, Enabled = true, Definition = new(water, true, 1, 3, 0, 50, 50, [[], [], []], []) });
         game.UpdateMission(0);
         Check(game.State.AirRaids.Count == 1 && game.State.Bombs.Count == 1, "空袭事件未生成战机和轰炸计时");
+        foreach (var mode in new[] { NoticeMode.OriginalPause, NoticeMode.Timed })
+        {
+            var overlap = Isolated(); overlap.State.NoticeMode = mode; overlap.State.Depth = Depth.Periscope;
+            for (int id = 2; id <= 4; id++)
+                overlap.State.Events.Add(new RuntimeEvent { Id = id, Enabled = true,
+                    Definition = new(water, true, 1, 3, 0, 50, 50, [[], [], []], []) });
+            overlap.UpdateMission(0);
+            Check(overlap.State.AirRaids.Count == 0, "潜望深度触发重叠空袭");
+            overlap.State.Depth = Depth.Surface;
+            overlap.UpdateMission(0);
+            Check(overlap.State.AirRaids.Count == 3 && overlap.State.Bombs.Count == 3 &&
+                overlap.State.Notices.Count(notice => notice.Text == content.Chinese[87]) == 3 &&
+                overlap.State.Events.All(item => item.Cooldown == 10), "上浮未逐个触发重叠空袭");
+        }
         game.State.Events.Clear(); game.State.Bombs = [new(water, .1, Splashed: true)]; double hp = game.Player.Health; Step(game, .3);
         Check(game.Player.Health == hp - 2, "轰炸落点未造成预期伤害");
         game.Execute(new(CommandKind.GodMode)); hp = game.Player.Health; game.State.Bombs = [new(water, .1, Splashed: true)]; Step(game, .3);
