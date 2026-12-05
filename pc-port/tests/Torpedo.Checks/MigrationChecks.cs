@@ -170,6 +170,16 @@ internal static class MigrationChecks
                 overlap.State.Notices.Count(notice => notice.Text == content.Chinese[87]) == 3 &&
                 overlap.State.Events.All(item => item.Cooldown == 10), "上浮未逐个触发重叠空袭");
         }
+        var submerged = Isolated();
+        var coolingRaid = new RuntimeEvent { Id = 2, Enabled = true, Cooldown = 1,
+            Definition = new(water, true, 1, 3, 0, 50, 50, [[], [], []], []) };
+        submerged.State.Events.Add(coolingRaid);
+        submerged.State.Depth = Depth.Periscope;
+        Step(submerged, 1.2);
+        Check(coolingRaid.Cooldown == 0 && submerged.State.AirRaids.Count == 0, "下潜时空袭冷却没有正常结束");
+        submerged.State.Depth = Depth.Surface;
+        Step(submerged, .05);
+        Check(submerged.State.AirRaids.Count == 1 && coolingRaid.Cooldown > 9, "上浮后未立即触发已冷却空袭");
         game.State.Events.Clear(); game.State.Bombs = [new(water, .1, Splashed: true)]; double hp = game.Player.Health; Step(game, .3);
         Check(game.Player.Health == hp - 2, "轰炸落点未造成预期伤害");
         game.Execute(new(CommandKind.GodMode)); hp = game.Player.Health; game.State.Bombs = [new(water, .1, Splashed: true)]; Step(game, .3);

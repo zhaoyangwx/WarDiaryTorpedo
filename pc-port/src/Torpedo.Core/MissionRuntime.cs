@@ -364,16 +364,10 @@ public sealed partial class Simulation
                 if (Param(0) is 1 or 2) { State.Throttle = 0; Player.Speed = 0; CancelNavigation(); }
                 break;
             case 3:
-                // Original a.a(byte,int) skips only the air attack while
-                // submerged, then still executes this event's links. Mission
-                // 7 uses those links to deliver the aircraft carrier order.
-                if (State.Depth == Depth.Surface)
-                {
-                    // Original timer advances only while this event is
-                    // actually triggered at the surface, not outside it.
-                    item.Cooldown = Math.Max(0, item.Cooldown - nativeAiMilliseconds / 1000d);
-                    if (item.Cooldown <= 0) { SpawnAirRaid(); item.Cooldown = 10; }
-                }
+                // Keep counting while inside the zone at any depth. Only
+                // the raid itself requires surfacing; links also run submerged.
+                item.Cooldown = Math.Max(0, item.Cooldown - nativeAiMilliseconds / 1000d);
+                if (State.Depth == Depth.Surface && item.Cooldown <= 0) { SpawnAirRaid(); item.Cooldown = 10; }
                 break;
             case 5:
                 int textId = Param(0) * 256 + Param(1);
