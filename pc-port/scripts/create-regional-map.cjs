@@ -3,16 +3,28 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const source = name => JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../work/ne-' + name + '.geojson'), 'utf8'));
-const columns = 176, rows = 152, w = columns * 2, h = rows * 2;
-const west = 79, north = 22, sampleDegrees = .075;
+const doubling = process.argv.includes('--double-southeast');
+const extending = doubling || process.argv.includes('--southeast');
+const directory = path.resolve(__dirname, '../content/regions');
+const oldStem = 'bay-andaman-malacca';
+const stem = extending ? 'bay-andaman-southeast' : oldStem;
+const baseStem = doubling ? stem : oldStem;
+const outputDirectory = process.argv.find(arg => arg.startsWith('--output='))?.slice(9) ?? directory;
+const prior = extending ? fs.readFileSync(path.join(directory, baseStem + '.dat')) : null;
+const priorColumns = prior?.[0] ?? 0, priorRows = prior?.readUInt16BE(1) ?? 0;
+const columns = doubling ? 351 : extending ? 236 : 176, rows = doubling ? 353 : extending ? 226 : 152, w = columns * 2, h = rows * 2;
+const northRows = doubling ? 50 : 0, priorTop = northRows * 2;
+if (prior && (prior.length !== 3 + priorColumns * priorRows || priorColumns >= columns || priorRows >= rows))
+  throw new Error('Invalid source chart for the southeast extension.');
+const west = 79, north = 22 + northRows * .15, sampleDegrees = .075;
 const depth = new Uint8Array(w * h);
 // Scanline fill: intersect each coastline ring with the sample latitude,
 // then fill alternating intervals. Interior rings retain their holes.
 for (const feature of source('land').features) {
   const polygons = feature.geometry.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry.coordinates;
   for (const rings of polygons) {
-    if (!rings[0].some(([x]) => x >= west && x <= west + w * sampleDegrees) ||
-        !rings[0].some(([, y]) => y <= north && y >= north - h * sampleDegrees)) continue;
+    if (!rings[0].some(([x]) => x >= west) || !rings[0].some(([x]) => x <= west + w * sampleDegrees) ||
+        !rings[0].some(([, y]) => y <= north) || !rings[0].some(([, y]) => y >= north - h * sampleDegrees)) continue;
     for (let y = 0; y < h; y++) {
       const latitude = north - y * sampleDegrees;
       const cross = [];
@@ -33,7 +45,7 @@ for (const feature of source('land').features) {
 // geography, so preservation takes priority over exact longitude alignment.
 const original = fs.readFileSync(path.resolve(__dirname, '../content/original/be.dat'));
 const originalColumns = original[0], originalRows = original.readUInt16BE(1);
-const left = 86 * 2, top = 36 * 2;
+const left = 86 * 2, top = 36 * 2 + priorTop;
 const right = left + originalColumns * 2 - 1, bottom = top + originalRows * 2 - 1;
 function originalDepth(x, y) {
   x -= left;
@@ -78,6 +90,7 @@ for (let x = 1; x < w - 1; x++) for (let y = 1; y < h - 1; y++) {
   if (neighbours <= 2) depth[x * h + y] = 0;
   if (neighbours >= 6) depth[x * h + y] = 3;
 }
+if (!doubling) {
 // Keep Singapore distinct from Johor, with a navigable strait on both sides.
 // Rasterized at 0.075°, the surrounding shoals and islets are too fragmented.
 for (let x = 325; x <= 348; x++) for (let y = 276; y <= 285; y++)
@@ -127,6 +140,27 @@ for (let x = 0; x < w - 2; x += 2) for (let y = 0; y < h - 2; y += 2) {
   for (let dx = 0; dx <= 2; dx++) for (let dy = 0; dy <= 2; dy++)
     if (!inOriginal(x + dx, y + dy)) depth[(x + dx) * h + y + dy] = 3;
 }
+}
+if (prior) {
+  const edgeX = priorColumns * 2 - 1, edgeY = priorRows * 2 - 1;
+  const oldLand = (x, y) => {
+    x = Math.max(0, Math.min(edgeX, x)); y = Math.max(0, Math.min(edgeY, y - priorTop));
+    return (prior[3 + (x >> 1) * priorRows + (y >> 1)] >> (6 - (x % 2) * 2 - (y % 2) * 4) & 3) === 3;
+  };
+  const unsigned = depth.slice(), newLand = (x, y) => {
+    x = Math.max(0, Math.min(w - 1, x)); y = Math.max(0, Math.min(h - 1, y));
+    return unsigned[x * h + y] === 3;
+  };
+  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {
+    const distance = Math.hypot(Math.max(0, x - edgeX), Math.max(0, priorTop - y, y - priorTop - edgeY));
+    if (distance === 0) depth[x * h + y] = oldLand(x, y) ? 3 : 0;
+    else if (distance < 10) {
+      const blend = distance / 10;
+      depth[x * h + y] = signedDistance(oldLand, x, y, 6) * (1 - blend) +
+        signedDistance(newLand, x, y, 6) * blend > 0 ? 3 : 0;
+    }
+  }
+}
 const land = depth.slice();
 for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {
   if (land[x * h + y]) continue;
@@ -136,23 +170,29 @@ for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {
       nearest = Math.min(nearest, dx * dx + dy * dy);
   depth[x * h + y] = nearest <= 1 ? 2 : nearest <= 9 ? 1 : 0;
 }
-const output = Buffer.alloc(3 + columns * rows);
-output[0] = columns;
-output.writeUInt16BE(rows, 1);
+const header = columns > 255 ? 5 : 3;
+const output = Buffer.alloc(header + columns * rows);
+if (header === 5) output.writeUInt16BE(columns, 1);
+else output[0] = columns;
+output.writeUInt16BE(rows, header - 2);
 for (let x = 0; x < columns; x++) for (let y = 0; y < rows; y++) {
   const i = 2 * x * h + 2 * y;
-  output[3 + x * rows + y] = depth[i] << 6 | depth[i + h] << 4 | depth[i + 1] << 2 | depth[i + h + 1];
+  output[header + x * rows + y] = depth[i] << 6 | depth[i + h] << 4 | depth[i + 1] << 2 | depth[i + h + 1];
 }
 // Restore the exact packed depth values, including the original shallows.
 for (let x = 0; x < originalColumns; x++)
-  original.copy(output, 3 + (left / 2 + x) * rows + top / 2,
+  original.copy(output, header + (left / 2 + x) * rows + top / 2,
     3 + x * originalRows, 3 + (x + 1) * originalRows);
-const directory = path.resolve(__dirname, '../content/regions');
-fs.mkdirSync(directory, { recursive: true });
-fs.writeFileSync(path.join(directory, 'bay-andaman-malacca.dat'), output);
-const places = [];
-const decorations = [];
-const occupiedTiles = new Set();
+if (prior)
+  for (let x = 0; x < priorColumns; x++)
+    prior.copy(output, header + x * rows + northRows, 3 + x * priorRows, 3 + (x + 1) * priorRows);
+fs.mkdirSync(outputDirectory, { recursive: true });
+fs.writeFileSync(path.join(outputDirectory, stem + '.dat'), output);
+const previousPlaces = prior ? JSON.parse(fs.readFileSync(path.join(directory, baseStem + '.places.json'), 'utf8').replace(/^\uFEFF/, ''))
+  .map(p => ({ ...p, Position: { ...p.Position, Y: p.Position.Y + northRows * 24 }})) : [];
+const places = previousPlaces.filter(p => !p.TileSprite);
+const decorations = previousPlaces.filter(p => p.TileSprite);
+const occupiedTiles = new Set(decorations.map(p => p.Position.Y / 24 * columns + p.Position.X / 24));
 function addTile(name, x, y, sprite, overlayOnly = false, quarterTurns = 0, mirrorX = false) {
   const tile = { Name: name, Position: { X: x * 24, Y: y * 24 }, Port: false, TileSprite: sprite };
   if (overlayOnly) tile.OverlayOnly = true;
@@ -161,7 +201,7 @@ function addTile(name, x, y, sprite, overlayOnly = false, quarterTurns = 0, mirr
   decorations.push(tile);
   occupiedTiles.add(y * columns + x);
 }
-const landCorner = (x, y) => output[3 + x * rows + y] >> 6 === 3;
+const landCorner = (x, y) => output[header + x * rows + y] >> 6 === 3;
 function landMask(x, y) {
   return Number(landCorner(x, y)) + 2 * Number(landCorner(x + 1, y)) +
     4 * Number(landCorner(x, y + 1)) + 8 * Number(landCorner(x + 1, y + 1));
@@ -169,7 +209,7 @@ function landMask(x, y) {
 const originalLeft = left / 2, originalTop = top / 2;
 const insideOriginal = (x, y) => x >= originalLeft && x < originalLeft + originalColumns &&
   y >= originalTop && y < originalTop + originalRows;
-for (let x = 0; x < originalColumns - 1; x++)
+if (!prior) for (let x = 0; x < originalColumns - 1; x++)
   for (let y = 0; y < originalRows - 1; y++)
     if (x * y % 9 === 8 && landMask(originalLeft + x, originalTop + y) === 15)
       addTile('原版营地', originalLeft + x, originalTop + y, 337);
@@ -178,7 +218,7 @@ const originalHarbours = [
   [47, 44, 392], [48, 44, 391], [47, 45, 393], [48, 45, 390],
   [31, 88, 388], [32, 88, 390],
 ];
-for (const [x, y, sprite] of originalHarbours)
+if (!prior) for (const [x, y, sprite] of originalHarbours)
   addTile('原版港口图块', originalLeft + x, originalTop + y, sprite);
 
 // Choose a pier with the land on the same side as the rasterized shoreline.
@@ -189,7 +229,8 @@ function locateTile(x, y, port) {
   let best, distance = port ? 3.5 : 2.5;
   for (let column = Math.max(0, Math.floor(x - distance)); column <= Math.min(columns - 2, x + distance); column++)
     for (let row = Math.max(0, Math.floor(y - distance)); row <= Math.min(rows - 2, y + distance); row++) {
-      if (insideOriginal(column, row) || occupiedTiles.has(row * columns + column)) continue;
+      if (insideOriginal(column, row) || prior && column < priorColumns && row >= northRows && row < northRows + priorRows ||
+          occupiedTiles.has(row * columns + column)) continue;
       const mask = landMask(column, row);
       const sprite = port ? pierByLandMask.get(mask) : mask === 15 ? 337 : undefined;
       const offset = Math.hypot(column + 0.5 - x, row + 0.5 - y);
@@ -226,7 +267,7 @@ for (const [layer, port] of [['ports', true], ['populated_places_simple', false]
     const [longitude, latitude] = feature.geometry.coordinates;
     const x = (longitude - west) / sampleDegrees, y = (north - latitude) / sampleDegrees;
     if (x < 1 || y < 1 || x >= w - 2 || y >= h - 2 ||
-        insideOriginal(x / 2, y / 2)) continue;
+        insideOriginal(x / 2, y / 2) || prior && x / 2 < priorColumns - 1 && y / 2 >= northRows && y / 2 < northRows + priorRows - 1) continue;
     if (!port && feature.properties.pop_max < 25000 && feature.properties.scalerank > 6) continue;
     const name = feature.properties.name;
     if (port && (name === 'Yangon' || name === 'Phnom Penh')) continue;
@@ -235,7 +276,7 @@ for (const [layer, port] of [['ports', true], ['populated_places_simple', false]
       { X: Math.round(x * 12), Y: Math.round(y * 12) };
     if (places.some(p => Math.hypot(p.Position.X - Position.X, p.Position.Y - Position.Y) <
       (port ? 100 : p.Port ? 42 : 36) || p.Name === Name && p.Port)) continue;
-    const plan = port && portPlans.get(Name);
+    const plan = port && !doubling && portPlans.get(Name);
     if (plan) {
       for (const [dy, row] of plan.tiles.entries())
         for (let dx = 0; dx < row.length; dx++) {
@@ -257,7 +298,7 @@ for (const [layer, port] of [['ports', true], ['populated_places_simple', false]
     places.push({ Name, Position, Port: port });
   }
 }
-for (const [Name, x, y] of [['仰光港',34,3],['墨吉港',47,44],['棉兰港',32,88]])
+if (!prior) for (const [Name, x, y] of [['仰光港',34,3],['墨吉港',47,44],['棉兰港',32,88]])
   places.push({ Name, Position: { X: (left / 2 + x) * 24, Y: (top / 2 + y) * 24 }, Port: true });
-fs.writeFileSync(path.join(directory, 'bay-andaman-malacca.places.json'), JSON.stringify(places.concat(decorations), null, 2) + '\n');
+fs.writeFileSync(path.join(outputDirectory, stem + '.places.json'), JSON.stringify(places.concat(decorations), null, 2) + '\n');
 console.log(`区域地名：港口 ${places.filter(p => p.Port).length}、城市 ${places.filter(p => !p.Port).length}、图块 ${decorations.length}`);

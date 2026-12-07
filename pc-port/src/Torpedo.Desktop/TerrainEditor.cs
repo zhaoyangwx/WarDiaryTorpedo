@@ -273,7 +273,7 @@ internal sealed partial class TerrainEditor : Form
     }
     private LegacyMap ReadMap(string path)
     {
-        if (new FileInfo(path).Length > 3 + 180 * 180) throw new InvalidDataException("海图超过可编辑尺寸。");
+        if (new FileInfo(path).Length > LegacyMap.MaxCustomFileBytes) throw new InvalidDataException("海图超过可编辑尺寸。");
         return new LegacyMap(File.ReadAllBytes(path), true);
     }
     private string? ChooseChartFile()
@@ -292,17 +292,15 @@ internal sealed partial class TerrainEditor : Form
         if (!Discard()) return;
         using var dialog = new Form { Text = "新建空白海图", ClientSize = new(320, 172), StartPosition = FormStartPosition.CenterParent,
             AutoScaleMode = AutoScaleMode.Dpi, Font = Font };
-        var width = new NumericUpDown { Minimum = 1, Maximum = 179, Value = 80, Dock = DockStyle.Top };
-        var height = new NumericUpDown { Minimum = 1, Maximum = 179, Value = 60, Dock = DockStyle.Top };
+        var width = new NumericUpDown { Minimum = 1, Maximum = LegacyMap.MaxCustomColumns - 1, Value = 80, Dock = DockStyle.Top };
+        var height = new NumericUpDown { Minimum = 1, Maximum = LegacyMap.MaxCustomRows - 1, Value = 60, Dock = DockStyle.Top };
         var create = new Button { Text = "创建", DialogResult = DialogResult.OK, Dock = DockStyle.Bottom, Height = 36 };
         dialog.Controls.AddRange([height, new Label { Text = "高度（格）", Dock = DockStyle.Top }, width,
             new Label { Text = "宽度（格）", Dock = DockStyle.Top }, create]);
         dialog.AcceptButton = create;
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
         int columns = (int)width.Value + 1, rows = (int)height.Value + 1;
-        var bytes = new byte[3 + columns * rows];
-        bytes[0] = (byte)columns; bytes[2] = (byte)rows;
-        map = new(bytes, true); ResetHistory(null);
+        map = new(LegacyMap.CreateBlank(columns, rows), true); ResetHistory(null);
     }
     private void SaveAs()
     {

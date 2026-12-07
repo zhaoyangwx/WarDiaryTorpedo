@@ -3,6 +3,9 @@ namespace Torpedo.Core;
 
 public sealed partial class LegacyMap
 {
+    public const int MaxCustomColumns = 2401;
+    public const int MaxCustomRows = 1201;
+    public const int MaxCustomFileBytes = 5 + MaxCustomColumns * MaxCustomRows;
     private readonly byte[][] cells;
     public int Columns { get; }
     public int Rows { get; }
@@ -12,10 +15,14 @@ public sealed partial class LegacyMap
     public LegacyMap(byte[] bytes, bool isCustom = false)
     {
         var r = new BigEndianReader(bytes);
-        Columns = r.Byte(); Rows = r.UInt16();
+        Columns = r.Byte();
+        bool wide = Columns == 0 && isCustom;
+        if (wide) Columns = r.UInt16();
+        Rows = r.UInt16();
         IsCustom = isCustom;
-        if (isCustom && (Columns > 180 || Rows > 180)) throw new InvalidDataException("自定义战区最多 179 × 179 格。");
-        if (Columns < 2 || Rows < 2 || bytes.Length != 3 + Columns * Rows)
+        if (isCustom && (Columns > MaxCustomColumns || Rows > MaxCustomRows))
+            throw new InvalidDataException("自定义战区最多 2400 × 1200 格。");
+        if (Columns < 2 || Rows < 2 || bytes.Length != (wide ? 5 : 3) + Columns * Rows)
             throw new InvalidDataException("Invalid original map.");
         cells = Enumerable.Range(0, Columns).Select(_ => r.Bytes(Rows)).ToArray();
     }
@@ -23,11 +30,21 @@ public sealed partial class LegacyMap
     {
         if (left < 0 || top < 0 || columns < 2 || rows < 2 || columns > Columns - left || rows > Rows - top)
             throw new ArgumentException("战区超出底图范围。");
-        var bytes = new byte[3 + columns * rows];
-        bytes[0] = (byte)columns;
-        System.Buffers.Binary.BinaryPrimitives.WriteUInt16BigEndian(bytes.AsSpan(1), (ushort)rows);
+        var bytes = CreateBlank(columns, rows);
+        int header = columns > byte.MaxValue ? 5 : 3;
         for (int x = 0; x < columns; x++)
-            cells[left + x].AsSpan(top, rows).CopyTo(bytes.AsSpan(3 + x * rows, rows));
+            cells[left + x].AsSpan(top, rows).CopyTo(bytes.AsSpan(header + x * rows, rows));
+        return bytes;
+    }
+    public static byte[] CreateBlank(int columns, int rows)
+    {
+        if (columns is < 2 or > MaxCustomColumns || rows is < 2 or > MaxCustomRows)
+            throw new ArgumentOutOfRangeException(nameof(columns), "自定义战区最多 2400 × 1200 格。");
+        bool wide = columns > byte.MaxValue;
+        var bytes = new byte[(wide ? 5 : 3) + columns * rows];
+        if (wide) System.Buffers.Binary.BinaryPrimitives.WriteUInt16BigEndian(bytes.AsSpan(1), (ushort)columns);
+        else bytes[0] = (byte)columns;
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt16BigEndian(bytes.AsSpan(wide ? 3 : 1), (ushort)rows);
         return bytes;
     }
     public int DepthAt(double x, double y)

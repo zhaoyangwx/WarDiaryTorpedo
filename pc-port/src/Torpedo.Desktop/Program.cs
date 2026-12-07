@@ -81,6 +81,29 @@ internal static class Program
                     }
                 }
                 portSheet.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "regional-ports.png"));
+                var world = new LegacyMap(LegacyMap.CreateBlank(LegacyMap.MaxCustomColumns, LegacyMap.MaxCustomRows), true);
+                int sampleX = world.Width / 24, sampleY = world.Height / 24;
+                for (int dy = -12; dy <= 12; dy++)
+                    for (int dx = -18; dx <= 18; dx++)
+                        if (dx * dx / 324d + dy * dy / 144d <= 1)
+                            world.PaintDepth(sampleX + dx, sampleY + dy, 3);
+                using (var worldArt = new OriginalArt(content))
+                using (var worldPreview = new Bitmap(640, 360))
+                {
+                    worldArt.EnsureMap(world);
+                    using var graphics = Graphics.FromImage(worldPreview);
+                    OriginalArt.Configure(graphics);
+                    worldArt.DrawMap(graphics, new(320 - world.Width / 2d, 180 - world.Height * .375), 1, worldPreview.Size);
+                    worldPreview.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "world-map-chunks.png"));
+                }
+                string southeast = Path.Combine(root, "pc-port", "user-data", "关卡", "自由猎杀·南海与爪哇海.mission.json");
+                if (File.Exists(southeast))
+                {
+                    var expanded = new Simulation(content);
+                    expanded.Load(southeast);
+                    using var chart = regionArt.StrategicMap(expanded, true);
+                    chart.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "southeast-chart.png"));
+                }
                 using var shoreWindow = new Form { StartPosition = FormStartPosition.Manual,
                     Location = new Point(-20000, -20000), ClientSize = new Size(1120, 730) };
                 using var shoreCanvas = new SeaCanvas(region, regionArt) { Dock = DockStyle.Fill };

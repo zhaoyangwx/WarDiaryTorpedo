@@ -83,7 +83,7 @@ internal sealed partial class OriginalArt : IDisposable
         }
         int velocity = 20520, position = 0;
         for (int i = 0; i < 360; i++) { int n = position / 57; position += (velocity -= n) / 57; sine[i] = n; }
-        Map = new Bitmap(content.Map.Width, content.Map.Height * 3 / 4);
+        Map = new Bitmap(content.Map.Width, content.Map.Height * 3 / 4, PixelFormat.Format32bppPArgb);
         EnsureMap(content.Map);
     }
     private RegionalPlace[]? renderedPlaces;
@@ -147,52 +147,98 @@ internal sealed partial class OriginalArt : IDisposable
             map.Changed += TerrainChanged; dirtyTiles.Clear();
         }
         renderedMap = map; renderedRevision = map.Revision;
+        if (UsesMapChunks(map))
+        {
+            if (full) ClearMapChunks();
+            else foreach (var cell in dirtyTiles)
+                if (mapChunks.Remove((cell.X / MapChunkSize, cell.Y / MapChunkSize), out var oldChunk))
+                {
+                    oldChunk.Image.Dispose();
+                    oldChunk.HalfSize?.Dispose();
+                }
+            chunkDecorations = decorations;
+            dirtyTiles.Clear();
+            return;
+        }
+        ClearMapChunks();
         if (Map.Width != map.Width || Map.Height != map.Height * 3 / 4)
         {
-            var replacement = new Bitmap(map.Width, map.Height * 3 / 4);
+            var replacement = new Bitmap(map.Width, map.Height * 3 / 4, PixelFormat.Format32bppPArgb);
             Map.Dispose();
             Map = replacement;
         }
         using var g = Graphics.FromImage(Map); Configure(g);
         using var background = new SolidBrush(Color.FromArgb(38, 83, 107));
         if (full) g.Clear(background.Color);
-        for (int y = 0; y < map.Rows - 1; y++)
-            for (int x = 0; x < map.Columns - 1; x++)
-            {
-                if (!full && !dirtyTiles.Contains((x, y))) continue;
-                int[] tile = map.Tile(x, y);
-                int harbour = -1;
-                for (int i = 0; !map.IsCustom && i < OriginalTables.HarbourX.Length; i++)
-                    if (OriginalTables.HarbourX[i] == x && OriginalTables.HarbourY[i] == y) { harbour = i; tile[2] = OriginalTables.HarbourSprites[i]; break; }
-                if (decorations.TryGetValue((x, y), out var decoration) && !decoration.OverlayOnly)
-                {
-                    if (decoration.TileSprite == 337 && map.LandTile(x, y)) tile[0] = decoration.TileSprite;
-                    if (decoration.TileSprite != 337)
-                    {
-                        harbour = decoration.TileSprite;
-                        tile[2] = decoration.MirrorX ? -1 : decoration.TileSprite;
-                    }
-                }
-                // Original renderer clips each tile, then fills uncovered portions
-                // using adjacent water samples before applying shore overlays.
-                g.SetClip(new Rectangle(x * 24, y * 18, 24, 18));
-                if (!full) g.FillRectangle(background, x * 24, y * 18, 24, 18);
-                if (tile[0] >= 0) Draw(g, tile[0], x * 24, y * 18, 1);
-                if (!map.LandTile(x, y) && harbour < 0)
-                {
-                    foreach (var offset in new[] { (1, 0), (0, 1), (1, 1) })
-                    {
-                        int id = map.BaseTile(x + offset.Item1, y + offset.Item2);
-                        if (id >= 0) Draw(g, id, (x + offset.Item1) * 24, (y + offset.Item2) * 18, 1);
-                    }
-                }
-                for (int i = 1; i < 3; i++) if (tile[i] >= 0) Draw(g, tile[i], x * 24, y * 18, 1);
-                if (decoration != null && (decoration.MirrorX || decoration.OverlayOnly &&
-                    (decoration.TileSprite != 337 || map.LandTile(x, y))))
-                    DrawPlaceOverlay(g, decoration, x * 24, y * 18);
-                g.ResetClip();
-            }
+        if (full)
+        {
+            for (int y = 0; y < map.Rows - 1; y++)
+                for (int x = 0; x < map.Columns - 1; x++)
+                    RenderMapTile(g, map, decorations, x, y, x * 24, y * 18, null);
+        }
+        else
+            foreach (var (x, y) in dirtyTiles)
+                if (x >= 0 && x < map.Columns - 1 && y >= 0 && y < map.Rows - 1)
+                    RenderMapTile(g, map, decorations, x, y, x * 24, y * 18, background);
         dirtyTiles.Clear();
+    }
+
+    private void RenderMapTile(Graphics g, LegacyMap map, Dictionary<(int, int), RegionalPlace> decorations,
+        int x, int y, int px, int py, Brush? clear, bool cacheTile = false)
+    {
+        int[] tile = map.Tile(x, y);
+        int harbour = -1;
+        for (int i = 0; !map.IsCustom && i < OriginalTables.HarbourX.Length; i++)
+            if (OriginalTables.HarbourX[i] == x && OriginalTables.HarbourY[i] == y) { harbour = i; tile[2] = OriginalTables.HarbourSprites[i]; break; }
+        if (decorations.TryGetValue((x, y), out var decoration) && !decoration.OverlayOnly)
+        {
+            if (decoration.TileSprite == 337 && map.LandTile(x, y)) tile[0] = decoration.TileSprite;
+            if (decoration.TileSprite != 337)
+            {
+                harbour = decoration.TileSprite;
+                tile[2] = decoration.MirrorX ? -1 : decoration.TileSprite;
+            }
+        }
+        bool fillWater = !map.LandTile(x, y) && harbour < 0;
+        var layers = (Base: tile[0], Shore: tile[1], Overlay: tile[2],
+            East: fillWater ? map.BaseTile(x + 1, y) : -1,
+            South: fillWater ? map.BaseTile(x, y + 1) : -1,
+            SouthEast: fillWater ? map.BaseTile(x + 1, y + 1) : -1);
+        if (cacheTile && decoration == null)
+        {
+            if (!mapTileImages.TryGetValue(layers, out var image) && mapTileImages.Count < 2048)
+            {
+                image = new Bitmap(24, 18, PixelFormat.Format32bppPArgb);
+                using var target = Graphics.FromImage(image);
+                Configure(target);
+                target.Clear(Color.FromArgb(38, 83, 107));
+                DrawLayers(target, 0, 0);
+                mapTileImages.Add(layers, image);
+            }
+            if (image != null)
+            {
+                g.DrawImageUnscaled(image, px, py);
+                return;
+            }
+        }
+        // Adjacent water and shore overlays can extend past the tile edge.
+        g.SetClip(new Rectangle(px, py, 24, 18));
+        if (clear != null) g.FillRectangle(clear, px, py, 24, 18);
+        DrawLayers(g, px, py);
+        if (decoration != null && (decoration.MirrorX || decoration.OverlayOnly &&
+            (decoration.TileSprite != 337 || map.LandTile(x, y))))
+            DrawPlaceOverlay(g, decoration, px, py);
+        g.ResetClip();
+
+        void DrawLayers(Graphics target, int left, int top)
+        {
+            if (layers.Base >= 0) Draw(target, layers.Base, left, top, 1);
+            if (layers.East >= 0) Draw(target, layers.East, left + 24, top, 1);
+            if (layers.South >= 0) Draw(target, layers.South, left, top + 18, 1);
+            if (layers.SouthEast >= 0) Draw(target, layers.SouthEast, left + 24, top + 18, 1);
+            if (layers.Shore >= 0) Draw(target, layers.Shore, left, top, 1);
+            if (layers.Overlay >= 0) Draw(target, layers.Overlay, left, top, 1);
+        }
     }
     private void TerrainChanged(TerrainEdit edit)
     {
@@ -204,15 +250,27 @@ internal sealed partial class OriginalArt : IDisposable
     public void DrawMap(Graphics graphics, WorldPoint origin, double zoom, Size viewport)
     {
         int x = (int)Math.Round(origin.X), y = (int)Math.Round(origin.Y);
-        var source = new Rectangle(0, 0, Map.Width, Map.Height);
-        if (zoom == Camera.ZoomLevels[^1])
+        var previousMode = graphics.CompositingMode;
+        graphics.CompositingMode = CompositingMode.SourceCopy;
+        try
         {
-            // Preserve the 8× pixel grid without a map-sized destination surface.
-            source.Intersect(Rectangle.FromLTRB((int)Math.Floor(-x / zoom), (int)Math.Floor(-y / zoom),
-                (int)Math.Ceiling((viewport.Width - x) / zoom), (int)Math.Ceiling((viewport.Height - y) / zoom)));
+            if (renderedMap is LegacyMap map && UsesMapChunks(map)) DrawMapChunks(graphics, map, x, y, zoom, viewport);
+            else DrawMapBitmap(graphics, Map, x, y, zoom, viewport);
         }
-        if (source.Width == 0 || source.Height == 0) return;
-        graphics.DrawImage(Map, new Rectangle(x + (int)(source.X * zoom), y + (int)(source.Y * zoom),
+        finally { graphics.CompositingMode = previousMode; }
+    }
+
+    private static void DrawMapBitmap(Graphics graphics, Bitmap bitmap, int x, int y, double zoom, Size viewport)
+    {
+        // Crop before scaling. Keep source edges aligned to whole destination
+        // pixels, including pairs of source pixels at 0.5×.
+        int grid = zoom < 1 ? 2 : 1;
+        double step = grid * zoom;
+        var source = Rectangle.FromLTRB(grid * (int)Math.Floor(-x / step), grid * (int)Math.Floor(-y / step),
+            grid * (int)Math.Ceiling((viewport.Width - x) / step), grid * (int)Math.Ceiling((viewport.Height - y) / step));
+        source.Intersect(new Rectangle(Point.Empty, bitmap.Size));
+        if (source.Width <= 0 || source.Height <= 0) return;
+        graphics.DrawImage(bitmap, new Rectangle(x + (int)(source.X * zoom), y + (int)(source.Y * zoom),
             (int)(source.Width * zoom), (int)(source.Height * zoom)), source, GraphicsUnit.Pixel);
     }
     public static void Configure(Graphics g)
@@ -318,6 +376,8 @@ internal sealed partial class OriginalArt : IDisposable
     {
         if (renderedMap != null) renderedMap.Changed -= TerrainChanged;
         foreach (var entry in vesselImages.Values) entry.Image.Dispose();
+        ClearMapChunks();
+        foreach (var tile in mapTileImages.Values) tile.Dispose();
         Map.Dispose(); foreach (var image in scaledSprites.Values) image.Dispose();
         strategicBackdrop?.Dispose();
         foreach (var image in placeOverlays.Values) image.Dispose();

@@ -4,21 +4,77 @@
 using System.Text.Json;
 using Torpedo.Core;
 
-if (args.Length != 2) throw new ArgumentException("用法：create-regional-hunt.cs <仓库目录> <输出关卡文件>");
+if (args.Length is < 2 or > 4) throw new ArgumentException("用法：create-regional-hunt.cs <仓库目录> <输出关卡文件> [用于扩展的原关卡] [北扩后的海图路径，不含扩展名]");
+if (File.Exists(args[1])) throw new IOException("输出关卡已存在，请使用新的文件路径。");
+bool expanding = args.Length >= 3, doubling = args.Length == 4;
 var port = Path.Combine(args[0], "pc-port");
-var chart = Path.Combine(port, "content", "regions", "bay-andaman-malacca");
+var chart = doubling ? args[3] : Path.Combine(port, "content", "regions", expanding ? "bay-andaman-southeast" : "bay-andaman-malacca");
 var content = new LegacyContent(Path.Combine(port, "content", "original"));
 var game = new Simulation(content);
 var origin = new WorldPoint(86 * 24, 36 * 24);
-game.StartRegionalHunt(File.ReadAllBytes(chart + ".dat"), "自由猎杀·印度洋扩展海域", origin, false);
+var terrain = File.ReadAllBytes(chart + ".dat");
+var chartPlaces = JsonSerializer.Deserialize<RegionalPlace[]>(File.ReadAllText(chart + ".places.json"))!;
+var newPortNames = new HashSet<string>();
+if (expanding)
+{
+    var prior = JsonSerializer.Deserialize<GameState>(File.ReadAllText(args[2])) ?? throw new InvalidDataException("原关卡无法读取。");
+    var oldTerrain = prior.CustomMap ?? throw new InvalidDataException("原关卡没有区域底图。");
+    if (prior.RegionalHunt == null || oldTerrain[0] != (doubling ? 236 : 176) ||
+        oldTerrain[1] != 0 || oldTerrain[2] != (doubling ? 226 : 152))
+        throw new InvalidDataException("原关卡与东南扩展的海图范围不匹配。");
+    var oldMap = new LegacyMap(oldTerrain, true);
+    var expanded = new LegacyMap(terrain, true);
+    int northRows = doubling ? 50 : 0, northOffset = northRows * 24, header = terrain[0] == 0 ? 5 : 3;
+    WorldPoint ShiftNorth(WorldPoint p) => new(p.X, p.Y + northOffset);
+    for (int x = 0; x < oldMap.Columns; x++)
+        oldTerrain.AsSpan(3 + x * oldMap.Rows, oldMap.Rows).CopyTo(terrain.AsSpan(header + x * expanded.Rows + northRows));
+    if (doubling)
+    {
+        if (prior.Seconds != 0) throw new InvalidDataException("请使用自定义关卡初始文件扩展海域。");
+        prior.RegionalHunt = prior.RegionalHunt with { OriginalOrigin = ShiftNorth(prior.RegionalHunt.OriginalOrigin) };
+        prior.RegionalPlaces = prior.RegionalPlaces.Select(p => p with { Position = ShiftNorth(p.Position) }).ToArray();
+        foreach (var vessel in prior.Vessels)
+        {
+            vessel.Position = ShiftNorth(vessel.Position);
+            if (vessel.MoveTarget is WorldPoint target) vessel.MoveTarget = ShiftNorth(target);
+            vessel.RegionalCourse = vessel.RegionalCourse.Select(ShiftNorth).ToList();
+        }
+        foreach (var item in prior.Events.Where(e => e.Id >= 2))
+            item.Definition = item.Definition with { Position = ShiftNorth(item.Definition.Position) };
+        foreach (int key in prior.CustomRoutes.Keys.ToArray())
+            prior.CustomRoutes[key] = prior.CustomRoutes[key].Select(route => route.Select(ShiftNorth).ToArray()).ToArray();
+        if (prior.ReferenceCenter is WorldPoint center) prior.ReferenceCenter = ShiftNorth(center);
+        prior.TerrainEdits = prior.TerrainEdits.Select(edit => edit with { Row = edit.Row + northRows }).ToList();
+    }
+    var additions = chartPlaces.Where(p => p.Position.X >= oldMap.Width || p.Position.Y < northOffset ||
+        p.Position.Y >= northOffset + oldMap.Height).ToArray();
+    newPortNames.UnionWith(additions.Where(p => p.Port && p.TileSprite == 0).Select(p => p.Name));
+    prior.CustomMap = terrain;
+    prior.RegionalPlaces = [.. prior.RegionalPlaces, .. additions.Where(p => !prior.RegionalPlaces.Contains(p))];
+    prior.CustomMissionName = "自由猎杀·南海与爪哇海";
+    prior.CustomBriefing += doubling ? "\n本次继续向北、东和南扩图，新增沿海港口防区。" :
+        "\n东南扩展至南海和爪哇海，新增港口泊位、巡逻和空袭区。";
+    prior.CustomMissionSourcePath = "";
+    var controller = prior.Events.Single(e => e.Id == prior.RegionalHunt.ReinforcementFallbackEvent);
+    controller.Definition = controller.Definition with { Position = new(expanded.Width / 2d, expanded.Height / 2d),
+        Width = expanded.Width, Height = expanded.Height };
+    string temporary = Path.GetFullPath(args[1]) + ".source-" + Guid.NewGuid().ToString("N");
+    try { File.WriteAllText(temporary, JsonSerializer.Serialize(prior)); game.Load(temporary); }
+    finally { File.Delete(temporary); }
+}
+else game.StartRegionalHunt(terrain, "自由猎杀·印度洋扩展海域", origin, false);
 var state = game.State;
-state.RegionalPlaces = JsonSerializer.Deserialize<RegionalPlace[]>(File.ReadAllText(chart + ".places.json"))!;
+if (!expanding)
+{
+state.RegionalPlaces = chartPlaces;
 state.CustomBriefing = "从原版自由猎杀的出航点出发。原战区的固定舰船、巡逻、雷区、补给、空袭和返航规则保留。"
     + "\n扩展港口增设停泊油轮、军舰巡逻和水面空袭区。随机无线电任务和常规增援覆盖整个海域。"
     + "\n东南向运输编队经马六甲驶往新加坡以东，西北向编队沿孟加拉湾转向斯里兰卡。返航仍使用原来的西侧区域。";
 state.CustomObjectiveText = "自由猎杀。完成巡航后，返回原战区西侧的返航区。";
+}
 var routes = state.CustomRoutes[0].ToList();
-int vesselId = 100, eventId = 60;
+int vesselId = Math.Max(100, state.Vessels.Max(v => v.Id) + 1);
+int eventId = Math.Max(60, state.Events.Max(e => e.Id) + 1);
 
 WorldPoint Shift(WorldPoint point, WorldPoint axis, double distance) => new(point.X + axis.X * distance, point.Y + axis.Y * distance);
 bool Water(WorldPoint point) => point.X >= 0 && point.Y >= 0 && point.X < game.Map.Width && point.Y < game.Map.Height &&
@@ -49,26 +105,40 @@ void AddEvent(int type, WorldPoint position, int width, int height, int[] parame
 }
 // Native regions keep their spawn intervals and chances. The fallback
 // supplies the same open-sea settings wherever no native region applies.
-int fallback = eventId;
-AddEvent(10, new(game.Map.Width / 2d, game.Map.Height / 2d), game.Map.Width, game.Map.Height, [20, 5]);
+int fallback = state.RegionalHunt?.ReinforcementFallbackEvent ?? eventId;
+if (!expanding) AddEvent(10, new(game.Map.Width / 2d, game.Map.Height / 2d), game.Map.Width, game.Map.Height, [20, 5]);
 
 // Heading faces land, and the patrol density follows the original ports:
 // outlying roadsteads get one escort, major anchorages get up to four.
-(string Name, int Heading, int Patrols)[] ports =
+(string Name, int Heading, int Patrols)[] ports = expanding ?
+[
+    ("Surabaya", 90, 4), ("Ho Chi Minh City", 270, 3), ("Haikou", 90, 2), ("Da Nang", 180, 2),
+    ("Beihai", 270, 1), ("Tanjung Pandan", 0, 1), ("Sanya", 270, 2), ("Zhanjiang", 270, 2),
+    ("Panjang", 180, 2), ("Tanjung Priok", 90, 4), ("Hai Phong", 270, 2), ("Semarang", 90, 2),
+    ("Kuching", 270, 2), ("Miri", 0, 1)
+] :
 [
     ("Singapore", 270, 4), ("Bangkok", 270, 3), ("Visakhapatnam", 270, 3),
     ("Colombo", 0, 3), ("Pondicherry", 180, 1), ("Trincomalee", 180, 3),
     ("Bassein", 0, 1), ("Malacca", 0, 2), ("Songkhla", 180, 2), ("Chennai", 180, 4),
     ("Pulau Pinang", 0, 3), ("Kakinada", 180, 2), ("Galle", 0, 2), ("Kemaman", 180, 1)
 ];
+if (doubling)
+    ports = state.RegionalPlaces.Where(p => p.Port && newPortNames.Contains(p.Name)).Select(p =>
+    {
+        int sprite = state.RegionalPlaces.First(tile => tile.Name == p.Name && tile.TileSprite != 0).TileSprite;
+        int heading = sprite switch { 390 => 0, 393 => 90, _ => 270 };
+        return (p.Name, heading, p.Name is "Hong Kong" or "Manila" or "Kaohsiung" ? 3 : 2);
+    }).ToArray();
 var placePatrols = new List<Action>();
-foreach (var (name, heading, patrols) in ports)
+foreach (var (name, fixedHeading, patrols) in ports)
 {
+    if (expanding && !newPortNames.Contains(name)) continue;
     var decoration = state.RegionalPlaces.Where(p => p.Name == name && p.TileSprite != 0).ToArray();
     var centre = new WorldPoint((decoration.Min(p => p.Position.X) + decoration.Max(p => p.Position.X) + 24) / 2,
         (decoration.Min(p => p.Position.Y) + decoration.Max(p => p.Position.Y) + 24) / 2);
-    var landward = Simulation.PreciseDirection(heading);
-    var transverse = Simulation.PreciseDirection(heading + 90);
+    int heading = fixedHeading;
+    WorldPoint landward = default, transverse = default;
     WorldPoint At(double offshore, double cross) => Shift(Shift(centre, landward, -offshore), transverse, cross);
     double[] stations = heading % 180 == 0 ? [-12, 12] : [-24, 0, 24];
     double hullHalf = OriginalTables.SegmentCounts[8] * content.Sprites[4].Width / 2d;
@@ -76,7 +146,14 @@ foreach (var (name, heading, patrols) in ports)
         .FirstOrDefault(distance => !Water(Shift(position, landward, distance)));
     // The original harbour groups use 24-unit station spacing. Rank complete
     // rows together so isolated headlands do not pull individual ships away.
-    var berths = (from cross in Enumerable.Range(-20, 41).Select(i => i * 4)
+    var berths = new[] { fixedHeading, (fixedHeading + 90) % 360, (fixedHeading + 270) % 360, (fixedHeading + 180) % 360 }
+        .Where(value => expanding || value == fixedHeading).Select(value =>
+    {
+        heading = value;
+        landward = Simulation.PreciseDirection(heading);
+        transverse = Simulation.PreciseDirection(heading + 90);
+        stations = heading % 180 == 0 ? [-12, 12] : [-24, 0, 24];
+        return (from cross in Enumerable.Range(-20, 41).Select(i => i * 4)
                   let row = stations.Select(station => (
                       from offshore in Enumerable.Range(0, 46).Select(i => i * 4)
                       let position = At(offshore, station + cross)
@@ -90,8 +167,14 @@ foreach (var (name, heading, patrols) in ports)
                   orderby row.Average(berth => berth.Offshore) + Math.Abs(cross) * 1.5 +
                       row.Average(berth => Math.Abs(berth.Bank - 34)) * 2 +
                       (row.Max(berth => berth.Offshore) - row.Min(berth => berth.Offshore)) * 2
-                  select row).FirstOrDefault() ?? throw new InvalidDataException($"找不到 {name} 的紧凑油轮泊位。");
-    foreach (var berth in berths)
+                  select row).FirstOrDefault();
+    }).FirstOrDefault(row => row != null);
+    if (berths == null)
+    {
+        if (!doubling) throw new InvalidDataException($"找不到 {name} 的紧凑油轮泊位。");
+        Console.WriteLine($"{name}: 没有足够的近岸泊位");
+    }
+    foreach (var berth in berths ?? [])
     {
         state.Vessels.Add(new Vessel { Id = vesselId++, Type = 8, Position = berth.Position, Heading = heading,
             Health = OriginalTables.Health[8] * 133 / 100, Anchored = true, Behavior = 1 });
@@ -124,7 +207,13 @@ foreach (var (name, heading, patrols) in ports)
                           var a = waypoints[i]; var b = waypoints[(i + 1) % waypoints.Length];
                           return Leg(a, b, 16) && nearbyShips.All(ship => DistanceToLeg(ship.Position, a, b) > 28);
                       })
-                      select waypoints).FirstOrDefault() ?? throw new InvalidDataException($"找不到 {name} 的巡逻航路。");
+                      select waypoints).FirstOrDefault();
+        if (patrol == null)
+        {
+            if (!doubling) throw new InvalidDataException($"找不到 {name} 的巡逻航路。");
+            Console.WriteLine($"{name}: 没有足够的巡逻水域");
+            return;
+        }
         int route = routes.Count;
         routes.Add(patrol);
         for (int i = 0; i < patrols; i++)
@@ -166,12 +255,11 @@ int AddCourse(params WorldPoint[] hints)
     Console.WriteLine($"Convoy {route}: {string.Join(" → ", course.Select(p => $"({p.X},{p.Y})"))}");
     return route;
 }
-int north = AddCourse(new(2860, 1070), new(2412, 816), new(2030, 650), new(1740, 510),
+int north = state.RegionalHunt?.NorthwestRoute ?? AddCourse(new(2860, 1070), new(2412, 816), new(2030, 650), new(1740, 510),
     new(1404, 540), new(1080, 750), new(840, 1032), new(600, 1464), new(540, 1848), new(486, 2268));
-int south = AddCourse(new(3240, 3024), new(3396, 2988), new(3528, 3096), new(3756, 3240),
+int south = state.RegionalHunt?.SoutheastRoute ?? AddCourse(new(3240, 3024), new(3396, 2988), new(3528, 3096), new(3756, 3240),
     new(3894, 3348), new(4056, 3372), new(4176, 3408));
 state.CustomRoutes[0] = routes.ToArray();
-state.RegionalHunt = new(origin, north, south, fallback);
-if (File.Exists(args[1])) throw new IOException("输出关卡已存在，请使用新的文件路径。");
+state.RegionalHunt ??= new(origin, north, south, fallback);
 game.Save(args[1]);
 new Simulation(content).Load(args[1]);

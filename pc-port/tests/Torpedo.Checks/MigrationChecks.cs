@@ -77,6 +77,23 @@ internal static class MigrationChecks
         Step(offscreen, 2);
         Check(remoteShip.Health < 14 && offscreen.State.Torpedoes.Count == 0, "视野外舰船未受到鱼雷命中伤害");
         Console.WriteLine("PASS: 8× 视野外的舰船仍可被鱼雷命中。");
+
+        var supplyScene = Isolated();
+        supplyScene.State.Depth = Depth.Deep;
+        var attacker = new Vessel { Id = 1, Type = 4, Position = new(water.X + 120, water.Y), Health = 14, Behavior = 1 };
+        var supply = new Vessel { Id = 2, Type = 14, Position = new(water.X + 144, water.Y), Health = 6, Behavior = 1 };
+        supplyScene.State.Vessels.AddRange([attacker, supply]);
+        Step(supplyScene, .05);
+        Check(attacker.TargetId != supply.Id && supply.Health == 6, "敌舰主动攻击了 14 型补给船");
+        attacker.TargetId = supply.Id;
+        attacker.Behavior = 9;
+        attacker.BehaviorStack.AddRange([1, 11]);
+        Step(supplyScene, .05);
+        Check(attacker.TargetId == -1 && attacker.Behavior == 1, "旧状态中的补给船锁定未解除");
+        attacker.Active = false;
+        supplyScene.State.Torpedoes.Add(new Torpedo.Core.Torpedo { Position = supply.Position, Previous = supply.Position, Speed = 1, Life = 1 });
+        Step(supplyScene, .05);
+        Check(supply.Health < 6, "14 型补给船未受到玩家鱼雷伤害");
         string directory = Path.Combine(root, "work", "checks"); Directory.CreateDirectory(directory);
         string customSave = Path.Combine(directory, "custom-v2.json"); game.Save(customSave);
         var restored = Isolated(); restored.Load(customSave);

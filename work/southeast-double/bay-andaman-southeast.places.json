@@ -1,0 +1,11574 @@
+[
+  {
+    "Name": "Singapore",
+    "Position": {
+      "X": 3972,
+      "Y": 4572
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bangkok",
+    "Position": {
+      "X": 3451,
+      "Y": 2543
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Visakhapatnam",
+    "Position": {
+      "X": 686,
+      "Y": 1889
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Colombo",
+    "Position": {
+      "X": 136,
+      "Y": 3608
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pondicherry",
+    "Position": {
+      "X": 132,
+      "Y": 2814
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Trincomalee",
+    "Position": {
+      "X": 353,
+      "Y": 3351
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bassein",
+    "Position": {
+      "X": 2516,
+      "Y": 2035
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Malacca",
+    "Position": {
+      "X": 3700,
+      "Y": 4360
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Songkhla",
+    "Position": {
+      "X": 3451,
+      "Y": 3563
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chennai",
+    "Position": {
+      "X": 208,
+      "Y": 2624
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pulau Pinang",
+    "Position": {
+      "X": 3416,
+      "Y": 3854
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kakinada",
+    "Position": {
+      "X": 524,
+      "Y": 2004
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Galle",
+    "Position": {
+      "X": 196,
+      "Y": 3755
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kemaman",
+    "Position": {
+      "X": 3913,
+      "Y": 4040
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Amaravati",
+    "Position": {
+      "X": 244,
+      "Y": 2075
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yangon",
+    "Position": {
+      "X": 2746,
+      "Y": 2034
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nagpur",
+    "Position": {
+      "X": 14,
+      "Y": 1332
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phnom Penh",
+    "Position": {
+      "X": 4146,
+      "Y": 2872
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kuala Lumpur",
+    "Position": {
+      "X": 3630,
+      "Y": 4218
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Warangal",
+    "Position": {
+      "X": 93,
+      "Y": 1838
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bhilai",
+    "Position": {
+      "X": 380,
+      "Y": 1326
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kelang",
+    "Position": {
+      "X": 3592,
+      "Y": 4233
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Naypyidaw",
+    "Position": {
+      "X": 2739,
+      "Y": 1557
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Johor Bahru",
+    "Position": {
+      "X": 3956,
+      "Y": 4483
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Raipur",
+    "Position": {
+      "X": 421,
+      "Y": 1322
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bhubaneswar",
+    "Position": {
+      "X": 1092,
+      "Y": 1476
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pekanbaru",
+    "Position": {
+      "X": 3588,
+      "Y": 4629
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Vientiane",
+    "Position": {
+      "X": 3776,
+      "Y": 1845
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nellore",
+    "Position": {
+      "X": 158,
+      "Y": 2410
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ipoh",
+    "Position": {
+      "X": 3530,
+      "Y": 3984
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chandrapur",
+    "Position": {
+      "X": 48,
+      "Y": 1525
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bukittinggi",
+    "Position": {
+      "X": 3418,
+      "Y": 4769
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kota Baharu",
+    "Position": {
+      "X": 3717,
+      "Y": 3741
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chiang Mai",
+    "Position": {
+      "X": 3197,
+      "Y": 1712
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Seremban",
+    "Position": {
+      "X": 3670,
+      "Y": 4286
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kuantan",
+    "Position": {
+      "X": 3891,
+      "Y": 4107
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sungai Petani",
+    "Position": {
+      "X": 3437,
+      "Y": 3816
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Cà Mau",
+    "Position": {
+      "X": 4184,
+      "Y": 3252
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kuala Terengganu",
+    "Position": {
+      "X": 3859,
+      "Y": 3867
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Alor Setar",
+    "Position": {
+      "X": 3420,
+      "Y": 3742
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nakhon Ratchasima",
+    "Position": {
+      "X": 3696,
+      "Y": 2320
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Brahmapur",
+    "Position": {
+      "X": 928,
+      "Y": 1629
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sambalpur",
+    "Position": {
+      "X": 795,
+      "Y": 1285
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Rajahmundry",
+    "Position": {
+      "X": 446,
+      "Y": 1995
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Rạch Giá",
+    "Position": {
+      "X": 4175,
+      "Y": 3118
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Khammam",
+    "Position": {
+      "X": 186,
+      "Y": 1955
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Karimnagar",
+    "Position": {
+      "X": 18,
+      "Y": 1766
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tirupati",
+    "Position": {
+      "X": 67,
+      "Y": 2536
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bago",
+    "Position": {
+      "X": 2802,
+      "Y": 1949
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ubon Ratchathani",
+    "Position": {
+      "X": 4133,
+      "Y": 2280
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Padangsidempuan",
+    "Position": {
+      "X": 3244,
+      "Y": 4498
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chirala",
+    "Position": {
+      "X": 214,
+      "Y": 2182
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Khon Kaen",
+    "Position": {
+      "X": 3813,
+      "Y": 2093
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Jaffna",
+    "Position": {
+      "X": 161,
+      "Y": 3172
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Udon Thani",
+    "Position": {
+      "X": 3806,
+      "Y": 1935
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Taiping",
+    "Position": {
+      "X": 3475,
+      "Y": 3942
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nakhon Si Thammarat",
+    "Position": {
+      "X": 3355,
+      "Y": 3376
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tanjungpinang",
+    "Position": {
+      "X": 4075,
+      "Y": 4573
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chon Buri",
+    "Position": {
+      "X": 3520,
+      "Y": 2576
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Thanjavur",
+    "Position": {
+      "X": 24,
+      "Y": 2997
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Lampang",
+    "Position": {
+      "X": 3277,
+      "Y": 1793
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ongole",
+    "Position": {
+      "X": 169,
+      "Y": 2239
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Puri",
+    "Position": {
+      "X": 1104,
+      "Y": 1549
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Batu Pahat",
+    "Position": {
+      "X": 3829,
+      "Y": 4424
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Machilipatnam",
+    "Position": {
+      "X": 349,
+      "Y": 2128
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Muar",
+    "Position": {
+      "X": 3771,
+      "Y": 4395
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Hinthada",
+    "Position": {
+      "X": 2635,
+      "Y": 1896
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Vizianagaram",
+    "Position": {
+      "X": 704,
+      "Y": 1822
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sittwe",
+    "Position": {
+      "X": 2221,
+      "Y": 1498
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Si Racha",
+    "Position": {
+      "X": 3509,
+      "Y": 2615
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Vellore",
+    "Position": {
+      "X": 24,
+      "Y": 2653
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Letpadan",
+    "Position": {
+      "X": 2679,
+      "Y": 1875
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Keluang",
+    "Position": {
+      "X": 3891,
+      "Y": 4394
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phitsanulok",
+    "Position": {
+      "X": 3404,
+      "Y": 2027
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Myingyan",
+    "Position": {
+      "X": 2623,
+      "Y": 1286
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Taunggyi",
+    "Position": {
+      "X": 2886,
+      "Y": 1395
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kanchipuram",
+    "Position": {
+      "X": 115,
+      "Y": 2667
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Battambang",
+    "Position": {
+      "X": 3872,
+      "Y": 2624
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pathum Thani",
+    "Position": {
+      "X": 3445,
+      "Y": 2477
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pattani",
+    "Position": {
+      "X": 3560,
+      "Y": 3622
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yala",
+    "Position": {
+      "X": 3566,
+      "Y": 3672
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Trang",
+    "Position": {
+      "X": 3297,
+      "Y": 3510
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ayutthaya",
+    "Position": {
+      "X": 3451,
+      "Y": 2423
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kumbakonam",
+    "Position": {
+      "X": 62,
+      "Y": 2968
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tiruvannamalai",
+    "Position": {
+      "X": 16,
+      "Y": 2758
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pyay",
+    "Position": {
+      "X": 2594,
+      "Y": 1709
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Batticaloa",
+    "Position": {
+      "X": 432,
+      "Y": 3485
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pakokku",
+    "Position": {
+      "X": 2574,
+      "Y": 1307
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Magway",
+    "Position": {
+      "X": 2547,
+      "Y": 1497
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Anuradhapura",
+    "Position": {
+      "X": 221,
+      "Y": 3384
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nakhon Pathom",
+    "Position": {
+      "X": 3370,
+      "Y": 2509
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chiang Rai",
+    "Position": {
+      "X": 3332,
+      "Y": 1534
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nakhon Sawan",
+    "Position": {
+      "X": 3371,
+      "Y": 2208
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kandy",
+    "Position": {
+      "X": 267,
+      "Y": 3555
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yaynangyoung",
+    "Position": {
+      "X": 2541,
+      "Y": 1446
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Siem Reap",
+    "Position": {
+      "X": 3976,
+      "Y": 2581
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Louangphrabang",
+    "Position": {
+      "X": 3703,
+      "Y": 1538
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ratchaburi",
+    "Position": {
+      "X": 3331,
+      "Y": 2553
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Taungoo",
+    "Position": {
+      "X": 2787,
+      "Y": 1688
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kilinochchi",
+    "Position": {
+      "X": 224,
+      "Y": 3216
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Teluk Intan",
+    "Position": {
+      "X": 3525,
+      "Y": 4078
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chanthaburi",
+    "Position": {
+      "X": 3696,
+      "Y": 2702
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yên Bái",
+    "Position": {
+      "X": 4140,
+      "Y": 1247
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chauk",
+    "Position": {
+      "X": 2532,
+      "Y": 1375
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phetchaburi",
+    "Position": {
+      "X": 3351,
+      "Y": 2622
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Savannakhet",
+    "Position": {
+      "X": 4124,
+      "Y": 2074
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nan",
+    "Position": {
+      "X": 3483,
+      "Y": 1714
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Prachin Buri",
+    "Position": {
+      "X": 3580,
+      "Y": 2471
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sagaing",
+    "Position": {
+      "X": 2714,
+      "Y": 1219
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Thakhek",
+    "Position": {
+      "X": 4134,
+      "Y": 1934
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Uttaradit",
+    "Position": {
+      "X": 3376,
+      "Y": 1899
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sakhon Nakhon",
+    "Position": {
+      "X": 4024,
+      "Y": 1973
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kompong Chhnang",
+    "Position": {
+      "X": 4107,
+      "Y": 2760
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Saraburi",
+    "Position": {
+      "X": 3501,
+      "Y": 2395
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Châu Đốc",
+    "Position": {
+      "X": 4179,
+      "Y": 3008
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Matara",
+    "Position": {
+      "X": 247,
+      "Y": 3768
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Narathiwat",
+    "Position": {
+      "X": 3651,
+      "Y": 3691
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kangar",
+    "Position": {
+      "X": 3390,
+      "Y": 3691
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kanchanaburi",
+    "Position": {
+      "X": 3284,
+      "Y": 2477
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Samut Sakhon",
+    "Position": {
+      "X": 3404,
+      "Y": 2554
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Surin",
+    "Position": {
+      "X": 3919,
+      "Y": 2338
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kamphaeng Phet",
+    "Position": {
+      "X": 3285,
+      "Y": 2084
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chaiyaphum",
+    "Position": {
+      "X": 3686,
+      "Y": 2191
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Allanmyo",
+    "Position": {
+      "X": 2596,
+      "Y": 1619
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Lop Buri",
+    "Position": {
+      "X": 3459,
+      "Y": 2351
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kalasin",
+    "Position": {
+      "X": 3921,
+      "Y": 2092
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Supham Buri",
+    "Position": {
+      "X": 3381,
+      "Y": 2405
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Thongwa",
+    "Position": {
+      "X": 2803,
+      "Y": 2039
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pursat",
+    "Position": {
+      "X": 3987,
+      "Y": 2715
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Maha Sarakham",
+    "Position": {
+      "X": 3888,
+      "Y": 2131
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phetchabun",
+    "Position": {
+      "X": 3545,
+      "Y": 2093
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Hua Hin",
+    "Position": {
+      "X": 3351,
+      "Y": 2709
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sisophon",
+    "Position": {
+      "X": 3837,
+      "Y": 2547
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kampot",
+    "Position": {
+      "X": 4029,
+      "Y": 3021
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pa-an",
+    "Position": {
+      "X": 2979,
+      "Y": 2024
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chachoengsao",
+    "Position": {
+      "X": 3532,
+      "Y": 2531
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Wakema",
+    "Position": {
+      "X": 2589,
+      "Y": 2062
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ratnapura",
+    "Position": {
+      "X": 222,
+      "Y": 3649
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Badulla",
+    "Position": {
+      "X": 328,
+      "Y": 3603
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Buriram",
+    "Position": {
+      "X": 3859,
+      "Y": 2320
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Mae Sot",
+    "Position": {
+      "X": 3131,
+      "Y": 2045
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Puttalan",
+    "Position": {
+      "X": 132,
+      "Y": 3435
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sisaket",
+    "Position": {
+      "X": 4053,
+      "Y": 2301
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phatthalung",
+    "Position": {
+      "X": 3373,
+      "Y": 3502
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pyu",
+    "Position": {
+      "X": 2790,
+      "Y": 1764
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Raub",
+    "Position": {
+      "X": 3655,
+      "Y": 4113
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Roi Et",
+    "Position": {
+      "X": 3945,
+      "Y": 2152
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Xam Nua",
+    "Position": {
+      "X": 4005,
+      "Y": 1453
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phrae",
+    "Position": {
+      "X": 3386,
+      "Y": 1815
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phonsavan",
+    "Position": {
+      "X": 3871,
+      "Y": 1608
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Rayong",
+    "Position": {
+      "X": 3565,
+      "Y": 2693
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tuyên Quang",
+    "Position": {
+      "X": 4194,
+      "Y": 1229
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yandoon",
+    "Position": {
+      "X": 2663,
+      "Y": 1993
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phichit",
+    "Position": {
+      "X": 3416,
+      "Y": 2090
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Loei",
+    "Position": {
+      "X": 3637,
+      "Y": 1921
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Prachuap Khiri Khan",
+    "Position": {
+      "X": 3328,
+      "Y": 2832
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kampong Spoe",
+    "Position": {
+      "X": 4083,
+      "Y": 2888
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tak",
+    "Position": {
+      "X": 3221,
+      "Y": 2018
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Krong Koh Kong",
+    "Position": {
+      "X": 3838,
+      "Y": 2861
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Thung Song",
+    "Position": {
+      "X": 3317,
+      "Y": 3415
+    },
+    "Port": false,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "仰光港",
+    "Position": {
+      "X": 2880,
+      "Y": 2136
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "麦都港",
+    "Position": {
+      "X": 3192,
+      "Y": 3120
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "棉兰港",
+    "Position": {
+      "X": 2832,
+      "Y": 4176
+    },
+    "Port": true,
+    "TileSprite": 0,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Surabaya",
+    "Position": {
+      "X": 5396,
+      "Y": 5873
+    },
+    "Port": true
+  },
+  {
+    "Name": "Ho Chi Minh City",
+    "Position": {
+      "X": 4435,
+      "Y": 2993
+    },
+    "Port": true
+  },
+  {
+    "Name": "Haikou",
+    "Position": {
+      "X": 5004,
+      "Y": 1516
+    },
+    "Port": true
+  },
+  {
+    "Name": "Da Nang",
+    "Position": {
+      "X": 4676,
+      "Y": 2147
+    },
+    "Port": true
+  },
+  {
+    "Name": "Beihai",
+    "Position": {
+      "X": 4811,
+      "Y": 1287
+    },
+    "Port": true
+  },
+  {
+    "Name": "Tanjung Pandan",
+    "Position": {
+      "X": 4580,
+      "Y": 5160
+    },
+    "Port": true
+  },
+  {
+    "Name": "Sanya",
+    "Position": {
+      "X": 4880,
+      "Y": 1802
+    },
+    "Port": true
+  },
+  {
+    "Name": "Zhanjiang",
+    "Position": {
+      "X": 5025,
+      "Y": 1333
+    },
+    "Port": true
+  },
+  {
+    "Name": "Panjang",
+    "Position": {
+      "X": 4209,
+      "Y": 5594
+    },
+    "Port": true
+  },
+  {
+    "Name": "Tanjung Priok",
+    "Position": {
+      "X": 4462,
+      "Y": 5696
+    },
+    "Port": true
+  },
+  {
+    "Name": "Hai Phong",
+    "Position": {
+      "X": 4428,
+      "Y": 1381
+    },
+    "Port": true
+  },
+  {
+    "Name": "Semarang",
+    "Position": {
+      "X": 5026,
+      "Y": 5832
+    },
+    "Port": true
+  },
+  {
+    "Name": "Kuching",
+    "Position": {
+      "X": 5016,
+      "Y": 4470
+    },
+    "Port": true
+  },
+  {
+    "Name": "Miri",
+    "Position": {
+      "X": 5594,
+      "Y": 4019
+    },
+    "Port": true
+  },
+  {
+    "Name": "Hanoi",
+    "Position": {
+      "X": 4296,
+      "Y": 1354
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bandung",
+    "Position": {
+      "X": 4571,
+      "Y": 5832
+    },
+    "Port": false
+  },
+  {
+    "Name": "Palembang",
+    "Position": {
+      "X": 4120,
+      "Y": 5196
+    },
+    "Port": false
+  },
+  {
+    "Name": "Maoming",
+    "Position": {
+      "X": 5099,
+      "Y": 1213
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cilacap",
+    "Position": {
+      "X": 4802,
+      "Y": 5955
+    },
+    "Port": false
+  },
+  {
+    "Name": "Can Tho",
+    "Position": {
+      "X": 4283,
+      "Y": 3112
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hue",
+    "Position": {
+      "X": 4573,
+      "Y": 2085
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bogor",
+    "Position": {
+      "X": 4440,
+      "Y": 5771
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yangjiang",
+    "Position": {
+      "X": 5275,
+      "Y": 1224
+    },
+    "Port": false
+  },
+  {
+    "Name": "Padang",
+    "Position": {
+      "X": 3417,
+      "Y": 4873
+    },
+    "Port": false
+  },
+  {
+    "Name": "Qui Nhon",
+    "Position": {
+      "X": 4829,
+      "Y": 2515
+    },
+    "Port": false
+  },
+  {
+    "Name": "Malang",
+    "Position": {
+      "X": 5377,
+      "Y": 5996
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yogyakarta",
+    "Position": {
+      "X": 5020,
+      "Y": 5965
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pontianak",
+    "Position": {
+      "X": 4851,
+      "Y": 4725
+    },
+    "Port": false
+  },
+  {
+    "Name": "Vinh",
+    "Position": {
+      "X": 4269,
+      "Y": 1728
+    },
+    "Port": false
+  },
+  {
+    "Name": "Surakarta",
+    "Position": {
+      "X": 5092,
+      "Y": 5930
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pasuruan",
+    "Position": {
+      "X": 5424,
+      "Y": 5941
+    },
+    "Port": false
+  },
+  {
+    "Name": "Thái Nguyên",
+    "Position": {
+      "X": 4293,
+      "Y": 1264
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jambi",
+    "Position": {
+      "X": 3938,
+      "Y": 4974
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bengkulu",
+    "Position": {
+      "X": 3723,
+      "Y": 5328
+    },
+    "Port": false
+  },
+  {
+    "Name": "Nha Trang",
+    "Position": {
+      "X": 4827,
+      "Y": 2760
+    },
+    "Port": false
+  },
+  {
+    "Name": "Việt Trì",
+    "Position": {
+      "X": 4229,
+      "Y": 1307
+    },
+    "Port": false
+  },
+  {
+    "Name": "Long Xuyen",
+    "Position": {
+      "X": 4227,
+      "Y": 3059
+    },
+    "Port": false
+  },
+  {
+    "Name": "Buon Me Thuot",
+    "Position": {
+      "X": 4648,
+      "Y": 2693
+    },
+    "Port": false
+  },
+  {
+    "Name": "Phan Thiet",
+    "Position": {
+      "X": 4656,
+      "Y": 2971
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sóc Trăng",
+    "Position": {
+      "X": 4317,
+      "Y": 3183
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jember",
+    "Position": {
+      "X": 5550,
+      "Y": 6028
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sukabumi",
+    "Position": {
+      "X": 4464,
+      "Y": 5826
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pakalongan",
+    "Position": {
+      "X": 4907,
+      "Y": 5821
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tasikmalaya",
+    "Position": {
+      "X": 4674,
+      "Y": 5892
+    },
+    "Port": false
+  },
+  {
+    "Name": "Da Lat",
+    "Position": {
+      "X": 4707,
+      "Y": 2811
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cirebon",
+    "Position": {
+      "X": 4731,
+      "Y": 5797
+    },
+    "Port": false
+  },
+  {
+    "Name": "Quảng Ngãi",
+    "Position": {
+      "X": 4773,
+      "Y": 2296
+    },
+    "Port": false
+  },
+  {
+    "Name": "Vung Tau",
+    "Position": {
+      "X": 4494,
+      "Y": 3063
+    },
+    "Port": false
+  },
+  {
+    "Name": "Singkawang",
+    "Position": {
+      "X": 4794,
+      "Y": 4574
+    },
+    "Port": false
+  },
+  {
+    "Name": "Nam Định",
+    "Position": {
+      "X": 4352,
+      "Y": 1453
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tegal",
+    "Position": {
+      "X": 4819,
+      "Y": 5819
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kediri",
+    "Position": {
+      "X": 5280,
+      "Y": 5966
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bạc Liêu",
+    "Position": {
+      "X": 4275,
+      "Y": 3235
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sibu",
+    "Position": {
+      "X": 5255,
+      "Y": 4352
+    },
+    "Port": false
+  },
+  {
+    "Name": "Thanh Hóa",
+    "Position": {
+      "X": 4288,
+      "Y": 1549
+    },
+    "Port": false
+  },
+  {
+    "Name": "Đồng Hới",
+    "Position": {
+      "X": 4416,
+      "Y": 1923
+    },
+    "Port": false
+  },
+  {
+    "Name": "Madiun",
+    "Position": {
+      "X": 5202,
+      "Y": 5942
+    },
+    "Port": false
+  },
+  {
+    "Name": "Probolinggo",
+    "Position": {
+      "X": 5464,
+      "Y": 5960
+    },
+    "Port": false
+  },
+  {
+    "Name": "Phan Rang",
+    "Position": {
+      "X": 4797,
+      "Y": 2869
+    },
+    "Port": false
+  },
+  {
+    "Name": "Salatiga",
+    "Position": {
+      "X": 5038,
+      "Y": 5890
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hong Gai",
+    "Position": {
+      "X": 4496,
+      "Y": 1366
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hà Tĩnh",
+    "Position": {
+      "X": 4304,
+      "Y": 1787
+    },
+    "Port": false
+  },
+  {
+    "Name": "Serang",
+    "Position": {
+      "X": 4344,
+      "Y": 5698
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bintulu",
+    "Position": {
+      "X": 5446,
+      "Y": 4213
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cao Lãnh",
+    "Position": {
+      "X": 4262,
+      "Y": 3045
+    },
+    "Port": false
+  },
+  {
+    "Name": "Palangkaraya",
+    "Position": {
+      "X": 5586,
+      "Y": 5074
+    },
+    "Port": false
+  },
+  {
+    "Name": "Lạng Sơn",
+    "Position": {
+      "X": 4441,
+      "Y": 1225
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cam Ranh",
+    "Position": {
+      "X": 4835,
+      "Y": 2816
+    },
+    "Port": false
+  },
+  {
+    "Name": "Play Ku",
+    "Position": {
+      "X": 4640,
+      "Y": 2483
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tan An",
+    "Position": {
+      "X": 4387,
+      "Y": 3035
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cẩm Phả",
+    "Position": {
+      "X": 4531,
+      "Y": 1354
+    },
+    "Port": false
+  },
+  {
+    "Name": "Blitar",
+    "Position": {
+      "X": 5304,
+      "Y": 6011
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tra Vinh",
+    "Position": {
+      "X": 4373,
+      "Y": 3131
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ninh Bình",
+    "Position": {
+      "X": 4316,
+      "Y": 1479
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tây Ninh",
+    "Position": {
+      "X": 4344,
+      "Y": 2908
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pangkalpinang",
+    "Position": {
+      "X": 4344,
+      "Y": 5053
+    },
+    "Port": false
+  },
+  {
+    "Name": "Indramayu",
+    "Position": {
+      "X": 4691,
+      "Y": 5734
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pati",
+    "Position": {
+      "X": 5126,
+      "Y": 5799
+    },
+    "Port": false
+  },
+  {
+    "Name": "Mojokerto",
+    "Position": {
+      "X": 5349,
+      "Y": 5915
+    },
+    "Port": false
+  },
+  {
+    "Name": "Magelang",
+    "Position": {
+      "X": 4989,
+      "Y": 5915
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kon Tum",
+    "Position": {
+      "X": 4637,
+      "Y": 2419
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hoa Binh",
+    "Position": {
+      "X": 4214,
+      "Y": 1390
+    },
+    "Port": false
+  },
+  {
+    "Name": "Perabumulih",
+    "Position": {
+      "X": 4037,
+      "Y": 5271
+    },
+    "Port": false
+  },
+  {
+    "Name": "Vĩnh Long",
+    "Position": {
+      "X": 4314,
+      "Y": 3079
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pakxe",
+    "Position": {
+      "X": 4291,
+      "Y": 2300
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sungaipenuh",
+    "Position": {
+      "X": 3583,
+      "Y": 5050
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sampit",
+    "Position": {
+      "X": 5432,
+      "Y": 5125
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sumenep",
+    "Position": {
+      "X": 5576,
+      "Y": 5841
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kampong Cham",
+    "Position": {
+      "X": 4232,
+      "Y": 2800
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tuban",
+    "Position": {
+      "X": 5288,
+      "Y": 5824
+    },
+    "Port": false
+  },
+  {
+    "Name": "Prey Veng",
+    "Position": {
+      "X": 4212,
+      "Y": 2883
+    },
+    "Port": false
+  },
+  {
+    "Name": "Quảng Trị",
+    "Position": {
+      "X": 4512,
+      "Y": 2040
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tuy Hòa",
+    "Position": {
+      "X": 4851,
+      "Y": 2627
+    },
+    "Port": false
+  },
+  {
+    "Name": "Lahat",
+    "Position": {
+      "X": 3925,
+      "Y": 5328
+    },
+    "Port": false
+  },
+  {
+    "Name": "Truc Giang",
+    "Position": {
+      "X": 4380,
+      "Y": 3082
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hai Duong",
+    "Position": {
+      "X": 4373,
+      "Y": 1369
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bắc Giang",
+    "Position": {
+      "X": 4352,
+      "Y": 1317
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sawahlunto",
+    "Position": {
+      "X": 3485,
+      "Y": 4827
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kotabumi",
+    "Position": {
+      "X": 4144,
+      "Y": 5493
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hon Quan",
+    "Position": {
+      "X": 4416,
+      "Y": 2856
+    },
+    "Port": false
+  },
+  {
+    "Name": "Stoeng Treng",
+    "Position": {
+      "X": 4316,
+      "Y": 2556
+    },
+    "Port": false
+  },
+  {
+    "Name": "Darwin",
+    "Position": {
+      "X": 8297,
+      "Y": 6715
+    },
+    "Port": true
+  },
+  {
+    "Name": "Guangzhou",
+    "Position": {
+      "X": 5505,
+      "Y": 1025
+    },
+    "Port": true
+  },
+  {
+    "Name": "Manila",
+    "Position": {
+      "X": 6711,
+      "Y": 2396
+    },
+    "Port": true
+  },
+  {
+    "Name": "Taipei",
+    "Position": {
+      "X": 6780,
+      "Y": 696
+    },
+    "Port": true
+  },
+  {
+    "Name": "Port Hedland",
+    "Position": {
+      "X": 6332,
+      "Y": 7971
+    },
+    "Port": true
+  },
+  {
+    "Name": "Chittagong",
+    "Position": {
+      "X": 2052,
+      "Y": 1157
+    },
+    "Port": true
+  },
+  {
+    "Name": "Fuzhou",
+    "Position": {
+      "X": 6448,
+      "Y": 552
+    },
+    "Port": true
+  },
+  {
+    "Name": "Shantou",
+    "Position": {
+      "X": 6033,
+      "Y": 983
+    },
+    "Port": true
+  },
+  {
+    "Name": "Hong Kong",
+    "Position": {
+      "X": 5625,
+      "Y": 1149
+    },
+    "Port": true
+  },
+  {
+    "Name": "Broome",
+    "Position": {
+      "X": 6913,
+      "Y": 7600
+    },
+    "Port": true
+  },
+  {
+    "Name": "Xiamen",
+    "Position": {
+      "X": 6243,
+      "Y": 808
+    },
+    "Port": true
+  },
+  {
+    "Name": "Manado",
+    "Position": {
+      "X": 7332,
+      "Y": 4483
+    },
+    "Port": true
+  },
+  {
+    "Name": "Senipah",
+    "Position": {
+      "X": 6115,
+      "Y": 4888
+    },
+    "Port": true
+  },
+  {
+    "Name": "Cebu",
+    "Position": {
+      "X": 7188,
+      "Y": 3071
+    },
+    "Port": true
+  },
+  {
+    "Name": "Zamboanga",
+    "Position": {
+      "X": 6891,
+      "Y": 3616
+    },
+    "Port": true
+  },
+  {
+    "Name": "Kaohsiung",
+    "Position": {
+      "X": 6609,
+      "Y": 1110
+    },
+    "Port": true
+  },
+  {
+    "Name": "Taichung",
+    "Position": {
+      "X": 6641,
+      "Y": 839
+    },
+    "Port": true
+  },
+  {
+    "Name": "Barrow Island",
+    "Position": {
+      "X": 5835,
+      "Y": 8036
+    },
+    "Port": true
+  },
+  {
+    "Name": "Wyndham",
+    "Position": {
+      "X": 7856,
+      "Y": 7192
+    },
+    "Port": true
+  },
+  {
+    "Name": "Jiangmen",
+    "Position": {
+      "X": 5440,
+      "Y": 1120
+    },
+    "Port": true
+  },
+  {
+    "Name": "Wenzhou",
+    "Position": {
+      "X": 6702,
+      "Y": 240
+    },
+    "Port": true
+  },
+  {
+    "Name": "Banjarmasin",
+    "Position": {
+      "X": 5689,
+      "Y": 5252
+    },
+    "Port": true
+  },
+  {
+    "Name": "Masbate",
+    "Position": {
+      "X": 7139,
+      "Y": 2741
+    },
+    "Port": true
+  },
+  {
+    "Name": "Subic Bay",
+    "Position": {
+      "X": 6604,
+      "Y": 2351
+    },
+    "Port": true
+  },
+  {
+    "Name": "Derby",
+    "Position": {
+      "X": 7137,
+      "Y": 7487
+    },
+    "Port": true
+  },
+  {
+    "Name": "Sorong",
+    "Position": {
+      "X": 8323,
+      "Y": 4929
+    },
+    "Port": true
+  },
+  {
+    "Name": "Nunukan",
+    "Position": {
+      "X": 6185,
+      "Y": 4057
+    },
+    "Port": true
+  },
+  {
+    "Name": "Dumaguete",
+    "Position": {
+      "X": 7089,
+      "Y": 3230
+    },
+    "Port": true
+  },
+  {
+    "Name": "General Santos",
+    "Position": {
+      "X": 7385,
+      "Y": 3746
+    },
+    "Port": true
+  },
+  {
+    "Name": "Calcutta",
+    "Position": {
+      "X": 1490,
+      "Y": 1112
+    },
+    "Port": true
+  },
+  {
+    "Name": "Kupang",
+    "Position": {
+      "X": 7133,
+      "Y": 6346
+    },
+    "Port": true
+  },
+  {
+    "Name": "Kota Kinabalu",
+    "Position": {
+      "X": 5930,
+      "Y": 3763
+    },
+    "Port": true
+  },
+  {
+    "Name": "Pelabuhan Sandakan",
+    "Position": {
+      "X": 6258,
+      "Y": 3787
+    },
+    "Port": true
+  },
+  {
+    "Name": "Ujungpandang",
+    "Position": {
+      "X": 6464,
+      "Y": 5541
+    },
+    "Port": true
+  },
+  {
+    "Name": "Davao",
+    "Position": {
+      "X": 7458,
+      "Y": 3590
+    },
+    "Port": true
+  },
+  {
+    "Name": "Haimen",
+    "Position": {
+      "X": 6791,
+      "Y": 130
+    },
+    "Port": true
+  },
+  {
+    "Name": "Dhaka",
+    "Position": {
+      "X": 1825,
+      "Y": 924
+    },
+    "Port": false
+  },
+  {
+    "Name": "Dongguan",
+    "Position": {
+      "X": 5560,
+      "Y": 1037
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hechi",
+    "Position": {
+      "X": 4653,
+      "Y": 769
+    },
+    "Port": false
+  },
+  {
+    "Name": "Guiyang",
+    "Position": {
+      "X": 4435,
+      "Y": 467
+    },
+    "Port": false
+  },
+  {
+    "Name": "Zhangzhou",
+    "Position": {
+      "X": 6187,
+      "Y": 797
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kanpur",
+    "Position": {
+      "X": 211,
+      "Y": 486
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kunming",
+    "Position": {
+      "X": 3792,
+      "Y": 713
+    },
+    "Port": false
+  },
+  {
+    "Name": "Lucknow",
+    "Position": {
+      "X": 306,
+      "Y": 423
+    },
+    "Port": false
+  },
+  {
+    "Name": "Changsha",
+    "Position": {
+      "X": 5435,
+      "Y": 208
+    },
+    "Port": false
+  },
+  {
+    "Name": "Xiangtan",
+    "Position": {
+      "X": 5424,
+      "Y": 264
+    },
+    "Port": false
+  },
+  {
+    "Name": "Nanchang",
+    "Position": {
+      "X": 5900,
+      "Y": 131
+    },
+    "Port": false
+  },
+  {
+    "Name": "Nanning",
+    "Position": {
+      "X": 4691,
+      "Y": 1068
+    },
+    "Port": false
+  },
+  {
+    "Name": "Patna",
+    "Position": {
+      "X": 980,
+      "Y": 620
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tainan",
+    "Position": {
+      "X": 6592,
+      "Y": 1040
+    },
+    "Port": false
+  },
+  {
+    "Name": "Khulna",
+    "Position": {
+      "X": 1689,
+      "Y": 1065
+    },
+    "Port": false
+  },
+  {
+    "Name": "Luzhou",
+    "Position": {
+      "X": 4220,
+      "Y": 99
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ganzhou",
+    "Position": {
+      "X": 5752,
+      "Y": 573
+    },
+    "Port": false
+  },
+  {
+    "Name": "Liuzhou",
+    "Position": {
+      "X": 4866,
+      "Y": 829
+    },
+    "Port": false
+  },
+  {
+    "Name": "Changde",
+    "Position": {
+      "X": 5228,
+      "Y": 75
+    },
+    "Port": false
+  },
+  {
+    "Name": "Quanzhou",
+    "Position": {
+      "X": 6332,
+      "Y": 736
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yiyang",
+    "Position": {
+      "X": 5332,
+      "Y": 144
+    },
+    "Port": false
+  },
+  {
+    "Name": "Varanasi",
+    "Position": {
+      "X": 640,
+      "Y": 667
+    },
+    "Port": false
+  },
+  {
+    "Name": "Asansol",
+    "Position": {
+      "X": 1277,
+      "Y": 930
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jamshedpur",
+    "Position": {
+      "X": 1151,
+      "Y": 1074
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jabalpur",
+    "Position": {
+      "X": 152,
+      "Y": 1012
+    },
+    "Port": false
+  },
+  {
+    "Name": "Dhanbad",
+    "Position": {
+      "X": 1187,
+      "Y": 912
+    },
+    "Port": false
+  },
+  {
+    "Name": "Liupanshui",
+    "Position": {
+      "X": 4133,
+      "Y": 465
+    },
+    "Port": false
+  },
+  {
+    "Name": "Allahabad",
+    "Position": {
+      "X": 454,
+      "Y": 647
+    },
+    "Port": false
+  },
+  {
+    "Name": "Shangrao",
+    "Position": {
+      "X": 6235,
+      "Y": 165
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yulin",
+    "Position": {
+      "X": 4984,
+      "Y": 1099
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cagayan de Oro",
+    "Position": {
+      "X": 7310,
+      "Y": 3368
+    },
+    "Port": false
+  },
+  {
+    "Name": "Zigong",
+    "Position": {
+      "X": 4124,
+      "Y": 16
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jinhua",
+    "Position": {
+      "X": 6504,
+      "Y": 61
+    },
+    "Port": false
+  },
+  {
+    "Name": "Zhuzhou",
+    "Position": {
+      "X": 5464,
+      "Y": 267
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ranchi",
+    "Position": {
+      "X": 1012,
+      "Y": 980
+    },
+    "Port": false
+  },
+  {
+    "Name": "Zhuhai",
+    "Position": {
+      "X": 5531,
+      "Y": 1155
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hengyang",
+    "Position": {
+      "X": 5374,
+      "Y": 419
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yongzhou",
+    "Position": {
+      "X": 5217,
+      "Y": 493
+    },
+    "Port": false
+  },
+  {
+    "Name": "Baoshan",
+    "Position": {
+      "X": 3224,
+      "Y": 701
+    },
+    "Port": false
+  },
+  {
+    "Name": "Guilin",
+    "Position": {
+      "X": 5004,
+      "Y": 675
+    },
+    "Port": false
+  },
+  {
+    "Name": "Guwahati",
+    "Position": {
+      "X": 2043,
+      "Y": 534
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yichun",
+    "Position": {
+      "X": 5664,
+      "Y": 266
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pingxiang",
+    "Position": {
+      "X": 5576,
+      "Y": 300
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bacolod",
+    "Position": {
+      "X": 7037,
+      "Y": 3019
+    },
+    "Port": false
+  },
+  {
+    "Name": "Foshan",
+    "Position": {
+      "X": 5458,
+      "Y": 1038
+    },
+    "Port": false
+  },
+  {
+    "Name": "Xinyu",
+    "Position": {
+      "X": 5748,
+      "Y": 272
+    },
+    "Port": false
+  },
+  {
+    "Name": "Naha",
+    "Position": {
+      "X": 7788,
+      "Y": 527
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yibin",
+    "Position": {
+      "X": 4091,
+      "Y": 116
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kathmandu",
+    "Position": {
+      "X": 1010,
+      "Y": 285
+    },
+    "Port": false
+  },
+  {
+    "Name": "Anshun",
+    "Position": {
+      "X": 4308,
+      "Y": 520
+    },
+    "Port": false
+  },
+  {
+    "Name": "Zunyi",
+    "Position": {
+      "X": 4467,
+      "Y": 288
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yueyang",
+    "Position": {
+      "X": 5456,
+      "Y": 19
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bareilly",
+    "Position": {
+      "X": 67,
+      "Y": 184
+    },
+    "Port": false
+  },
+  {
+    "Name": "Xingyi",
+    "Position": {
+      "X": 4142,
+      "Y": 705
+    },
+    "Port": false
+  },
+  {
+    "Name": "Rajshahi",
+    "Position": {
+      "X": 1536,
+      "Y": 820
+    },
+    "Port": false
+  },
+  {
+    "Name": "Zhaotang",
+    "Position": {
+      "X": 3955,
+      "Y": 348
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hsinchu",
+    "Position": {
+      "X": 6716,
+      "Y": 749
+    },
+    "Port": false
+  },
+  {
+    "Name": "Naga",
+    "Position": {
+      "X": 7069,
+      "Y": 2541
+    },
+    "Port": false
+  },
+  {
+    "Name": "Denpasar",
+    "Position": {
+      "X": 5795,
+      "Y": 6104
+    },
+    "Port": false
+  },
+  {
+    "Name": "Shaoguan",
+    "Position": {
+      "X": 5533,
+      "Y": 752
+    },
+    "Port": false
+  },
+  {
+    "Name": "Qingyuan",
+    "Position": {
+      "X": 5445,
+      "Y": 928
+    },
+    "Port": false
+  },
+  {
+    "Name": "Gorakhpur",
+    "Position": {
+      "X": 701,
+      "Y": 440
+    },
+    "Port": false
+  },
+  {
+    "Name": "Zhanyi",
+    "Position": {
+      "X": 3971,
+      "Y": 624
+    },
+    "Port": false
+  },
+  {
+    "Name": "Raurkela",
+    "Position": {
+      "X": 933,
+      "Y": 1163
+    },
+    "Port": false
+  },
+  {
+    "Name": "Palu",
+    "Position": {
+      "X": 6533,
+      "Y": 4865
+    },
+    "Port": false
+  },
+  {
+    "Name": "Samarinda",
+    "Position": {
+      "X": 6104,
+      "Y": 4800
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bilaspur",
+    "Position": {
+      "X": 506,
+      "Y": 1186
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jian",
+    "Position": {
+      "X": 5760,
+      "Y": 379
+    },
+    "Port": false
+  },
+  {
+    "Name": "Siliguri",
+    "Position": {
+      "X": 1513,
+      "Y": 445
+    },
+    "Port": false
+  },
+  {
+    "Name": "Keelung",
+    "Position": {
+      "X": 6837,
+      "Y": 699
+    },
+    "Port": false
+  },
+  {
+    "Name": "Chiayi",
+    "Position": {
+      "X": 6630,
+      "Y": 964
+    },
+    "Port": false
+  },
+  {
+    "Name": "Mataram",
+    "Position": {
+      "X": 5942,
+      "Y": 6093
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bhatpara",
+    "Position": {
+      "X": 1506,
+      "Y": 1064
+    },
+    "Port": false
+  },
+  {
+    "Name": "Zhaoqing",
+    "Position": {
+      "X": 5352,
+      "Y": 1032
+    },
+    "Port": false
+  },
+  {
+    "Name": "Iligan",
+    "Position": {
+      "X": 7234,
+      "Y": 3413
+    },
+    "Port": false
+  },
+  {
+    "Name": "Panzhihua",
+    "Position": {
+      "X": 3637,
+      "Y": 472
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jingdezhen",
+    "Position": {
+      "X": 6109,
+      "Y": 37
+    },
+    "Port": false
+  },
+  {
+    "Name": "Baguio",
+    "Position": {
+      "X": 6651,
+      "Y": 2091
+    },
+    "Port": false
+  },
+  {
+    "Name": "Balikpapan",
+    "Position": {
+      "X": 6053,
+      "Y": 4920
+    },
+    "Port": false
+  },
+  {
+    "Name": "Wuzhou",
+    "Position": {
+      "X": 5171,
+      "Y": 963
+    },
+    "Port": false
+  },
+  {
+    "Name": "Chaozhou",
+    "Position": {
+      "X": 6021,
+      "Y": 931
+    },
+    "Port": false
+  },
+  {
+    "Name": "Batangas",
+    "Position": {
+      "X": 6723,
+      "Y": 2515
+    },
+    "Port": false
+  },
+  {
+    "Name": "Gaya",
+    "Position": {
+      "X": 960,
+      "Y": 752
+    },
+    "Port": false
+  },
+  {
+    "Name": "Meizhou",
+    "Position": {
+      "X": 5939,
+      "Y": 832
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yuxi",
+    "Position": {
+      "X": 3771,
+      "Y": 819
+    },
+    "Port": false
+  },
+  {
+    "Name": "Comilla",
+    "Position": {
+      "X": 1947,
+      "Y": 965
+    },
+    "Port": false
+  },
+  {
+    "Name": "Iloilo",
+    "Position": {
+      "X": 6967,
+      "Y": 3007
+    },
+    "Port": false
+  },
+  {
+    "Name": "Xichang",
+    "Position": {
+      "X": 3728,
+      "Y": 259
+    },
+    "Port": false
+  },
+  {
+    "Name": "Putian",
+    "Position": {
+      "X": 6403,
+      "Y": 651
+    },
+    "Port": false
+  },
+  {
+    "Name": "Shillong",
+    "Position": {
+      "X": 2061,
+      "Y": 629
+    },
+    "Port": false
+  },
+  {
+    "Name": "Quzhou",
+    "Position": {
+      "X": 6379,
+      "Y": 85
+    },
+    "Port": false
+  },
+  {
+    "Name": "Longyan",
+    "Position": {
+      "X": 6079,
+      "Y": 708
+    },
+    "Port": false
+  },
+  {
+    "Name": "Gorontalo",
+    "Position": {
+      "X": 7051,
+      "Y": 4632
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bhagalpur",
+    "Position": {
+      "X": 1277,
+      "Y": 683
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ambon",
+    "Position": {
+      "X": 7872,
+      "Y": 5315
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hualien",
+    "Position": {
+      "X": 6816,
+      "Y": 883
+    },
+    "Port": false
+  },
+  {
+    "Name": "Muzaffarpur",
+    "Position": {
+      "X": 1021,
+      "Y": 541
+    },
+    "Port": false
+  },
+  {
+    "Name": "Heyuan",
+    "Position": {
+      "X": 5709,
+      "Y": 923
+    },
+    "Port": false
+  },
+  {
+    "Name": "Mymensingh",
+    "Position": {
+      "X": 1821,
+      "Y": 760
+    },
+    "Port": false
+  },
+  {
+    "Name": "Chenzhou",
+    "Position": {
+      "X": 5445,
+      "Y": 592
+    },
+    "Port": false
+  },
+  {
+    "Name": "Shahjahanpur",
+    "Position": {
+      "X": 145,
+      "Y": 259
+    },
+    "Port": false
+  },
+  {
+    "Name": "Legazpi",
+    "Position": {
+      "X": 7160,
+      "Y": 2613
+    },
+    "Port": false
+  },
+  {
+    "Name": "Angeles",
+    "Position": {
+      "X": 6647,
+      "Y": 2297
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ninde",
+    "Position": {
+      "X": 6485,
+      "Y": 451
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tawau",
+    "Position": {
+      "X": 6223,
+      "Y": 4037
+    },
+    "Port": false
+  },
+  {
+    "Name": "Mengzi",
+    "Position": {
+      "X": 3905,
+      "Y": 982
+    },
+    "Port": false
+  },
+  {
+    "Name": "Barddhaman",
+    "Position": {
+      "X": 1418,
+      "Y": 1000
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bandar Seri Begawan",
+    "Position": {
+      "X": 5749,
+      "Y": 3939
+    },
+    "Port": false
+  },
+  {
+    "Name": "Huizhou",
+    "Position": {
+      "X": 5664,
+      "Y": 1027
+    },
+    "Port": false
+  },
+  {
+    "Name": "Rangpur",
+    "Position": {
+      "X": 1645,
+      "Y": 600
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cadiz",
+    "Position": {
+      "X": 7089,
+      "Y": 2967
+    },
+    "Port": false
+  },
+  {
+    "Name": "Aizawl",
+    "Position": {
+      "X": 2195,
+      "Y": 926
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tacloban",
+    "Position": {
+      "X": 7360,
+      "Y": 2920
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cotabato",
+    "Position": {
+      "X": 7240,
+      "Y": 3565
+    },
+    "Port": false
+  },
+  {
+    "Name": "Majene",
+    "Position": {
+      "X": 6395,
+      "Y": 5285
+    },
+    "Port": false
+  },
+  {
+    "Name": "Imphal",
+    "Position": {
+      "X": 2392,
+      "Y": 752
+    },
+    "Port": false
+  },
+  {
+    "Name": "Chuxiong",
+    "Position": {
+      "X": 3607,
+      "Y": 714
+    },
+    "Port": false
+  },
+  {
+    "Name": "Linhai",
+    "Position": {
+      "X": 6739,
+      "Y": 104
+    },
+    "Port": false
+  },
+  {
+    "Name": "Mirzapur",
+    "Position": {
+      "X": 571,
+      "Y": 697
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jashore",
+    "Position": {
+      "X": 1632,
+      "Y": 1013
+    },
+    "Port": false
+  },
+  {
+    "Name": "Linchuan",
+    "Position": {
+      "X": 5978,
+      "Y": 245
+    },
+    "Port": false
+  },
+  {
+    "Name": "San Pablo",
+    "Position": {
+      "X": 6772,
+      "Y": 2469
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sylhet",
+    "Position": {
+      "X": 2060,
+      "Y": 735
+    },
+    "Port": false
+  },
+  {
+    "Name": "Singaraja",
+    "Position": {
+      "X": 5775,
+      "Y": 6018
+    },
+    "Port": false
+  },
+  {
+    "Name": "Dili",
+    "Position": {
+      "X": 7453,
+      "Y": 6090
+    },
+    "Port": false
+  },
+  {
+    "Name": "Hetauda",
+    "Position": {
+      "X": 965,
+      "Y": 333
+    },
+    "Port": false
+  },
+  {
+    "Name": "Saidpur",
+    "Position": {
+      "X": 1600,
+      "Y": 592
+    },
+    "Port": false
+  },
+  {
+    "Name": "Monywa",
+    "Position": {
+      "X": 2584,
+      "Y": 1183
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cabanatuan",
+    "Position": {
+      "X": 6714,
+      "Y": 2240
+    },
+    "Port": false
+  },
+  {
+    "Name": "Nanping",
+    "Position": {
+      "X": 6267,
+      "Y": 459
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sanming",
+    "Position": {
+      "X": 6173,
+      "Y": 523
+    },
+    "Port": false
+  },
+  {
+    "Name": "Laoag",
+    "Position": {
+      "X": 6655,
+      "Y": 1808
+    },
+    "Port": false
+  },
+  {
+    "Name": "Lianxian",
+    "Position": {
+      "X": 5341,
+      "Y": 755
+    },
+    "Port": false
+  },
+  {
+    "Name": "Agartala",
+    "Position": {
+      "X": 1965,
+      "Y": 906
+    },
+    "Port": false
+  },
+  {
+    "Name": "Barishal",
+    "Position": {
+      "X": 1820,
+      "Y": 1088
+    },
+    "Port": false
+  },
+  {
+    "Name": "Haldia",
+    "Position": {
+      "X": 1449,
+      "Y": 1196
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pokhara",
+    "Position": {
+      "X": 801,
+      "Y": 207
+    },
+    "Port": false
+  },
+  {
+    "Name": "Purnia",
+    "Position": {
+      "X": 1357,
+      "Y": 594
+    },
+    "Port": false
+  },
+  {
+    "Name": "Martapura",
+    "Position": {
+      "X": 5734,
+      "Y": 5266
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tarakan",
+    "Position": {
+      "X": 6181,
+      "Y": 4192
+    },
+    "Port": false
+  },
+  {
+    "Name": "Butuan",
+    "Position": {
+      "X": 7447,
+      "Y": 3288
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ternate",
+    "Position": {
+      "X": 7738,
+      "Y": 4593
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tarlac",
+    "Position": {
+      "X": 6653,
+      "Y": 2243
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pinrang",
+    "Position": {
+      "X": 6504,
+      "Y": 5326
+    },
+    "Port": false
+  },
+  {
+    "Name": "Biratnagar",
+    "Position": {
+      "X": 1325,
+      "Y": 483
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bahraich",
+    "Position": {
+      "X": 417,
+      "Y": 309
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tangail",
+    "Position": {
+      "X": 1747,
+      "Y": 840
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bose",
+    "Position": {
+      "X": 4418,
+      "Y": 896
+    },
+    "Port": false
+  },
+  {
+    "Name": "Taitung",
+    "Position": {
+      "X": 6742,
+      "Y": 1079
+    },
+    "Port": false
+  },
+  {
+    "Name": "Lishui",
+    "Position": {
+      "X": 6544,
+      "Y": 168
+    },
+    "Port": false
+  },
+  {
+    "Name": "Banyuwangi",
+    "Position": {
+      "X": 5659,
+      "Y": 6031
+    },
+    "Port": false
+  },
+  {
+    "Name": "Medinipur",
+    "Position": {
+      "X": 1333,
+      "Y": 1136
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jamalpur",
+    "Position": {
+      "X": 1752,
+      "Y": 736
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ormac",
+    "Position": {
+      "X": 7297,
+      "Y": 2950
+    },
+    "Port": false
+  },
+  {
+    "Name": "Fatehpur",
+    "Position": {
+      "X": 288,
+      "Y": 579
+    },
+    "Port": false
+  },
+  {
+    "Name": "Dibrugarh",
+    "Position": {
+      "X": 2544,
+      "Y": 323
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kendari",
+    "Position": {
+      "X": 6976,
+      "Y": 5353
+    },
+    "Port": false
+  },
+  {
+    "Name": "Nantou",
+    "Position": {
+      "X": 6669,
+      "Y": 893
+    },
+    "Port": false
+  },
+  {
+    "Name": "Sitapur",
+    "Position": {
+      "X": 269,
+      "Y": 312
+    },
+    "Port": false
+  },
+  {
+    "Name": "Dagupan",
+    "Position": {
+      "X": 6615,
+      "Y": 2152
+    },
+    "Port": false
+  },
+  {
+    "Name": "Simao",
+    "Position": {
+      "X": 3517,
+      "Y": 1075
+    },
+    "Port": false
+  },
+  {
+    "Name": "Budaun",
+    "Position": {
+      "X": 14,
+      "Y": 235
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pagadian",
+    "Position": {
+      "X": 7121,
+      "Y": 3464
+    },
+    "Port": false
+  },
+  {
+    "Name": "Puerto Princesa",
+    "Position": {
+      "X": 6359,
+      "Y": 3159
+    },
+    "Port": false
+  },
+  {
+    "Name": "Dali",
+    "Position": {
+      "X": 3400,
+      "Y": 625
+    },
+    "Port": false
+  },
+  {
+    "Name": "Faizabad",
+    "Position": {
+      "X": 507,
+      "Y": 440
+    },
+    "Port": false
+  },
+  {
+    "Name": "Silchar",
+    "Position": {
+      "X": 2206,
+      "Y": 754
+    },
+    "Port": false
+  },
+  {
+    "Name": "Wenshan",
+    "Position": {
+      "X": 4040,
+      "Y": 980
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yilan",
+    "Position": {
+      "X": 6840,
+      "Y": 760
+    },
+    "Port": false
+  },
+  {
+    "Name": "Miaoli",
+    "Position": {
+      "X": 6691,
+      "Y": 789
+    },
+    "Port": false
+  },
+  {
+    "Name": "Gejiu",
+    "Position": {
+      "X": 3864,
+      "Y": 979
+    },
+    "Port": false
+  },
+  {
+    "Name": "Krishnanagar",
+    "Position": {
+      "X": 1525,
+      "Y": 979
+    },
+    "Port": false
+  },
+  {
+    "Name": "Nawabganj",
+    "Position": {
+      "X": 1496,
+      "Y": 787
+    },
+    "Port": false
+  },
+  {
+    "Name": "Myitkyina",
+    "Position": {
+      "X": 2943,
+      "Y": 662
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pabna",
+    "Position": {
+      "X": 1640,
+      "Y": 880
+    },
+    "Port": false
+  },
+  {
+    "Name": "Birganj",
+    "Position": {
+      "X": 939,
+      "Y": 400
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pilibhit",
+    "Position": {
+      "X": 130,
+      "Y": 138
+    },
+    "Port": false
+  },
+  {
+    "Name": "Alipur Duar",
+    "Position": {
+      "X": 1691,
+      "Y": 483
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tengchong",
+    "Position": {
+      "X": 3115,
+      "Y": 715
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tongren",
+    "Position": {
+      "X": 4821,
+      "Y": 291
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tuguegarao",
+    "Position": {
+      "X": 6836,
+      "Y": 1902
+    },
+    "Port": false
+  },
+  {
+    "Name": "Zhijiang",
+    "Position": {
+      "X": 4908,
+      "Y": 329
+    },
+    "Port": false
+  },
+  {
+    "Name": "Shaowu",
+    "Position": {
+      "X": 6160,
+      "Y": 352
+    },
+    "Port": false
+  },
+  {
+    "Name": "Douliou",
+    "Position": {
+      "X": 6647,
+      "Y": 927
+    },
+    "Port": false
+  },
+  {
+    "Name": "Raba",
+    "Position": {
+      "X": 6363,
+      "Y": 6072
+    },
+    "Port": false
+  },
+  {
+    "Name": "Lahad Datu",
+    "Position": {
+      "X": 6294,
+      "Y": 3913
+    },
+    "Port": false
+  },
+  {
+    "Name": "Maumere",
+    "Position": {
+      "X": 6914,
+      "Y": 6099
+    },
+    "Port": false
+  },
+  {
+    "Name": "Roxas",
+    "Position": {
+      "X": 7000,
+      "Y": 2866
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bontang",
+    "Position": {
+      "X": 6160,
+      "Y": 4699
+    },
+    "Port": false
+  },
+  {
+    "Name": "Thimphu",
+    "Position": {
+      "X": 1702,
+      "Y": 324
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ozamis",
+    "Position": {
+      "X": 7175,
+      "Y": 3417
+    },
+    "Port": false
+  },
+  {
+    "Name": "Aurangabad",
+    "Position": {
+      "X": 861,
+      "Y": 757
+    },
+    "Port": false
+  },
+  {
+    "Name": "Fuan",
+    "Position": {
+      "X": 6499,
+      "Y": 389
+    },
+    "Port": false
+  },
+  {
+    "Name": "Dhangarhi",
+    "Position": {
+      "X": 255,
+      "Y": 129
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kohima",
+    "Position": {
+      "X": 2419,
+      "Y": 613
+    },
+    "Port": false
+  },
+  {
+    "Name": "Shwebo",
+    "Position": {
+      "X": 2671,
+      "Y": 1107
+    },
+    "Port": false
+  },
+  {
+    "Name": "Surigao",
+    "Position": {
+      "X": 7438,
+      "Y": 3155
+    },
+    "Port": false
+  },
+  {
+    "Name": "Parepare",
+    "Position": {
+      "X": 6501,
+      "Y": 5363
+    },
+    "Port": false
+  },
+  {
+    "Name": "Changting",
+    "Position": {
+      "X": 5971,
+      "Y": 581
+    },
+    "Port": false
+  },
+  {
+    "Name": "Watampone",
+    "Position": {
+      "X": 6613,
+      "Y": 5445
+    },
+    "Port": false
+  },
+  {
+    "Name": "Xigaze",
+    "Position": {
+      "X": 1581,
+      "Y": 40
+    },
+    "Port": false
+  },
+  {
+    "Name": "Gangtok",
+    "Position": {
+      "X": 1539,
+      "Y": 347
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ende",
+    "Position": {
+      "X": 6824,
+      "Y": 6138
+    },
+    "Port": false
+  },
+  {
+    "Name": "Jorhat",
+    "Position": {
+      "X": 2435,
+      "Y": 440
+    },
+    "Port": false
+  },
+  {
+    "Name": "Calbayog",
+    "Position": {
+      "X": 7297,
+      "Y": 2789
+    },
+    "Port": false
+  },
+  {
+    "Name": "Lao Chi",
+    "Position": {
+      "X": 3995,
+      "Y": 1120
+    },
+    "Port": false
+  },
+  {
+    "Name": "Nepalganj",
+    "Position": {
+      "X": 419,
+      "Y": 232
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bhairawa",
+    "Position": {
+      "X": 701,
+      "Y": 315
+    },
+    "Port": false
+  },
+  {
+    "Name": "Fengcheng",
+    "Position": {
+      "X": 5883,
+      "Y": 208
+    },
+    "Port": false
+  },
+  {
+    "Name": "Tezpur",
+    "Position": {
+      "X": 2208,
+      "Y": 459
+    },
+    "Port": false
+  },
+  {
+    "Name": "Magong",
+    "Position": {
+      "X": 6493,
+      "Y": 949
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ruteng",
+    "Position": {
+      "X": 6635,
+      "Y": 6098
+    },
+    "Port": false
+  },
+  {
+    "Name": "Waingapu",
+    "Position": {
+      "X": 6600,
+      "Y": 6265
+    },
+    "Port": false
+  },
+  {
+    "Name": "Namtu",
+    "Position": {
+      "X": 2944,
+      "Y": 1027
+    },
+    "Port": false
+  },
+  {
+    "Name": "Vigan",
+    "Position": {
+      "X": 6622,
+      "Y": 1908
+    },
+    "Port": false
+  },
+  {
+    "Name": "Luwuk",
+    "Position": {
+      "X": 7006,
+      "Y": 4870
+    },
+    "Port": false
+  },
+  {
+    "Name": "Amahai",
+    "Position": {
+      "X": 7990,
+      "Y": 5253
+    },
+    "Port": false
+  },
+  {
+    "Name": "Poso",
+    "Position": {
+      "X": 6682,
+      "Y": 4942
+    },
+    "Port": false
+  },
+  {
+    "Name": "Yishan",
+    "Position": {
+      "X": 4747,
+      "Y": 800
+    },
+    "Port": false
+  },
+  {
+    "Name": "Shaoyang",
+    "Position": {
+      "X": 5152,
+      "Y": 400
+    },
+    "Port": false
+  },
+  {
+    "Name": "Itanagar",
+    "Position": {
+      "X": 2339,
+      "Y": 384
+    },
+    "Port": false
+  },
+  {
+    "Name": "Cao Bằng",
+    "Position": {
+      "X": 4363,
+      "Y": 1094
+    },
+    "Port": false
+  },
+  {
+    "Name": "Ha Giang",
+    "Position": {
+      "X": 4157,
+      "Y": 1067
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kualakapuas",
+    "Position": {
+      "X": 5662,
+      "Y": 5197
+    },
+    "Port": false
+  },
+  {
+    "Name": "Rajbiraj",
+    "Position": {
+      "X": 1237,
+      "Y": 475
+    },
+    "Port": false
+  },
+  {
+    "Name": "Pingxiang",
+    "Position": {
+      "X": 4441,
+      "Y": 1184
+    },
+    "Port": false
+  },
+  {
+    "Name": "Bắc Kạn",
+    "Position": {
+      "X": 4293,
+      "Y": 1179
+    },
+    "Port": false
+  },
+  {
+    "Name": "Lijiang",
+    "Position": {
+      "X": 3403,
+      "Y": 432
+    },
+    "Port": false
+  },
+  {
+    "Name": "Karratha",
+    "Position": {
+      "X": 6059,
+      "Y": 8037
+    },
+    "Port": false
+  },
+  {
+    "Name": "Kununurra",
+    "Position": {
+      "X": 7957,
+      "Y": 7243
+    },
+    "Port": false
+  },
+  {
+    "Name": "Halls Creek",
+    "Position": {
+      "X": 7787,
+      "Y": 7636
+    },
+    "Port": false
+  },
+  {
+    "Name": "Exmouth",
+    "Position": {
+      "X": 5620,
+      "Y": 8229
+    },
+    "Port": false
+  },
+  {
+    "Name": "Fulin",
+    "Position": {
+      "X": 3795,
+      "Y": 24
+    },
+    "Port": false
+  },
+  {
+    "Name": "Onslow",
+    "Position": {
+      "X": 5775,
+      "Y": 8185
+    },
+    "Port": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2232,
+      "Y": 2832
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2304,
+      "Y": 2904
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2304,
+      "Y": 3120
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2544,
+      "Y": 2160
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2592,
+      "Y": 2112
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2616,
+      "Y": 2232
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2664,
+      "Y": 2184
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2664,
+      "Y": 4128
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2688,
+      "Y": 2088
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2688,
+      "Y": 4248
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2736,
+      "Y": 4200
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2760,
+      "Y": 4320
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2808,
+      "Y": 2112
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2808,
+      "Y": 4272
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2832,
+      "Y": 4392
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2880,
+      "Y": 4344
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2904,
+      "Y": 4248
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2952,
+      "Y": 4200
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2952,
+      "Y": 4416
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2976,
+      "Y": 2160
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 2976,
+      "Y": 4320
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3024,
+      "Y": 2112
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3024,
+      "Y": 4272
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3048,
+      "Y": 2232
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3048,
+      "Y": 2448
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3048,
+      "Y": 4392
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3096,
+      "Y": 2184
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3096,
+      "Y": 2400
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3096,
+      "Y": 2616
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3096,
+      "Y": 4344
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3120,
+      "Y": 2088
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3120,
+      "Y": 2304
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3120,
+      "Y": 2520
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3120,
+      "Y": 3600
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3168,
+      "Y": 2256
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3168,
+      "Y": 2472
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3168,
+      "Y": 2688
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3168,
+      "Y": 3336
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3168,
+      "Y": 3552
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3192,
+      "Y": 2160
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3192,
+      "Y": 2376
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3192,
+      "Y": 2592
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3192,
+      "Y": 2808
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3192,
+      "Y": 3024
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3192,
+      "Y": 3240
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版营地",
+    "Position": {
+      "X": 3192,
+      "Y": 3456
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 2856,
+      "Y": 2136
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 2880,
+      "Y": 2136
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 2856,
+      "Y": 2160
+    },
+    "Port": false,
+    "TileSprite": 388,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 2880,
+      "Y": 2160
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 3192,
+      "Y": 3120
+    },
+    "Port": false,
+    "TileSprite": 392,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 3216,
+      "Y": 3120
+    },
+    "Port": false,
+    "TileSprite": 391,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 3192,
+      "Y": 3144
+    },
+    "Port": false,
+    "TileSprite": 393,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 3216,
+      "Y": 3144
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 2808,
+      "Y": 4176
+    },
+    "Port": false,
+    "TileSprite": 388,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "原版港口图块",
+    "Position": {
+      "X": 2832,
+      "Y": 4176
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Singapore",
+    "Position": {
+      "X": 3936,
+      "Y": 4560
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Singapore",
+    "Position": {
+      "X": 3960,
+      "Y": 4560
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bangkok",
+    "Position": {
+      "X": 3456,
+      "Y": 2568
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bangkok",
+    "Position": {
+      "X": 3480,
+      "Y": 2568
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Visakhapatnam",
+    "Position": {
+      "X": 648,
+      "Y": 1848
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Visakhapatnam",
+    "Position": {
+      "X": 672,
+      "Y": 1848
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Visakhapatnam",
+    "Position": {
+      "X": 648,
+      "Y": 1872
+    },
+    "Port": false,
+    "TileSprite": 388,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Visakhapatnam",
+    "Position": {
+      "X": 672,
+      "Y": 1872
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Colombo",
+    "Position": {
+      "X": 144,
+      "Y": 3600
+    },
+    "Port": false,
+    "TileSprite": 392,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Colombo",
+    "Position": {
+      "X": 168,
+      "Y": 3600
+    },
+    "Port": false,
+    "TileSprite": 391,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Colombo",
+    "Position": {
+      "X": 144,
+      "Y": 3624
+    },
+    "Port": false,
+    "TileSprite": 393,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Colombo",
+    "Position": {
+      "X": 168,
+      "Y": 3624
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pondicherry",
+    "Position": {
+      "X": 96,
+      "Y": 2808
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pondicherry",
+    "Position": {
+      "X": 120,
+      "Y": 2808
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pondicherry",
+    "Position": {
+      "X": 96,
+      "Y": 2832
+    },
+    "Port": false,
+    "TileSprite": 388,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pondicherry",
+    "Position": {
+      "X": 120,
+      "Y": 2832
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Trincomalee",
+    "Position": {
+      "X": 336,
+      "Y": 3336
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Trincomalee",
+    "Position": {
+      "X": 336,
+      "Y": 3360
+    },
+    "Port": false,
+    "TileSprite": 388,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bassein",
+    "Position": {
+      "X": 2496,
+      "Y": 2016
+    },
+    "Port": false,
+    "TileSprite": 392,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bassein",
+    "Position": {
+      "X": 2520,
+      "Y": 2016
+    },
+    "Port": false,
+    "TileSprite": 391,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bassein",
+    "Position": {
+      "X": 2496,
+      "Y": 2040
+    },
+    "Port": false,
+    "TileSprite": 393,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bassein",
+    "Position": {
+      "X": 2520,
+      "Y": 2040
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Malacca",
+    "Position": {
+      "X": 3696,
+      "Y": 4344
+    },
+    "Port": false,
+    "TileSprite": 392,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Malacca",
+    "Position": {
+      "X": 3720,
+      "Y": 4344
+    },
+    "Port": false,
+    "TileSprite": 391,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Malacca",
+    "Position": {
+      "X": 3720,
+      "Y": 4368
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Songkhla",
+    "Position": {
+      "X": 3432,
+      "Y": 3552
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Songkhla",
+    "Position": {
+      "X": 3456,
+      "Y": 3552
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Songkhla",
+    "Position": {
+      "X": 3432,
+      "Y": 3576
+    },
+    "Port": false,
+    "TileSprite": 388,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Songkhla",
+    "Position": {
+      "X": 3456,
+      "Y": 3576
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chennai",
+    "Position": {
+      "X": 168,
+      "Y": 2616
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chennai",
+    "Position": {
+      "X": 192,
+      "Y": 2616
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chennai",
+    "Position": {
+      "X": 168,
+      "Y": 2640
+    },
+    "Port": false,
+    "TileSprite": 388,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chennai",
+    "Position": {
+      "X": 192,
+      "Y": 2640
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pulau Pinang",
+    "Position": {
+      "X": 3432,
+      "Y": 3816
+    },
+    "Port": false,
+    "TileSprite": 392,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pulau Pinang",
+    "Position": {
+      "X": 3456,
+      "Y": 3816
+    },
+    "Port": false,
+    "TileSprite": 391,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pulau Pinang",
+    "Position": {
+      "X": 3432,
+      "Y": 3840
+    },
+    "Port": false,
+    "TileSprite": 393,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pulau Pinang",
+    "Position": {
+      "X": 3456,
+      "Y": 3840
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kakinada",
+    "Position": {
+      "X": 504,
+      "Y": 1992
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kakinada",
+    "Position": {
+      "X": 528,
+      "Y": 1992
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kakinada",
+    "Position": {
+      "X": 504,
+      "Y": 2016
+    },
+    "Port": false,
+    "TileSprite": 388,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kakinada",
+    "Position": {
+      "X": 528,
+      "Y": 2016
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Galle",
+    "Position": {
+      "X": 168,
+      "Y": 3720
+    },
+    "Port": false,
+    "TileSprite": 392,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Galle",
+    "Position": {
+      "X": 192,
+      "Y": 3720
+    },
+    "Port": false,
+    "TileSprite": 391,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Galle",
+    "Position": {
+      "X": 192,
+      "Y": 3744
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kemaman",
+    "Position": {
+      "X": 3888,
+      "Y": 4032
+    },
+    "Port": false,
+    "TileSprite": 386,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kemaman",
+    "Position": {
+      "X": 3912,
+      "Y": 4032
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kemaman",
+    "Position": {
+      "X": 3888,
+      "Y": 4056
+    },
+    "Port": false,
+    "TileSprite": 388,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Amaravati",
+    "Position": {
+      "X": 240,
+      "Y": 2064
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yangon",
+    "Position": {
+      "X": 2736,
+      "Y": 2016
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nagpur",
+    "Position": {
+      "X": 0,
+      "Y": 1320
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phnom Penh",
+    "Position": {
+      "X": 4128,
+      "Y": 2856
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kuala Lumpur",
+    "Position": {
+      "X": 3624,
+      "Y": 4200
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Warangal",
+    "Position": {
+      "X": 72,
+      "Y": 1824
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bhilai",
+    "Position": {
+      "X": 360,
+      "Y": 1320
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kelang",
+    "Position": {
+      "X": 3576,
+      "Y": 4224
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Naypyidaw",
+    "Position": {
+      "X": 2736,
+      "Y": 1536
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Johor Bahru",
+    "Position": {
+      "X": 3936,
+      "Y": 4464
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Raipur",
+    "Position": {
+      "X": 408,
+      "Y": 1320
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bhubaneswar",
+    "Position": {
+      "X": 1080,
+      "Y": 1464
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pekanbaru",
+    "Position": {
+      "X": 3576,
+      "Y": 4608
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Vientiane",
+    "Position": {
+      "X": 3768,
+      "Y": 1824
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nellore",
+    "Position": {
+      "X": 144,
+      "Y": 2400
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ipoh",
+    "Position": {
+      "X": 3528,
+      "Y": 3984
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chandrapur",
+    "Position": {
+      "X": 48,
+      "Y": 1512
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bukittinggi",
+    "Position": {
+      "X": 3408,
+      "Y": 4752
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kota Baharu",
+    "Position": {
+      "X": 3696,
+      "Y": 3744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chiang Mai",
+    "Position": {
+      "X": 3192,
+      "Y": 1704
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Seremban",
+    "Position": {
+      "X": 3648,
+      "Y": 4272
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kuantan",
+    "Position": {
+      "X": 3864,
+      "Y": 4104
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sungai Petani",
+    "Position": {
+      "X": 3432,
+      "Y": 3792
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Cà Mau",
+    "Position": {
+      "X": 4176,
+      "Y": 3240
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kuala Terengganu",
+    "Position": {
+      "X": 3816,
+      "Y": 3864
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Alor Setar",
+    "Position": {
+      "X": 3408,
+      "Y": 3720
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nakhon Ratchasima",
+    "Position": {
+      "X": 3696,
+      "Y": 2304
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Brahmapur",
+    "Position": {
+      "X": 912,
+      "Y": 1608
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sambalpur",
+    "Position": {
+      "X": 792,
+      "Y": 1272
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Rajahmundry",
+    "Position": {
+      "X": 432,
+      "Y": 1992
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Rạch Giá",
+    "Position": {
+      "X": 4176,
+      "Y": 3096
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Khammam",
+    "Position": {
+      "X": 168,
+      "Y": 1944
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Karimnagar",
+    "Position": {
+      "X": 0,
+      "Y": 1752
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tirupati",
+    "Position": {
+      "X": 48,
+      "Y": 2520
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Bago",
+    "Position": {
+      "X": 2784,
+      "Y": 1944
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ubon Ratchathani",
+    "Position": {
+      "X": 4128,
+      "Y": 2280
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Padangsidempuan",
+    "Position": {
+      "X": 3240,
+      "Y": 4488
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chirala",
+    "Position": {
+      "X": 192,
+      "Y": 2160
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Khon Kaen",
+    "Position": {
+      "X": 3792,
+      "Y": 2088
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Udon Thani",
+    "Position": {
+      "X": 3792,
+      "Y": 1920
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Taiping",
+    "Position": {
+      "X": 3480,
+      "Y": 3936
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nakhon Si Thammarat",
+    "Position": {
+      "X": 3336,
+      "Y": 3360
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tanjungpinang",
+    "Position": {
+      "X": 4104,
+      "Y": 4560
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chon Buri",
+    "Position": {
+      "X": 3504,
+      "Y": 2544
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Thanjavur",
+    "Position": {
+      "X": 24,
+      "Y": 2976
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Lampang",
+    "Position": {
+      "X": 3264,
+      "Y": 1776
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ongole",
+    "Position": {
+      "X": 144,
+      "Y": 2232
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Puri",
+    "Position": {
+      "X": 1104,
+      "Y": 1512
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Batu Pahat",
+    "Position": {
+      "X": 3816,
+      "Y": 4392
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Machilipatnam",
+    "Position": {
+      "X": 312,
+      "Y": 2112
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Muar",
+    "Position": {
+      "X": 3792,
+      "Y": 4392
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Hinthada",
+    "Position": {
+      "X": 2616,
+      "Y": 1896
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Vizianagaram",
+    "Position": {
+      "X": 696,
+      "Y": 1800
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sittwe",
+    "Position": {
+      "X": 2232,
+      "Y": 1488
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Si Racha",
+    "Position": {
+      "X": 3528,
+      "Y": 2592
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Vellore",
+    "Position": {
+      "X": 24,
+      "Y": 2640
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Letpadan",
+    "Position": {
+      "X": 2664,
+      "Y": 1872
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Keluang",
+    "Position": {
+      "X": 3888,
+      "Y": 4392
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phitsanulok",
+    "Position": {
+      "X": 3384,
+      "Y": 2016
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Myingyan",
+    "Position": {
+      "X": 2616,
+      "Y": 1272
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Taunggyi",
+    "Position": {
+      "X": 2880,
+      "Y": 1392
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kanchipuram",
+    "Position": {
+      "X": 96,
+      "Y": 2664
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Battambang",
+    "Position": {
+      "X": 3864,
+      "Y": 2616
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pathum Thani",
+    "Position": {
+      "X": 3432,
+      "Y": 2472
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pattani",
+    "Position": {
+      "X": 3552,
+      "Y": 3624
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yala",
+    "Position": {
+      "X": 3552,
+      "Y": 3648
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Trang",
+    "Position": {
+      "X": 3288,
+      "Y": 3504
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ayutthaya",
+    "Position": {
+      "X": 3432,
+      "Y": 2400
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kumbakonam",
+    "Position": {
+      "X": 48,
+      "Y": 2952
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tiruvannamalai",
+    "Position": {
+      "X": 0,
+      "Y": 2736
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pyay",
+    "Position": {
+      "X": 2592,
+      "Y": 1704
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Batticaloa",
+    "Position": {
+      "X": 408,
+      "Y": 3504
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pakokku",
+    "Position": {
+      "X": 2568,
+      "Y": 1296
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Magway",
+    "Position": {
+      "X": 2544,
+      "Y": 1488
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Anuradhapura",
+    "Position": {
+      "X": 216,
+      "Y": 3384
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nakhon Pathom",
+    "Position": {
+      "X": 3360,
+      "Y": 2496
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chiang Rai",
+    "Position": {
+      "X": 3312,
+      "Y": 1512
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nakhon Sawan",
+    "Position": {
+      "X": 3360,
+      "Y": 2184
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kandy",
+    "Position": {
+      "X": 264,
+      "Y": 3552
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yaynangyoung",
+    "Position": {
+      "X": 2520,
+      "Y": 1440
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Siem Reap",
+    "Position": {
+      "X": 3960,
+      "Y": 2568
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Louangphrabang",
+    "Position": {
+      "X": 3696,
+      "Y": 1536
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ratchaburi",
+    "Position": {
+      "X": 3312,
+      "Y": 2544
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Taungoo",
+    "Position": {
+      "X": 2784,
+      "Y": 1680
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kilinochchi",
+    "Position": {
+      "X": 216,
+      "Y": 3192
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Teluk Intan",
+    "Position": {
+      "X": 3504,
+      "Y": 4056
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chanthaburi",
+    "Position": {
+      "X": 3696,
+      "Y": 2688
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yên Bái",
+    "Position": {
+      "X": 4128,
+      "Y": 1224
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chauk",
+    "Position": {
+      "X": 2520,
+      "Y": 1368
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phetchaburi",
+    "Position": {
+      "X": 3336,
+      "Y": 2616
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Savannakhet",
+    "Position": {
+      "X": 4104,
+      "Y": 2064
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Nan",
+    "Position": {
+      "X": 3480,
+      "Y": 1704
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Prachin Buri",
+    "Position": {
+      "X": 3576,
+      "Y": 2448
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sagaing",
+    "Position": {
+      "X": 2712,
+      "Y": 1200
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Thakhek",
+    "Position": {
+      "X": 4128,
+      "Y": 1920
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Uttaradit",
+    "Position": {
+      "X": 3360,
+      "Y": 1896
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sakhon Nakhon",
+    "Position": {
+      "X": 4008,
+      "Y": 1968
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kompong Chhnang",
+    "Position": {
+      "X": 4104,
+      "Y": 2736
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Saraburi",
+    "Position": {
+      "X": 3480,
+      "Y": 2376
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Châu Đốc",
+    "Position": {
+      "X": 4176,
+      "Y": 3000
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Matara",
+    "Position": {
+      "X": 240,
+      "Y": 3720
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Narathiwat",
+    "Position": {
+      "X": 3624,
+      "Y": 3696
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kangar",
+    "Position": {
+      "X": 3384,
+      "Y": 3672
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kanchanaburi",
+    "Position": {
+      "X": 3264,
+      "Y": 2472
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Samut Sakhon",
+    "Position": {
+      "X": 3384,
+      "Y": 2544
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Surin",
+    "Position": {
+      "X": 3912,
+      "Y": 2328
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kamphaeng Phet",
+    "Position": {
+      "X": 3264,
+      "Y": 2064
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chaiyaphum",
+    "Position": {
+      "X": 3672,
+      "Y": 2184
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Allanmyo",
+    "Position": {
+      "X": 2592,
+      "Y": 1608
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Lop Buri",
+    "Position": {
+      "X": 3456,
+      "Y": 2328
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kalasin",
+    "Position": {
+      "X": 3912,
+      "Y": 2088
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Supham Buri",
+    "Position": {
+      "X": 3360,
+      "Y": 2400
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Thongwa",
+    "Position": {
+      "X": 2784,
+      "Y": 2016
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pursat",
+    "Position": {
+      "X": 3984,
+      "Y": 2712
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Maha Sarakham",
+    "Position": {
+      "X": 3864,
+      "Y": 2112
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phetchabun",
+    "Position": {
+      "X": 3528,
+      "Y": 2088
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Hua Hin",
+    "Position": {
+      "X": 3336,
+      "Y": 2688
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sisophon",
+    "Position": {
+      "X": 3816,
+      "Y": 2544
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kampot",
+    "Position": {
+      "X": 4008,
+      "Y": 3000
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pa-an",
+    "Position": {
+      "X": 2976,
+      "Y": 2016
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Chachoengsao",
+    "Position": {
+      "X": 3528,
+      "Y": 2520
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Wakema",
+    "Position": {
+      "X": 2568,
+      "Y": 2040
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Ratnapura",
+    "Position": {
+      "X": 216,
+      "Y": 3648
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Badulla",
+    "Position": {
+      "X": 312,
+      "Y": 3600
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Buriram",
+    "Position": {
+      "X": 3840,
+      "Y": 2304
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Mae Sot",
+    "Position": {
+      "X": 3120,
+      "Y": 2040
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Puttalan",
+    "Position": {
+      "X": 144,
+      "Y": 3432
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Sisaket",
+    "Position": {
+      "X": 4032,
+      "Y": 2280
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phatthalung",
+    "Position": {
+      "X": 3360,
+      "Y": 3480
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Pyu",
+    "Position": {
+      "X": 2784,
+      "Y": 1752
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Raub",
+    "Position": {
+      "X": 3648,
+      "Y": 4104
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Roi Et",
+    "Position": {
+      "X": 3936,
+      "Y": 2136
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Xam Nua",
+    "Position": {
+      "X": 3984,
+      "Y": 1440
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phrae",
+    "Position": {
+      "X": 3384,
+      "Y": 1800
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phonsavan",
+    "Position": {
+      "X": 3864,
+      "Y": 1584
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Rayong",
+    "Position": {
+      "X": 3552,
+      "Y": 2664
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tuyên Quang",
+    "Position": {
+      "X": 4176,
+      "Y": 1224
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Yandoon",
+    "Position": {
+      "X": 2640,
+      "Y": 1992
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Phichit",
+    "Position": {
+      "X": 3408,
+      "Y": 2088
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Loei",
+    "Position": {
+      "X": 3624,
+      "Y": 1920
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Prachuap Khiri Khan",
+    "Position": {
+      "X": 3312,
+      "Y": 2808
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Kampong Spoe",
+    "Position": {
+      "X": 4080,
+      "Y": 2880
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Tak",
+    "Position": {
+      "X": 3216,
+      "Y": 2016
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Krong Koh Kong",
+    "Position": {
+      "X": 3840,
+      "Y": 2856
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Thung Song",
+    "Position": {
+      "X": 3312,
+      "Y": 3408
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "自定义码头",
+    "Position": {
+      "X": 360,
+      "Y": 3360
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": false,
+    "QuarterTurns": 0,
+    "MirrorX": false
+  },
+  {
+    "Name": "Surabaya",
+    "Position": {
+      "X": 5400,
+      "Y": 5856
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ho Chi Minh City",
+    "Position": {
+      "X": 4464,
+      "Y": 3024
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Haikou",
+    "Position": {
+      "X": 4992,
+      "Y": 1488
+    },
+    "Port": false,
+    "TileSprite": 393,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Da Nang",
+    "Position": {
+      "X": 4656,
+      "Y": 2136
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Beihai",
+    "Position": {
+      "X": 4800,
+      "Y": 1272
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tanjung Pandan",
+    "Position": {
+      "X": 4560,
+      "Y": 5136
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sanya",
+    "Position": {
+      "X": 4872,
+      "Y": 1800
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zhanjiang",
+    "Position": {
+      "X": 5016,
+      "Y": 1320
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Panjang",
+    "Position": {
+      "X": 4200,
+      "Y": 5592
+    },
+    "Port": false,
+    "TileSprite": 392,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tanjung Priok",
+    "Position": {
+      "X": 4440,
+      "Y": 5688
+    },
+    "Port": false,
+    "TileSprite": 393,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hai Phong",
+    "Position": {
+      "X": 4416,
+      "Y": 1368
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Semarang",
+    "Position": {
+      "X": 5016,
+      "Y": 5808
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kuching",
+    "Position": {
+      "X": 4992,
+      "Y": 4440
+    },
+    "Port": false,
+    "TileSprite": 393,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Miri",
+    "Position": {
+      "X": 5592,
+      "Y": 4008
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hanoi",
+    "Position": {
+      "X": 4272,
+      "Y": 1344
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bandung",
+    "Position": {
+      "X": 4560,
+      "Y": 5808
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Palembang",
+    "Position": {
+      "X": 4104,
+      "Y": 5184
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Maoming",
+    "Position": {
+      "X": 5088,
+      "Y": 1200
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cilacap",
+    "Position": {
+      "X": 4800,
+      "Y": 5904
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Can Tho",
+    "Position": {
+      "X": 4272,
+      "Y": 3096
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hue",
+    "Position": {
+      "X": 4560,
+      "Y": 2088
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bogor",
+    "Position": {
+      "X": 4416,
+      "Y": 5760
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yangjiang",
+    "Position": {
+      "X": 5256,
+      "Y": 1200
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Padang",
+    "Position": {
+      "X": 3408,
+      "Y": 4848
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Qui Nhon",
+    "Position": {
+      "X": 4800,
+      "Y": 2496
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Malang",
+    "Position": {
+      "X": 5376,
+      "Y": 5976
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yogyakarta",
+    "Position": {
+      "X": 5016,
+      "Y": 5952
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pontianak",
+    "Position": {
+      "X": 4848,
+      "Y": 4704
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Vinh",
+    "Position": {
+      "X": 4248,
+      "Y": 1728
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Surakarta",
+    "Position": {
+      "X": 5088,
+      "Y": 5928
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pasuruan",
+    "Position": {
+      "X": 5424,
+      "Y": 5952
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Thái Nguyên",
+    "Position": {
+      "X": 4272,
+      "Y": 1248
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jambi",
+    "Position": {
+      "X": 3936,
+      "Y": 4968
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bengkulu",
+    "Position": {
+      "X": 3744,
+      "Y": 5328
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Nha Trang",
+    "Position": {
+      "X": 4800,
+      "Y": 2736
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Việt Trì",
+    "Position": {
+      "X": 4224,
+      "Y": 1296
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Long Xuyen",
+    "Position": {
+      "X": 4224,
+      "Y": 3048
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Buon Me Thuot",
+    "Position": {
+      "X": 4632,
+      "Y": 2688
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Phan Thiet",
+    "Position": {
+      "X": 4656,
+      "Y": 2928
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sóc Trăng",
+    "Position": {
+      "X": 4296,
+      "Y": 3168
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jember",
+    "Position": {
+      "X": 5544,
+      "Y": 6024
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sukabumi",
+    "Position": {
+      "X": 4440,
+      "Y": 5808
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pakalongan",
+    "Position": {
+      "X": 4896,
+      "Y": 5832
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tasikmalaya",
+    "Position": {
+      "X": 4656,
+      "Y": 5880
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Da Lat",
+    "Position": {
+      "X": 4704,
+      "Y": 2808
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cirebon",
+    "Position": {
+      "X": 4704,
+      "Y": 5784
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Quảng Ngãi",
+    "Position": {
+      "X": 4752,
+      "Y": 2280
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Vung Tau",
+    "Position": {
+      "X": 4440,
+      "Y": 3024
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Singkawang",
+    "Position": {
+      "X": 4800,
+      "Y": 4560
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Nam Định",
+    "Position": {
+      "X": 4344,
+      "Y": 1440
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tegal",
+    "Position": {
+      "X": 4800,
+      "Y": 5832
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kediri",
+    "Position": {
+      "X": 5280,
+      "Y": 5952
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bạc Liêu",
+    "Position": {
+      "X": 4272,
+      "Y": 3216
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sibu",
+    "Position": {
+      "X": 5232,
+      "Y": 4344
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Thanh Hóa",
+    "Position": {
+      "X": 4272,
+      "Y": 1536
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Đồng Hới",
+    "Position": {
+      "X": 4392,
+      "Y": 1920
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Madiun",
+    "Position": {
+      "X": 5184,
+      "Y": 5928
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Probolinggo",
+    "Position": {
+      "X": 5448,
+      "Y": 5976
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Phan Rang",
+    "Position": {
+      "X": 4776,
+      "Y": 2856
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Salatiga",
+    "Position": {
+      "X": 5016,
+      "Y": 5880
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hong Gai",
+    "Position": {
+      "X": 4488,
+      "Y": 1320
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hà Tĩnh",
+    "Position": {
+      "X": 4272,
+      "Y": 1776
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Serang",
+    "Position": {
+      "X": 4320,
+      "Y": 5688
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bintulu",
+    "Position": {
+      "X": 5424,
+      "Y": 4224
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cao Lãnh",
+    "Position": {
+      "X": 4248,
+      "Y": 3024
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Palangkaraya",
+    "Position": {
+      "X": 5568,
+      "Y": 5064
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Lạng Sơn",
+    "Position": {
+      "X": 4440,
+      "Y": 1224
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cam Ranh",
+    "Position": {
+      "X": 4800,
+      "Y": 2808
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Play Ku",
+    "Position": {
+      "X": 4632,
+      "Y": 2472
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tan An",
+    "Position": {
+      "X": 4368,
+      "Y": 3024
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cẩm Phả",
+    "Position": {
+      "X": 4512,
+      "Y": 1320
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Blitar",
+    "Position": {
+      "X": 5280,
+      "Y": 6000
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tra Vinh",
+    "Position": {
+      "X": 4368,
+      "Y": 3120
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ninh Bình",
+    "Position": {
+      "X": 4296,
+      "Y": 1464
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tây Ninh",
+    "Position": {
+      "X": 4320,
+      "Y": 2904
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pangkalpinang",
+    "Position": {
+      "X": 4320,
+      "Y": 5040
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Indramayu",
+    "Position": {
+      "X": 4656,
+      "Y": 5736
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pati",
+    "Position": {
+      "X": 5112,
+      "Y": 5784
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Mojokerto",
+    "Position": {
+      "X": 5328,
+      "Y": 5904
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Magelang",
+    "Position": {
+      "X": 4968,
+      "Y": 5904
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kon Tum",
+    "Position": {
+      "X": 4632,
+      "Y": 2400
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hoa Binh",
+    "Position": {
+      "X": 4224,
+      "Y": 1368
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Perabumulih",
+    "Position": {
+      "X": 4032,
+      "Y": 5256
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Vĩnh Long",
+    "Position": {
+      "X": 4296,
+      "Y": 3072
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pakxe",
+    "Position": {
+      "X": 4272,
+      "Y": 2280
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sungaipenuh",
+    "Position": {
+      "X": 3576,
+      "Y": 5040
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sampit",
+    "Position": {
+      "X": 5424,
+      "Y": 5112
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sumenep",
+    "Position": {
+      "X": 5544,
+      "Y": 5832
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kampong Cham",
+    "Position": {
+      "X": 4224,
+      "Y": 2784
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tuban",
+    "Position": {
+      "X": 5280,
+      "Y": 5832
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Prey Veng",
+    "Position": {
+      "X": 4224,
+      "Y": 2880
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Quảng Trị",
+    "Position": {
+      "X": 4512,
+      "Y": 2040
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tuy Hòa",
+    "Position": {
+      "X": 4824,
+      "Y": 2616
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Lahat",
+    "Position": {
+      "X": 3912,
+      "Y": 5328
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Truc Giang",
+    "Position": {
+      "X": 4368,
+      "Y": 3072
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hai Duong",
+    "Position": {
+      "X": 4368,
+      "Y": 1368
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bắc Giang",
+    "Position": {
+      "X": 4344,
+      "Y": 1296
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sawahlunto",
+    "Position": {
+      "X": 3480,
+      "Y": 4848
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kotabumi",
+    "Position": {
+      "X": 4128,
+      "Y": 5472
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hon Quan",
+    "Position": {
+      "X": 4416,
+      "Y": 2832
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Stoeng Treng",
+    "Position": {
+      "X": 4296,
+      "Y": 2544
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Darwin",
+    "Position": {
+      "X": 8280,
+      "Y": 6696
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Guangzhou",
+    "Position": {
+      "X": 5496,
+      "Y": 1032
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Manila",
+    "Position": {
+      "X": 6696,
+      "Y": 2376
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Taipei",
+    "Position": {
+      "X": 6768,
+      "Y": 672
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Port Hedland",
+    "Position": {
+      "X": 6312,
+      "Y": 7968
+    },
+    "Port": false,
+    "TileSprite": 393,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Chittagong",
+    "Position": {
+      "X": 2040,
+      "Y": 1152
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Fuzhou",
+    "Position": {
+      "X": 6480,
+      "Y": 552
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Shantou",
+    "Position": {
+      "X": 6024,
+      "Y": 960
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hong Kong",
+    "Position": {
+      "X": 5616,
+      "Y": 1104
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Broome",
+    "Position": {
+      "X": 6912,
+      "Y": 7584
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Xiamen",
+    "Position": {
+      "X": 6240,
+      "Y": 792
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Manado",
+    "Position": {
+      "X": 7320,
+      "Y": 4464
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Senipah",
+    "Position": {
+      "X": 6096,
+      "Y": 4872
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cebu",
+    "Position": {
+      "X": 7176,
+      "Y": 3048
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zamboanga",
+    "Position": {
+      "X": 6888,
+      "Y": 3600
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kaohsiung",
+    "Position": {
+      "X": 6600,
+      "Y": 1104
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Taichung",
+    "Position": {
+      "X": 6624,
+      "Y": 816
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Barrow Island",
+    "Position": {
+      "X": 5832,
+      "Y": 8016
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Wyndham",
+    "Position": {
+      "X": 7848,
+      "Y": 7104
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jiangmen",
+    "Position": {
+      "X": 5424,
+      "Y": 1152
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Wenzhou",
+    "Position": {
+      "X": 6696,
+      "Y": 240
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Banjarmasin",
+    "Position": {
+      "X": 5688,
+      "Y": 5256
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Masbate",
+    "Position": {
+      "X": 7128,
+      "Y": 2736
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Subic Bay",
+    "Position": {
+      "X": 6600,
+      "Y": 2352
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Derby",
+    "Position": {
+      "X": 7128,
+      "Y": 7464
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sorong",
+    "Position": {
+      "X": 8304,
+      "Y": 4920
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Nunukan",
+    "Position": {
+      "X": 6168,
+      "Y": 4056
+    },
+    "Port": false,
+    "TileSprite": 389,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Dumaguete",
+    "Position": {
+      "X": 7080,
+      "Y": 3216
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "General Santos",
+    "Position": {
+      "X": 7368,
+      "Y": 3744
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Calcutta",
+    "Position": {
+      "X": 1464,
+      "Y": 1152
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kupang",
+    "Position": {
+      "X": 7128,
+      "Y": 6336
+    },
+    "Port": false,
+    "TileSprite": 393,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kota Kinabalu",
+    "Position": {
+      "X": 5928,
+      "Y": 3744
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pelabuhan Sandakan",
+    "Position": {
+      "X": 6240,
+      "Y": 3768
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ujungpandang",
+    "Position": {
+      "X": 6456,
+      "Y": 5520
+    },
+    "Port": false,
+    "TileSprite": 390,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Davao",
+    "Position": {
+      "X": 7440,
+      "Y": 3576
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Haimen",
+    "Position": {
+      "X": 6792,
+      "Y": 120
+    },
+    "Port": false,
+    "TileSprite": 387,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Dhaka",
+    "Position": {
+      "X": 1824,
+      "Y": 912
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Dongguan",
+    "Position": {
+      "X": 5544,
+      "Y": 1032
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hechi",
+    "Position": {
+      "X": 4632,
+      "Y": 768
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Guiyang",
+    "Position": {
+      "X": 4416,
+      "Y": 456
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zhangzhou",
+    "Position": {
+      "X": 6168,
+      "Y": 792
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kanpur",
+    "Position": {
+      "X": 192,
+      "Y": 480
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kunming",
+    "Position": {
+      "X": 3768,
+      "Y": 696
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Lucknow",
+    "Position": {
+      "X": 288,
+      "Y": 408
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Changsha",
+    "Position": {
+      "X": 5424,
+      "Y": 192
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Xiangtan",
+    "Position": {
+      "X": 5424,
+      "Y": 240
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Nanchang",
+    "Position": {
+      "X": 5880,
+      "Y": 120
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Nanning",
+    "Position": {
+      "X": 4680,
+      "Y": 1056
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Patna",
+    "Position": {
+      "X": 960,
+      "Y": 600
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tainan",
+    "Position": {
+      "X": 6600,
+      "Y": 1032
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Khulna",
+    "Position": {
+      "X": 1680,
+      "Y": 1056
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Luzhou",
+    "Position": {
+      "X": 4200,
+      "Y": 96
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ganzhou",
+    "Position": {
+      "X": 5736,
+      "Y": 552
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Liuzhou",
+    "Position": {
+      "X": 4848,
+      "Y": 816
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Changde",
+    "Position": {
+      "X": 5208,
+      "Y": 72
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Quanzhou",
+    "Position": {
+      "X": 6312,
+      "Y": 720
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yiyang",
+    "Position": {
+      "X": 5328,
+      "Y": 120
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Varanasi",
+    "Position": {
+      "X": 624,
+      "Y": 648
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Asansol",
+    "Position": {
+      "X": 1272,
+      "Y": 912
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jamshedpur",
+    "Position": {
+      "X": 1128,
+      "Y": 1056
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jabalpur",
+    "Position": {
+      "X": 144,
+      "Y": 1008
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Dhanbad",
+    "Position": {
+      "X": 1176,
+      "Y": 888
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Liupanshui",
+    "Position": {
+      "X": 4128,
+      "Y": 456
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Allahabad",
+    "Position": {
+      "X": 432,
+      "Y": 624
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Shangrao",
+    "Position": {
+      "X": 6216,
+      "Y": 144
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yulin",
+    "Position": {
+      "X": 4968,
+      "Y": 1080
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cagayan de Oro",
+    "Position": {
+      "X": 7272,
+      "Y": 3360
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zigong",
+    "Position": {
+      "X": 4104,
+      "Y": 0
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jinhua",
+    "Position": {
+      "X": 6480,
+      "Y": 48
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zhuzhou",
+    "Position": {
+      "X": 5448,
+      "Y": 264
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ranchi",
+    "Position": {
+      "X": 1008,
+      "Y": 960
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hengyang",
+    "Position": {
+      "X": 5352,
+      "Y": 408
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yongzhou",
+    "Position": {
+      "X": 5208,
+      "Y": 480
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Baoshan",
+    "Position": {
+      "X": 3216,
+      "Y": 696
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Guilin",
+    "Position": {
+      "X": 4992,
+      "Y": 672
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Guwahati",
+    "Position": {
+      "X": 2040,
+      "Y": 528
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yichun",
+    "Position": {
+      "X": 5640,
+      "Y": 264
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pingxiang",
+    "Position": {
+      "X": 5568,
+      "Y": 288
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bacolod",
+    "Position": {
+      "X": 7032,
+      "Y": 3024
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Foshan",
+    "Position": {
+      "X": 5448,
+      "Y": 1032
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Xinyu",
+    "Position": {
+      "X": 5736,
+      "Y": 264
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yibin",
+    "Position": {
+      "X": 4080,
+      "Y": 96
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kathmandu",
+    "Position": {
+      "X": 1008,
+      "Y": 264
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Anshun",
+    "Position": {
+      "X": 4296,
+      "Y": 504
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zunyi",
+    "Position": {
+      "X": 4464,
+      "Y": 264
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yueyang",
+    "Position": {
+      "X": 5448,
+      "Y": 0
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bareilly",
+    "Position": {
+      "X": 48,
+      "Y": 168
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Xingyi",
+    "Position": {
+      "X": 4128,
+      "Y": 696
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Rajshahi",
+    "Position": {
+      "X": 1536,
+      "Y": 816
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zhaotang",
+    "Position": {
+      "X": 3936,
+      "Y": 336
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hsinchu",
+    "Position": {
+      "X": 6720,
+      "Y": 744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Naga",
+    "Position": {
+      "X": 7080,
+      "Y": 2544
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Denpasar",
+    "Position": {
+      "X": 5784,
+      "Y": 6072
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Shaoguan",
+    "Position": {
+      "X": 5520,
+      "Y": 744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Qingyuan",
+    "Position": {
+      "X": 5424,
+      "Y": 912
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Gorakhpur",
+    "Position": {
+      "X": 696,
+      "Y": 432
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zhanyi",
+    "Position": {
+      "X": 3960,
+      "Y": 600
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Raurkela",
+    "Position": {
+      "X": 912,
+      "Y": 1152
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Palu",
+    "Position": {
+      "X": 6528,
+      "Y": 4848
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Samarinda",
+    "Position": {
+      "X": 6096,
+      "Y": 4800
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bilaspur",
+    "Position": {
+      "X": 504,
+      "Y": 1176
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jian",
+    "Position": {
+      "X": 5736,
+      "Y": 360
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Siliguri",
+    "Position": {
+      "X": 1512,
+      "Y": 432
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Keelung",
+    "Position": {
+      "X": 6816,
+      "Y": 720
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Chiayi",
+    "Position": {
+      "X": 6624,
+      "Y": 960
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Mataram",
+    "Position": {
+      "X": 5952,
+      "Y": 6072
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bhatpara",
+    "Position": {
+      "X": 1488,
+      "Y": 1056
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zhaoqing",
+    "Position": {
+      "X": 5352,
+      "Y": 1008
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Iligan",
+    "Position": {
+      "X": 7248,
+      "Y": 3408
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Panzhihua",
+    "Position": {
+      "X": 3624,
+      "Y": 456
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jingdezhen",
+    "Position": {
+      "X": 6096,
+      "Y": 24
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Baguio",
+    "Position": {
+      "X": 6648,
+      "Y": 2088
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Balikpapan",
+    "Position": {
+      "X": 6024,
+      "Y": 4896
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Wuzhou",
+    "Position": {
+      "X": 5160,
+      "Y": 960
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Chaozhou",
+    "Position": {
+      "X": 6000,
+      "Y": 912
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Batangas",
+    "Position": {
+      "X": 6720,
+      "Y": 2496
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Gaya",
+    "Position": {
+      "X": 960,
+      "Y": 744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Meizhou",
+    "Position": {
+      "X": 5928,
+      "Y": 816
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yuxi",
+    "Position": {
+      "X": 3768,
+      "Y": 816
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Comilla",
+    "Position": {
+      "X": 1944,
+      "Y": 960
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Iloilo",
+    "Position": {
+      "X": 6960,
+      "Y": 2976
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Xichang",
+    "Position": {
+      "X": 3720,
+      "Y": 240
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Putian",
+    "Position": {
+      "X": 6384,
+      "Y": 648
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Shillong",
+    "Position": {
+      "X": 2040,
+      "Y": 624
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Quzhou",
+    "Position": {
+      "X": 6360,
+      "Y": 72
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Longyan",
+    "Position": {
+      "X": 6072,
+      "Y": 696
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Gorontalo",
+    "Position": {
+      "X": 7032,
+      "Y": 4608
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bhagalpur",
+    "Position": {
+      "X": 1272,
+      "Y": 672
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hualien",
+    "Position": {
+      "X": 6792,
+      "Y": 864
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Muzaffarpur",
+    "Position": {
+      "X": 1008,
+      "Y": 528
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Heyuan",
+    "Position": {
+      "X": 5688,
+      "Y": 912
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Mymensingh",
+    "Position": {
+      "X": 1800,
+      "Y": 744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Chenzhou",
+    "Position": {
+      "X": 5424,
+      "Y": 576
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Shahjahanpur",
+    "Position": {
+      "X": 144,
+      "Y": 240
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Legazpi",
+    "Position": {
+      "X": 7128,
+      "Y": 2592
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Angeles",
+    "Position": {
+      "X": 6624,
+      "Y": 2280
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ninde",
+    "Position": {
+      "X": 6456,
+      "Y": 432
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tawau",
+    "Position": {
+      "X": 6216,
+      "Y": 4008
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Mengzi",
+    "Position": {
+      "X": 3888,
+      "Y": 960
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Barddhaman",
+    "Position": {
+      "X": 1416,
+      "Y": 984
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bandar Seri Begawan",
+    "Position": {
+      "X": 5736,
+      "Y": 3960
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Huizhou",
+    "Position": {
+      "X": 5640,
+      "Y": 1008
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Rangpur",
+    "Position": {
+      "X": 1632,
+      "Y": 576
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cadiz",
+    "Position": {
+      "X": 7080,
+      "Y": 2976
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Aizawl",
+    "Position": {
+      "X": 2184,
+      "Y": 912
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tacloban",
+    "Position": {
+      "X": 7344,
+      "Y": 2880
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cotabato",
+    "Position": {
+      "X": 7248,
+      "Y": 3552
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Majene",
+    "Position": {
+      "X": 6384,
+      "Y": 5232
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Imphal",
+    "Position": {
+      "X": 2376,
+      "Y": 744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Chuxiong",
+    "Position": {
+      "X": 3600,
+      "Y": 696
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Linhai",
+    "Position": {
+      "X": 6720,
+      "Y": 96
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Mirzapur",
+    "Position": {
+      "X": 552,
+      "Y": 696
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jashore",
+    "Position": {
+      "X": 1608,
+      "Y": 1008
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Linchuan",
+    "Position": {
+      "X": 5976,
+      "Y": 240
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "San Pablo",
+    "Position": {
+      "X": 6768,
+      "Y": 2448
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sylhet",
+    "Position": {
+      "X": 2040,
+      "Y": 720
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Singaraja",
+    "Position": {
+      "X": 5784,
+      "Y": 6024
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Dili",
+    "Position": {
+      "X": 7440,
+      "Y": 6096
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Hetauda",
+    "Position": {
+      "X": 960,
+      "Y": 312
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Saidpur",
+    "Position": {
+      "X": 1584,
+      "Y": 576
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Monywa",
+    "Position": {
+      "X": 2568,
+      "Y": 1176
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cabanatuan",
+    "Position": {
+      "X": 6696,
+      "Y": 2232
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Nanping",
+    "Position": {
+      "X": 6264,
+      "Y": 456
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sanming",
+    "Position": {
+      "X": 6168,
+      "Y": 504
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Laoag",
+    "Position": {
+      "X": 6648,
+      "Y": 1800
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Lianxian",
+    "Position": {
+      "X": 5328,
+      "Y": 744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Agartala",
+    "Position": {
+      "X": 1944,
+      "Y": 888
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Barishal",
+    "Position": {
+      "X": 1800,
+      "Y": 1080
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Haldia",
+    "Position": {
+      "X": 1416,
+      "Y": 1176
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pokhara",
+    "Position": {
+      "X": 792,
+      "Y": 192
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Purnia",
+    "Position": {
+      "X": 1344,
+      "Y": 576
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Martapura",
+    "Position": {
+      "X": 5712,
+      "Y": 5256
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tarakan",
+    "Position": {
+      "X": 6144,
+      "Y": 4224
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Butuan",
+    "Position": {
+      "X": 7440,
+      "Y": 3288
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ternate",
+    "Position": {
+      "X": 7776,
+      "Y": 4608
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tarlac",
+    "Position": {
+      "X": 6648,
+      "Y": 2232
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pinrang",
+    "Position": {
+      "X": 6504,
+      "Y": 5304
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Biratnagar",
+    "Position": {
+      "X": 1320,
+      "Y": 480
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bahraich",
+    "Position": {
+      "X": 408,
+      "Y": 288
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tangail",
+    "Position": {
+      "X": 1728,
+      "Y": 840
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bose",
+    "Position": {
+      "X": 4416,
+      "Y": 888
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Taitung",
+    "Position": {
+      "X": 6720,
+      "Y": 1056
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Lishui",
+    "Position": {
+      "X": 6528,
+      "Y": 144
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Banyuwangi",
+    "Position": {
+      "X": 5664,
+      "Y": 6024
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Medinipur",
+    "Position": {
+      "X": 1320,
+      "Y": 1128
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jamalpur",
+    "Position": {
+      "X": 1752,
+      "Y": 720
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ormac",
+    "Position": {
+      "X": 7296,
+      "Y": 2928
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Fatehpur",
+    "Position": {
+      "X": 288,
+      "Y": 576
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Dibrugarh",
+    "Position": {
+      "X": 2520,
+      "Y": 312
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kendari",
+    "Position": {
+      "X": 6936,
+      "Y": 5352
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Nantou",
+    "Position": {
+      "X": 6648,
+      "Y": 888
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Sitapur",
+    "Position": {
+      "X": 264,
+      "Y": 288
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Dagupan",
+    "Position": {
+      "X": 6600,
+      "Y": 2160
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Simao",
+    "Position": {
+      "X": 3504,
+      "Y": 1056
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Budaun",
+    "Position": {
+      "X": 0,
+      "Y": 216
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pagadian",
+    "Position": {
+      "X": 7104,
+      "Y": 3432
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Puerto Princesa",
+    "Position": {
+      "X": 6312,
+      "Y": 3168
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Dali",
+    "Position": {
+      "X": 3384,
+      "Y": 624
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Faizabad",
+    "Position": {
+      "X": 504,
+      "Y": 432
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Silchar",
+    "Position": {
+      "X": 2184,
+      "Y": 744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Wenshan",
+    "Position": {
+      "X": 4032,
+      "Y": 960
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yilan",
+    "Position": {
+      "X": 6816,
+      "Y": 744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Miaoli",
+    "Position": {
+      "X": 6672,
+      "Y": 792
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Gejiu",
+    "Position": {
+      "X": 3864,
+      "Y": 960
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Krishnanagar",
+    "Position": {
+      "X": 1512,
+      "Y": 960
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Nawabganj",
+    "Position": {
+      "X": 1488,
+      "Y": 768
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Myitkyina",
+    "Position": {
+      "X": 2928,
+      "Y": 648
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pabna",
+    "Position": {
+      "X": 1632,
+      "Y": 864
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Birganj",
+    "Position": {
+      "X": 936,
+      "Y": 384
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pilibhit",
+    "Position": {
+      "X": 120,
+      "Y": 120
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Alipur Duar",
+    "Position": {
+      "X": 1680,
+      "Y": 480
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tengchong",
+    "Position": {
+      "X": 3096,
+      "Y": 696
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tongren",
+    "Position": {
+      "X": 4800,
+      "Y": 288
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tuguegarao",
+    "Position": {
+      "X": 6816,
+      "Y": 1896
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Zhijiang",
+    "Position": {
+      "X": 4896,
+      "Y": 312
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Shaowu",
+    "Position": {
+      "X": 6144,
+      "Y": 336
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Douliou",
+    "Position": {
+      "X": 6624,
+      "Y": 912
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Raba",
+    "Position": {
+      "X": 6360,
+      "Y": 6072
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Lahad Datu",
+    "Position": {
+      "X": 6288,
+      "Y": 3888
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Maumere",
+    "Position": {
+      "X": 6864,
+      "Y": 6096
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Roxas",
+    "Position": {
+      "X": 6984,
+      "Y": 2880
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bontang",
+    "Position": {
+      "X": 6120,
+      "Y": 4680
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Thimphu",
+    "Position": {
+      "X": 1680,
+      "Y": 312
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ozamis",
+    "Position": {
+      "X": 7152,
+      "Y": 3408
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Aurangabad",
+    "Position": {
+      "X": 840,
+      "Y": 744
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Fuan",
+    "Position": {
+      "X": 6480,
+      "Y": 384
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Dhangarhi",
+    "Position": {
+      "X": 240,
+      "Y": 120
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kohima",
+    "Position": {
+      "X": 2400,
+      "Y": 600
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Shwebo",
+    "Position": {
+      "X": 2664,
+      "Y": 1104
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Surigao",
+    "Position": {
+      "X": 7440,
+      "Y": 3168
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Parepare",
+    "Position": {
+      "X": 6504,
+      "Y": 5352
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Changting",
+    "Position": {
+      "X": 5952,
+      "Y": 576
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Watampone",
+    "Position": {
+      "X": 6576,
+      "Y": 5424
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Xigaze",
+    "Position": {
+      "X": 1560,
+      "Y": 24
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Gangtok",
+    "Position": {
+      "X": 1536,
+      "Y": 336
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ende",
+    "Position": {
+      "X": 6816,
+      "Y": 6096
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Jorhat",
+    "Position": {
+      "X": 2424,
+      "Y": 432
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Calbayog",
+    "Position": {
+      "X": 7296,
+      "Y": 2760
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Lao Chi",
+    "Position": {
+      "X": 3984,
+      "Y": 1104
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Nepalganj",
+    "Position": {
+      "X": 408,
+      "Y": 216
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bhairawa",
+    "Position": {
+      "X": 696,
+      "Y": 312
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Fengcheng",
+    "Position": {
+      "X": 5880,
+      "Y": 192
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Tezpur",
+    "Position": {
+      "X": 2208,
+      "Y": 456
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ruteng",
+    "Position": {
+      "X": 6624,
+      "Y": 6096
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Waingapu",
+    "Position": {
+      "X": 6600,
+      "Y": 6264
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Namtu",
+    "Position": {
+      "X": 2928,
+      "Y": 1008
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Vigan",
+    "Position": {
+      "X": 6648,
+      "Y": 1896
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Luwuk",
+    "Position": {
+      "X": 6984,
+      "Y": 4848
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Amahai",
+    "Position": {
+      "X": 7968,
+      "Y": 5208
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Poso",
+    "Position": {
+      "X": 6672,
+      "Y": 4944
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Yishan",
+    "Position": {
+      "X": 4728,
+      "Y": 792
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Shaoyang",
+    "Position": {
+      "X": 5136,
+      "Y": 384
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Itanagar",
+    "Position": {
+      "X": 2328,
+      "Y": 360
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Cao Bằng",
+    "Position": {
+      "X": 4344,
+      "Y": 1080
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Ha Giang",
+    "Position": {
+      "X": 4152,
+      "Y": 1056
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kualakapuas",
+    "Position": {
+      "X": 5664,
+      "Y": 5184
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Rajbiraj",
+    "Position": {
+      "X": 1224,
+      "Y": 456
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Pingxiang",
+    "Position": {
+      "X": 4440,
+      "Y": 1176
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Bắc Kạn",
+    "Position": {
+      "X": 4272,
+      "Y": 1176
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Lijiang",
+    "Position": {
+      "X": 3384,
+      "Y": 408
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Karratha",
+    "Position": {
+      "X": 6048,
+      "Y": 8040
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Kununurra",
+    "Position": {
+      "X": 7944,
+      "Y": 7224
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Halls Creek",
+    "Position": {
+      "X": 7776,
+      "Y": 7632
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Fulin",
+    "Position": {
+      "X": 3792,
+      "Y": 0
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  },
+  {
+    "Name": "Onslow",
+    "Position": {
+      "X": 5784,
+      "Y": 8184
+    },
+    "Port": false,
+    "TileSprite": 337,
+    "OverlayOnly": true
+  }
+]

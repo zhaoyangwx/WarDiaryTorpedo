@@ -16,6 +16,12 @@ internal sealed partial class SeaCanvas : Control
     private List<Effect> navigationRipples = [];
     private readonly List<(Vessel Vessel, WorldPoint Screen, Depth Depth)> hullCandidates = [];
     private bool[] visibleHulls = [];
+    private RegionalPlace[]? labelSource;
+    private RegionalPlace[] labelPlaces = [];
+    private readonly Dictionary<string, Size> labelSizes = [];
+    private readonly List<Rectangle> labelBounds = [];
+    private Font? labelFont;
+    private int labelDpi;
     internal TubePanel? TubeOverlay;
     internal double InterfacePixelScale = 1;
     public event Action? Changed;
@@ -59,18 +65,34 @@ internal sealed partial class SeaCanvas : Control
         art.DrawMap(g, Camera.WorldToScreen(default), Camera.Zoom, ClientSize);
         if ((EditorMode || Camera.Zoom >= 2) && game.State.RegionalPlaces.Length != 0)
         {
-            List<Rectangle> labels = [];
-            foreach (var place in game.State.RegionalPlaces.Where(p => p.TileSprite == 0).OrderByDescending(p => p.Port))
+            if (!ReferenceEquals(labelSource, game.State.RegionalPlaces))
+            {
+                labelSource = game.State.RegionalPlaces;
+                labelPlaces = labelSource.Where(p => p.TileSprite == 0).OrderByDescending(p => p.Port).ToArray();
+                labelSizes.Clear();
+            }
+            if (labelFont != Font || labelDpi != DeviceDpi)
+            {
+                labelFont = Font;
+                labelDpi = DeviceDpi;
+                labelSizes.Clear();
+            }
+            labelBounds.Clear();
+            foreach (var place in labelPlaces)
             {
                 var point = Camera.WorldToScreen(place.Position);
                 if (!ClientRectangle.Contains((int)point.X, (int)point.Y)) continue;
-                var size = TextRenderer.MeasureText(g, place.Name, Font, Size.Empty, TextFormatFlags.NoPrefix);
+                if (!labelSizes.TryGetValue(place.Name, out var size))
+                {
+                    size = TextRenderer.MeasureText(g, place.Name, Font, Size.Empty, TextFormatFlags.NoPrefix);
+                    labelSizes.Add(place.Name, size);
+                }
                 var bounds = new Rectangle(new Point((int)point.X + 6, (int)point.Y - Font.Height), size);
                 if (bounds.Right > Width) bounds.X = Math.Max(0, (int)point.X - size.Width - 6);
-                if (labels.Any(label => label.IntersectsWith(bounds))) continue;
+                if (labelBounds.Any(label => label.IntersectsWith(bounds))) continue;
                 TextRenderer.DrawText(g, place.Name, Font, bounds.Location, place.Port ? Color.Gold : Color.Bisque,
                     Color.FromArgb(14, 30, 38), TextFormatFlags.NoPrefix);
-                labels.Add(bounds);
+                labelBounds.Add(bounds);
             }
         }
         foreach (var runtime in game.State.Events.Where(ev => ev.Exists && ev.Enabled))

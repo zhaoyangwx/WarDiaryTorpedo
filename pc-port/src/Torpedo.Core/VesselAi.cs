@@ -139,14 +139,23 @@ public sealed partial class Simulation
         dt = nativeAiMilliseconds / 1000d;
         friendlyContacts.Clear();
         foreach (var vessel in State.Vessels)
-            if (vessel.Type >= 9 && vessel.Active && vessel.Health > 0) friendlyContacts.Add(vessel);
+            // a.void_a(byte) registers types 9–13 as enemy contacts. Type 14
+            // supply ships are still part of the separate torpedo hit scan.
+            if (vessel.Type is >= 9 and <= 13 && vessel.Active && vessel.Health > 0) friendlyContacts.Add(vessel);
         foreach (var ship in State.Vessels.Skip(1).Where(v => v.Active && v.Health > 0).ToArray())
         {
             if (ship.Friendly && ship.RetireWhenOffscreen && !InOriginalSceneRange(ship.Position))
             { ship.Active = false; continue; }
             if (!ship.Friendly) ship.RetireWhenOffscreen = false;
             ship.Alerted = ship.Behavior is 9 or 10 or 11;
-            var target = ship.TargetId < 0 ? null : State.Vessels.FirstOrDefault(v => v.Id == ship.TargetId && v.Active && v.Health > 0);
+            var target = ship.TargetId < 0 ? null : State.Vessels.FirstOrDefault(v => v.Id == ship.TargetId);
+            if (target?.Type == 14)
+            {
+                // Saves from earlier PC versions may still contain a supply lock.
+                while (ship.Behavior is 9 or 11) PopBehavior(ship);
+                ship.TargetId = -1;
+            }
+            if (target is { Type: 14 } or { Active: false } or { Health: <= 0 }) target = null;
             if (ship.Parked)
             {
                 SenseTargets(ship);
@@ -231,7 +240,7 @@ public sealed partial class Simulation
         }
         foreach (var shell in State.Shells.Where(s => s.Seconds <= dt).ToArray())
         {
-            var victim = State.Vessels.FirstOrDefault(v => v.Id == shell.TargetId && v.Active && v.Health > 0);
+            var victim = State.Vessels.FirstOrDefault(v => v.Id == shell.TargetId && v.Type != 14 && v.Active && v.Health > 0);
             var shooter = State.Vessels.FirstOrDefault(v => v.Id == shell.ShooterId);
             if (victim == null || shooter == null) continue;
             int chance = shooter.Type > 5 ? 60 : 80;

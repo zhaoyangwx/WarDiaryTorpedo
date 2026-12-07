@@ -404,7 +404,7 @@ internal sealed partial class MissionEditor : Form
         using var file = new OpenFileDialog { Title = "选择区域海图", Filter = "区域海图 (*.dat)|*.dat",
             InitialDirectory = Path.Combine(AppContext.BaseDirectory, "regions") };
         if (file.ShowDialog(this) != DialogResult.OK) return;
-        if (new FileInfo(file.FileName).Length > 3 + 180 * 180)
+        if (new FileInfo(file.FileName).Length > LegacyMap.MaxCustomFileBytes)
             throw new InvalidDataException("区域海图超过当前支持的尺寸。");
         byte[] terrain = File.ReadAllBytes(file.FileName);
         var map = new LegacyMap(terrain, true);
@@ -417,10 +417,11 @@ internal sealed partial class MissionEditor : Form
         string mapName = Path.GetFileNameWithoutExtension(file.FileName);
         using var previewArt = new OriginalArt(content);
         previewArt.EnsureMap(map, places);
+        using var overview = OriginalArt.UsesMapChunks(map) ? OriginalArt.TerrainOverview(map, OriginalArt.StrategicLayout(map, false).Size) : null;
         using var picker = new Form { Icon = GameIcon.Value, Text = "选择战区 · " + mapName,
             StartPosition = FormStartPosition.CenterParent, ClientSize = new(930, 740), AutoScaleMode = AutoScaleMode.Dpi };
         EventSettingsDialog.FitToScreen(picker);
-        var preview = new RegionalMapPicker(previewArt.Map, map, places) { Dock = DockStyle.Fill };
+        var preview = new RegionalMapPicker(overview ?? previewArt.Map, map, places) { Dock = DockStyle.Fill };
         var hint = new Label { Dock = DockStyle.Top, Height = 32, Text = "拖出矩形选择战区，或直接使用整张海图。新战区从空白场景开始。" };
         var create = new OriginalButton(art) { Text = "创建所选战区", Dock = DockStyle.Bottom, Height = 52, DialogResult = DialogResult.OK };
         picker.Controls.Add(preview); picker.Controls.Add(hint); picker.Controls.Add(create);

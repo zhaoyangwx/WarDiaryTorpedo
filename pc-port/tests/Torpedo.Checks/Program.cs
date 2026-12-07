@@ -22,6 +22,12 @@ using (var archive = ZipFile.OpenRead(jar))
 Assert(content.Sprites.Count == 907, "精灵数量");
 Assert(content.Chinese.Length == 194 && content.Chinese[8] == "鱼雷战纪", "简体中文解析");
 Assert(content.Map.Columns == 50 && content.Map.Rows == 100, "原版地图尺寸");
+var worldMap = new LegacyMap(LegacyMap.CreateBlank(LegacyMap.MaxCustomColumns, LegacyMap.MaxCustomRows), true);
+worldMap.PaintDepth(4799, 2399, 3);
+var worldCopy = new LegacyMap(worldMap.Crop(0, 0, worldMap.Columns, worldMap.Rows), true);
+var edgeCrop = new LegacyMap(worldMap.Crop(worldMap.Columns - 3, worldMap.Rows - 3, 3, 3), true);
+Assert(worldCopy.Columns == 2401 && worldCopy.Rows == 1201 && worldCopy.DepthAt(4799 * 12, 2399 * 12) == 3 &&
+    edgeCrop.DepthAt(36, 36) == 3, "全球尺寸海图往返或旧格式裁剪错误");
 Assert(content.Missions.Count == 16, "关卡数量");
 foreach (var mission in content.Missions) Console.WriteLine($"{mission.File}: {mission.Ships.Length} vessels, {mission.Events.Length} events, {mission.Routes.Length} routes");
 Console.WriteLine($"PASS: 原始文件一致；{content.Sprites.Count} 精灵；六语言；{content.Missions.Count} 关卡；地图恢复。");
