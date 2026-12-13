@@ -43,6 +43,7 @@ internal sealed partial class OriginalArt
                     var chunk = new Bitmap(columns * 24, rows * 18, PixelFormat.Format32bppPArgb);
                     using var target = Graphics.FromImage(chunk);
                     Configure(target);
+                    target.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
                     target.Clear(Color.FromArgb(38, 83, 107));
                     for (int row = 0; row < rows; row++)
                         for (int column = 0; column < columns; column++)
@@ -64,7 +65,7 @@ internal sealed partial class OriginalArt
             }
         // A wide viewport at minimum zoom can need more than 64 chunks.
         // Retain its entire working set and a margin for panning back.
-        int limit = Math.Max(64, (lastX - firstX + 1) * (lastY - firstY + 1) + 16);
+        int limit = Math.Max(128, (lastX - firstX + 1) * (lastY - firstY + 1) + 32);
         if (mapChunks.Count > limit)
             foreach (var entry in mapChunks.OrderBy(item => item.Value.LastFrame).Take(mapChunks.Count - limit).ToArray())
             {

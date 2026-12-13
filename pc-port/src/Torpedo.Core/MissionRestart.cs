@@ -28,7 +28,7 @@ public sealed partial class Simulation
         State.Realistic = previous.Realistic; State.GodMode = previous.GodMode; State.NoticeMode = previous.NoticeMode;
         State.DestructibleTerrain = previous.DestructibleTerrain;
         State.NavigationMode = previous.NavigationMode; State.PreventAutomaticSurface = previous.PreventAutomaticSurface;
-        State.AutoFastForward = previous.AutoFastForward; State.ShowDetectionRanges = previous.ShowDetectionRanges; State.ShowEventBoundaries = previous.ShowEventBoundaries;
+        State.AutoFastForward = previous.AutoFastForward; State.ShowDetectionRanges = previous.ShowDetectionRanges; State.ShowEventBoundaries = previous.ShowEventBoundaries; State.ShowHudOverlay = previous.ShowHudOverlay;
         State.MusicEnabled = previous.MusicEnabled; State.MusicVolume = previous.MusicVolume; State.SystemMidi = previous.SystemMidi;
         Refill(); State.InBattle = false;
     }

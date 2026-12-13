@@ -12,7 +12,7 @@ internal sealed partial class SeaCanvas
         {
             if (radius <= 0) return;
             float rx = (float)(radius * Camera.Zoom), ry = rx * .75f;
-            if (QueueOverlayBoundary(p, rx, ry, true, OverlayPen(Color.FromArgb(200, color), dash)))
+            if (QueueOverlayBoundary(p, rx, ry, true, OverlayPen(color, dash)))
                 QueueOverlayLabel(label + " " + radius.ToString("0.#"), p.X + rx / 2, p.Y - ry + row * Font.Height, color);
         }
         foreach (var ship in game.State.Vessels.Skip(1).Where(v => v.Active && v.Health > 0 && v.Type is >= 3 and <= 8))

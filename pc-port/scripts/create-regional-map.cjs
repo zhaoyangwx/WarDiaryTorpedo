@@ -3,20 +3,24 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const source = name => JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../work/ne-' + name + '.geojson'), 'utf8'));
-const doubling = process.argv.includes('--double-southeast');
+const global = process.argv.includes('--global');
+const doubling = global || process.argv.includes('--double-southeast');
 const extending = doubling || process.argv.includes('--southeast');
 const directory = path.resolve(__dirname, '../content/regions');
 const oldStem = 'bay-andaman-malacca';
-const stem = extending ? 'bay-andaman-southeast' : oldStem;
-const baseStem = doubling ? stem : oldStem;
+const stem = global ? 'world' : extending ? 'bay-andaman-southeast' : oldStem;
+const baseStem = doubling ? 'bay-andaman-southeast' : oldStem;
 const outputDirectory = process.argv.find(arg => arg.startsWith('--output='))?.slice(9) ?? directory;
 const prior = extending ? fs.readFileSync(path.join(directory, baseStem + '.dat')) : null;
-const priorColumns = prior?.[0] ?? 0, priorRows = prior?.readUInt16BE(1) ?? 0;
-const columns = doubling ? 351 : extending ? 236 : 176, rows = doubling ? 353 : extending ? 226 : 152, w = columns * 2, h = rows * 2;
-const northRows = doubling ? 50 : 0, priorTop = northRows * 2;
-if (prior && (prior.length !== 3 + priorColumns * priorRows || priorColumns >= columns || priorRows >= rows))
+const priorHeader = global ? 5 : 3;
+const priorColumns = (global ? prior.readUInt16BE(1) : prior?.[0]) ?? 0, priorRows = prior?.readUInt16BE(priorHeader - 2) ?? 0;
+const columns = global ? 2401 : doubling ? 351 : extending ? 236 : 176;
+const rows = global ? 1201 : doubling ? 353 : extending ? 226 : 152, w = columns * 2, h = rows * 2;
+const westColumns = global ? 1727 : 0, priorLeft = westColumns * 2;
+const northRows = global ? 403 : doubling ? 50 : 0, priorTop = northRows * 2;
+if (prior && (prior.length !== priorHeader + priorColumns * priorRows || priorColumns + westColumns >= columns || priorRows + northRows >= rows))
   throw new Error('Invalid source chart for the southeast extension.');
-const west = 79, north = 22 + northRows * .15, sampleDegrees = .075;
+const west = 79 - westColumns * .15, north = (global ? 29.5 : 22) + northRows * .15, sampleDegrees = .075;
 const depth = new Uint8Array(w * h);
 // Scanline fill: intersect each coastline ring with the sample latitude,
 // then fill alternating intervals. Interior rings retain their holes.
@@ -25,7 +29,13 @@ for (const feature of source('land').features) {
   for (const rings of polygons) {
     if (!rings[0].some(([x]) => x >= west) || !rings[0].some(([x]) => x <= west + w * sampleDegrees) ||
         !rings[0].some(([, y]) => y <= north) || !rings[0].some(([, y]) => y >= north - h * sampleDegrees)) continue;
-    for (let y = 0; y < h; y++) {
+    let minLatitude = Infinity, maxLatitude = -Infinity;
+    for (const [, latitude] of rings[0]) {
+      minLatitude = Math.min(minLatitude, latitude);
+      maxLatitude = Math.max(maxLatitude, latitude);
+    }
+    for (let y = Math.max(0, Math.floor((north - maxLatitude) / sampleDegrees));
+      y <= Math.min(h - 1, Math.ceil((north - minLatitude) / sampleDegrees)); y++) {
       const latitude = north - y * sampleDegrees;
       const cross = [];
       for (const ring of rings) for (let i = 1; i < ring.length; i++) {
@@ -45,7 +55,7 @@ for (const feature of source('land').features) {
 // geography, so preservation takes priority over exact longitude alignment.
 const original = fs.readFileSync(path.resolve(__dirname, '../content/original/be.dat'));
 const originalColumns = original[0], originalRows = original.readUInt16BE(1);
-const left = 86 * 2, top = 36 * 2 + priorTop;
+const left = 86 * 2 + priorLeft, top = (36 + (global ? 50 : 0)) * 2 + priorTop;
 const right = left + originalColumns * 2 - 1, bottom = top + originalRows * 2 - 1;
 function originalDepth(x, y) {
   x -= left;
@@ -144,15 +154,16 @@ for (let x = 0; x < w - 2; x += 2) for (let y = 0; y < h - 2; y += 2) {
 if (prior) {
   const edgeX = priorColumns * 2 - 1, edgeY = priorRows * 2 - 1;
   const oldLand = (x, y) => {
-    x = Math.max(0, Math.min(edgeX, x)); y = Math.max(0, Math.min(edgeY, y - priorTop));
-    return (prior[3 + (x >> 1) * priorRows + (y >> 1)] >> (6 - (x % 2) * 2 - (y % 2) * 4) & 3) === 3;
+    x = Math.max(0, Math.min(edgeX, x - priorLeft)); y = Math.max(0, Math.min(edgeY, y - priorTop));
+    return (prior[priorHeader + (x >> 1) * priorRows + (y >> 1)] >> (6 - (x % 2) * 2 - (y % 2) * 4) & 3) === 3;
   };
   const unsigned = depth.slice(), newLand = (x, y) => {
     x = Math.max(0, Math.min(w - 1, x)); y = Math.max(0, Math.min(h - 1, y));
     return unsigned[x * h + y] === 3;
   };
-  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {
-    const distance = Math.hypot(Math.max(0, x - edgeX), Math.max(0, priorTop - y, y - priorTop - edgeY));
+  for (let x = Math.max(0, priorLeft - 10); x < Math.min(w, priorLeft + edgeX + 11); x++)
+    for (let y = Math.max(0, priorTop - 10); y < Math.min(h, priorTop + edgeY + 11); y++) {
+    const distance = Math.hypot(Math.max(0, priorLeft - x, x - priorLeft - edgeX), Math.max(0, priorTop - y, y - priorTop - edgeY));
     if (distance === 0) depth[x * h + y] = oldLand(x, y) ? 3 : 0;
     else if (distance < 10) {
       const blend = distance / 10;
@@ -185,11 +196,12 @@ for (let x = 0; x < originalColumns; x++)
     3 + x * originalRows, 3 + (x + 1) * originalRows);
 if (prior)
   for (let x = 0; x < priorColumns; x++)
-    prior.copy(output, header + x * rows + northRows, 3 + x * priorRows, 3 + (x + 1) * priorRows);
+    prior.copy(output, header + (x + westColumns) * rows + northRows,
+      priorHeader + x * priorRows, priorHeader + (x + 1) * priorRows);
 fs.mkdirSync(outputDirectory, { recursive: true });
 fs.writeFileSync(path.join(outputDirectory, stem + '.dat'), output);
 const previousPlaces = prior ? JSON.parse(fs.readFileSync(path.join(directory, baseStem + '.places.json'), 'utf8').replace(/^\uFEFF/, ''))
-  .map(p => ({ ...p, Position: { ...p.Position, Y: p.Position.Y + northRows * 24 }})) : [];
+  .map(p => ({ ...p, Position: { X: p.Position.X + westColumns * 24, Y: p.Position.Y + northRows * 24 }})) : [];
 const places = previousPlaces.filter(p => !p.TileSprite);
 const decorations = previousPlaces.filter(p => p.TileSprite);
 const occupiedTiles = new Set(decorations.map(p => p.Position.Y / 24 * columns + p.Position.X / 24));
@@ -209,6 +221,8 @@ function landMask(x, y) {
 const originalLeft = left / 2, originalTop = top / 2;
 const insideOriginal = (x, y) => x >= originalLeft && x < originalLeft + originalColumns &&
   y >= originalTop && y < originalTop + originalRows;
+const insidePrior = (x, y) => prior && x >= westColumns && x < westColumns + priorColumns - 1 &&
+  y >= northRows && y < northRows + priorRows - 1;
 if (!prior) for (let x = 0; x < originalColumns - 1; x++)
   for (let y = 0; y < originalRows - 1; y++)
     if (x * y % 9 === 8 && landMask(originalLeft + x, originalTop + y) === 15)
@@ -229,7 +243,7 @@ function locateTile(x, y, port) {
   let best, distance = port ? 3.5 : 2.5;
   for (let column = Math.max(0, Math.floor(x - distance)); column <= Math.min(columns - 2, x + distance); column++)
     for (let row = Math.max(0, Math.floor(y - distance)); row <= Math.min(rows - 2, y + distance); row++) {
-      if (insideOriginal(column, row) || prior && column < priorColumns && row >= northRows && row < northRows + priorRows ||
+      if (insideOriginal(column, row) || insidePrior(column, row) ||
           occupiedTiles.has(row * columns + column)) continue;
       const mask = landMask(column, row);
       const sprite = port ? pierByLandMask.get(mask) : mask === 15 ? 337 : undefined;
@@ -267,7 +281,7 @@ for (const [layer, port] of [['ports', true], ['populated_places_simple', false]
     const [longitude, latitude] = feature.geometry.coordinates;
     const x = (longitude - west) / sampleDegrees, y = (north - latitude) / sampleDegrees;
     if (x < 1 || y < 1 || x >= w - 2 || y >= h - 2 ||
-        insideOriginal(x / 2, y / 2) || prior && x / 2 < priorColumns - 1 && y / 2 >= northRows && y / 2 < northRows + priorRows - 1) continue;
+        insideOriginal(x / 2, y / 2) || insidePrior(x / 2, y / 2)) continue;
     if (!port && feature.properties.pop_max < 25000 && feature.properties.scalerank > 6) continue;
     const name = feature.properties.name;
     if (port && (name === 'Yangon' || name === 'Phnom Penh')) continue;

@@ -4,9 +4,11 @@
   "Volume": 60,
   "SystemMidi": true,
   "ManualAim": false,
-  "GodMode": false,
+  "GodMode": true,
   "NoticeMode": 0,
-  "NavigationMode": 0,
+  "NavigationMode": 1,
   "PreventSurface": false,
-  "AutoFast": true
+  "AutoFast": true,
+  "ShowHudOverlay": false,
+  "RenderEngine": 1
 }

@@ -278,9 +278,17 @@ public sealed partial class Simulation
         RecoverHarborClearanceEvent();
         if (NoticePaused) return;
         State.ReinforcementEnabled = false;
-        var minefield = State.Events.Where(e => e.Exists && e.Enabled && !e.Generated && e.Definition.Type == 4 &&
-            e.Definition.Position.Distance(Player.Position) < 208 + Math.Max(e.Definition.Width, e.Definition.Height) / 2d)
-            .OrderBy(e => e.Definition.Position.Distance(Player.Position)).FirstOrDefault();
+        RuntimeEvent? minefield = null;
+        double minefieldDistSq = double.PositiveInfinity;
+        for (int i = 0; i < State.Events.Count; i++)
+        {
+            var e = State.Events[i];
+            if (!e.Exists || !e.Enabled || e.Generated || e.Definition.Type != 4) continue;
+            double limit = 208 + Math.Max(e.Definition.Width, e.Definition.Height) / 2d;
+            double dx = e.Definition.Position.X - Player.Position.X, dy = e.Definition.Position.Y - Player.Position.Y;
+            double dSq = dx * dx + dy * dy;
+            if (dSq < limit * limit && dSq < minefieldDistSq) { minefield = e; minefieldDistSq = dSq; }
+        }
         int minefieldId = minefield?.Id ?? -1;
         if (minefieldId != State.ActiveMinefieldId)
         {
@@ -298,19 +306,22 @@ public sealed partial class Simulation
             var definition = item.Definition;
             if (definition.Type == 2 && definition.Parameters.FirstOrDefault() == 1)
             {
-                var target = State.Vessels.FirstOrDefault(v => v.Id == item.ShipOffset + definition.Parameters[1]);
-                if (target != null) definition = item.Definition = definition with { Position = target.Position };
+                if (vesselById.TryGetValue(item.ShipOffset + definition.Parameters[1], out var target))
+                    definition = item.Definition = definition with { Position = target.Position };
             }
             if (definition.Type == 4) continue;
             if ((definition.Flags & 16) != 0) continue;
             if ((definition.Flags & 1) != 0 && Inside(definition, Player.Position)) TriggerEvent(item.Id, 0);
             if ((definition.Flags & (2 | 4)) != 0)
-                foreach (var ship in State.Vessels)
+            {
+                for (int s = 0; s < activeAiShips.Count; s++)
                 {
-                    if (ship.Id == 0 || !ship.Active || ship.Health <= 0) continue;
+                    var ship = activeAiShips[s];
+                    if (!ship.Active || ship.Health <= 0) continue;
                     bool allowed = ship.Friendly ? (definition.Flags & 4) != 0 : (definition.Flags & 2) != 0;
                     if (allowed && Inside(definition, ship.Position)) TriggerEvent(item.Id, ship.Id);
                 }
+            }
             if ((definition.Flags & 8) != 0) TriggerEvent(item.Id, -1);
         }
         if (Player.Health <= 0 && !State.Failed) { State.Failed = true; PresentNotice(Content.Chinese[89]); }

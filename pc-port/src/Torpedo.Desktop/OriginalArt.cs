@@ -38,7 +38,7 @@ internal sealed partial class OriginalArt : IDisposable
     {
         var key = VesselKey(vessel, depth);
         if (vesselImages.TryGetValue(key, out var cached)) return cached;
-        if (vesselImages.Count >= 512)
+        if (vesselImages.Count >= 1024)
         {
             var oldest = vesselImageOrder.Dequeue();
             vesselImages[oldest].Image.Dispose();
@@ -221,6 +221,8 @@ internal sealed partial class OriginalArt : IDisposable
                 return;
             }
         }
+        var previousMode = g.CompositingMode;
+        g.CompositingMode = CompositingMode.SourceOver;
         // Adjacent water and shore overlays can extend past the tile edge.
         g.SetClip(new Rectangle(px, py, 24, 18));
         if (clear != null) g.FillRectangle(clear, px, py, 24, 18);
@@ -229,6 +231,7 @@ internal sealed partial class OriginalArt : IDisposable
             (decoration.TileSprite != 337 || map.LandTile(x, y))))
             DrawPlaceOverlay(g, decoration, px, py);
         g.ResetClip();
+        g.CompositingMode = previousMode;
 
         void DrawLayers(Graphics target, int left, int top)
         {

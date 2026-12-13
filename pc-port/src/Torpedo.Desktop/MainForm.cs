@@ -10,7 +10,14 @@ internal sealed class MainForm : Form
     private readonly bool editorPreview;
     private readonly Simulation game;
     private readonly OriginalArt art;
-    private readonly SeaCanvas sea;
+    private Camera SeaCamera => gdiSea?.Camera ?? d2dSea!.Camera;
+    private void RecenterSea() { gdiSea?.Recenter(); d2dSea?.Recenter(); }
+    private void AdvanceSeaCamera(double dt) { gdiSea?.AdvanceCamera(dt); d2dSea?.AdvanceCamera(dt); }
+    private void SetSeaZoom(double zoom) { gdiSea?.SetWorldZoom(zoom); d2dSea?.SetWorldZoom(zoom); }
+    private void SetSeaInterfaceScale(double scale) { if (gdiSea != null) gdiSea.InterfacePixelScale = scale; if (d2dSea != null) d2dSea.InterfacePixelScale = scale; }
+    private readonly Control sea;
+    private readonly SeaCanvas? gdiSea;
+    private readonly Direct2DSeaCanvas? d2dSea;
     private readonly MiniMap mini;
     private readonly TubePanel tubes;
     private readonly InstrumentDashboard instruments;
@@ -33,6 +40,7 @@ internal sealed class MainForm : Form
     private readonly ComboBox noticeBox = new() { DropDownStyle = ComboBoxStyle.DropDownList };
     private readonly CheckBox preventSurface = new() { Text = "禁止自动上浮", AutoSize = false, ForeColor = Ink };
     private readonly CheckBox autoFast = new() { Text = "自动快进", AutoSize = false, ForeColor = Ink };
+    private readonly CheckBox hudOverlay = new() { Text = "状态框 F1", AutoSize = false, ForeColor = Ink };
     private readonly CheckBox distanceRanges = new() { Text = "距离圈 F2", AutoSize = false, ForeColor = Ink };
     private readonly CheckBox eventBoundaries = new() { Text = "事件边界 F3", AutoSize = false, ForeColor = Ink };
     private readonly ComboBox timeBox = new() { DropDownStyle = ComboBoxStyle.DropDownList };
@@ -42,7 +50,7 @@ internal sealed class MainForm : Form
     private readonly Button god;
     private readonly Button terrain;
     private readonly ToolTip tips = new();
-    private readonly System.Windows.Forms.Timer timer = new() { Interval = 16 };
+    private readonly System.Windows.Forms.Timer timer = new() { Interval = 15 };
     private readonly Stopwatch watch = Stopwatch.StartNew();
     private readonly CheatKeys cheats = new();
     private readonly HashSet<Keys> pressed = [];
@@ -51,10 +59,15 @@ internal sealed class MainForm : Form
     private readonly List<(Control Control, int Width, int Height)> toolbarItems = [];
     private double previous;
     private double previousUi;
+    private double previousMini;
     private float interfaceScale = 1;
     private Font? uiFont;
     private bool ready;
     private bool compact;
+    private bool fullscreen;
+    private FormBorderStyle savedBorderStyle;
+    private FormWindowState savedWindowState;
+    private Rectangle savedBounds;
     internal bool OutcomeRequested { get; private set; }
     private int lastLogCount = -1;
     private static readonly Color Ink = Color.FromArgb(233, 224, 202);
@@ -69,7 +82,20 @@ internal sealed class MainForm : Form
             this.customMissionPath = game.State.CustomMissionSourcePath;
         if (this.customMissionPath != null) game.State.CustomMissionSourcePath = this.customMissionPath;
         if (session == null) game.InitializeBoatLibrary(Path.Combine(root, "pc-port", "user-data", "船型库.json"));
-        sea = new(game, art); mini = new(game, art, sea); tubes = new(game, art) { ForeColor = Ink };
+        if (game.State.RenderEngine == RenderEngine.Direct2D)
+        {
+            d2dSea = new(game, art);
+            sea = d2dSea;
+            mini = new(game, art, d2dSea);
+        }
+        else
+        {
+            gdiSea = new(game, art);
+            sea = gdiSea;
+            mini = new(game, art, gdiSea);
+        }
+        if (d2dSea != null) timer.Interval = 10;
+        tubes = new(game, art) { ForeColor = Ink };
         instruments = new(game, art); notice = new(game, art) { Visible = false };
         savePath = customSavePath ?? Path.Combine(root, "pc-port", "user-data", "航行存档.json");
         Text = "鱼雷战纪 · PC 0.6.2"; BackColor = Color.FromArgb(12, 25, 32); ForeColor = Ink;
@@ -84,7 +110,8 @@ internal sealed class MainForm : Form
         Controls.AddRange([toolbar, dashboard, sea, instruments, information, events, notice]);
         dashboard.BackColor = PanelColor; toolbar.BackColor = PanelColor;
         dashboard.Controls.AddRange([title, mini, status, controlsHost]); controlsHost.Controls.Add(commands);
-        sea.TubeOverlay = tubes;
+        if (gdiSea != null) gdiSea.TubeOverlay = tubes;
+        if (d2dSea != null) d2dSea.TubeOverlay = tubes;
         title.ForeColor = Color.FromArgb(233, 198, 120); status.ForeColor = Ink;
         missionBox.Items.AddRange(MissionChoice.Ordered(content));
         missionBox.Enabled = this.customMissionPath == null;
@@ -99,8 +126,8 @@ internal sealed class MainForm : Form
         timeBox.SelectedIndexChanged += (_, _) => Send(CommandKind.TimeScale, 1 << timeBox.SelectedIndex);
         zoomBox.SelectedIndexChanged += (_, _) =>
         {
-            if (ready && zoomBox.SelectedIndex >= 0 && Camera.ZoomLevels[zoomBox.SelectedIndex] != sea.Camera.Zoom)
-                sea.SetWorldZoom(Camera.ZoomLevels[zoomBox.SelectedIndex]);
+            if (ready && zoomBox.SelectedIndex >= 0 && Camera.ZoomLevels[zoomBox.SelectedIndex] != SeaCamera.Zoom)
+                SetSeaZoom(Camera.ZoomLevels[zoomBox.SelectedIndex]);
         };
         AddToolbar(missionBox, 180); AddToolbar(modeBox, 108);
         AddToolbar(boatBox, 130);
@@ -117,6 +144,9 @@ internal sealed class MainForm : Form
         AddToolbar(preventSurface, 130);
         autoFast.Checked = game.State.AutoFastForward; autoFast.CheckedChanged += (_, _) => game.State.AutoFastForward = autoFast.Checked;
         AddToolbar(autoFast, 100);
+        hudOverlay.Checked = game.State.ShowHudOverlay;
+        hudOverlay.CheckedChanged += (_, _) => { if (ready && game.State.ShowHudOverlay != hudOverlay.Checked) Send(CommandKind.HudOverlay); };
+        AddToolbar(hudOverlay, 110);
         distanceRanges.Checked = game.State.ShowDetectionRanges;
         distanceRanges.CheckedChanged += (_, _) => { if (ready && game.State.ShowDetectionRanges != distanceRanges.Checked) Send(CommandKind.DetectionOverlay); };
         AddToolbar(distanceRanges, 120);
@@ -140,7 +170,7 @@ internal sealed class MainForm : Form
         AddCommand("发射鱼雷  5 / 空格", () => Send(CommandKind.Fire));
         attack = AddCommand("攻击模式  9", () => Send(CommandKind.AttackMode));
         pause = AddCommand("暂停  P", () => Send(CommandKind.Pause));
-        AddCommand("回到潜艇  Home", sea.Recenter);
+        AddCommand("回到潜艇  Home", RecenterSea);
         god = AddCommand("无敌：关", () => Send(CommandKind.GodMode));
         terrain = AddCommand("地形破坏：关", () => Send(CommandKind.DestructibleTerrain));
         AddCommand("补满鱼雷", () => Send(CommandKind.Reload));
@@ -151,15 +181,25 @@ internal sealed class MainForm : Form
         tips.SetToolTip(god, "原版按键序列：226666668；鼠标可直接切换。");
         AddPage("航海日志", log); AddPage("任务简报", briefing); AddPage("操作说明", help);
         help.Text = "航行：2/8 或 W/S 调速；4/6 或 A/D 持续转向。\r\n深度：1/7 或 Q/E 上浮、下潜。\r\n攻击：5/空格发射；手动模式下 9 / 右键开关瞄准器，鼠标跟随瞄准、左键发射。\r\n非瞄准状态：原版操控左键指定航向；目标操控左键选择目的地，自动转向和调速，到达停车。键盘操舵可接管。\r\n中键拖动视野；滚轮缩放世界；Ctrl+滚轮缩放界面；Home 恢复跟随。\r\nP 暂停；F5 保存；F9 读取；F1 独立海图；Esc 返回场景或取消返航。\r\n任务横幅可切换暂停确认或三秒消失。返航可用按钮或 Enter 确认。\r\n数据编辑器可修改管数、速度、转向、耐久、鱼雷速度和射程并保存。\r\n禁止自动上浮：默认关闭，开启后在需要被迫上浮的位置停止。\r\n\r\n原版作弊序列：\r\n226666668：无敌\r\n344488833NN：任务成功及跳关\r\n23338：任务失败\r\n2288777744：地形破坏\r\n\r\n完整迁移差异见 outputs/原版功能核对.md。";
-        sea.ZoomInterface = delta => SetInterfaceScale(interfaceScale + (delta > 0 ? .125f : -.125f));
-        sea.Changed += () =>
+        void OnSeaChanged()
         {
-            zoomBox.SelectedIndex = Camera.ZoomLevels.TakeWhile(level => level < sea.Camera.Zoom).Count();
+            int idx = Camera.ZoomLevels.TakeWhile(level => level < SeaCamera.Zoom).Count();
+            if (zoomBox.SelectedIndex != idx) zoomBox.SelectedIndex = idx;
             mini.Invalidate();
-        };
+        }
+        if (gdiSea != null)
+        {
+            gdiSea.ZoomInterface = delta => SetInterfaceScale(interfaceScale + (delta > 0 ? .125f : -.125f));
+            gdiSea.Changed += OnSeaChanged;
+        }
+        if (d2dSea != null)
+        {
+            d2dSea.ZoomInterface = delta => SetInterfaceScale(interfaceScale + (delta > 0 ? .125f : -.125f));
+            d2dSea.Changed += OnSeaChanged;
+        }
         // Coalesce bursts of combat messages instead of rebuilding the
         // native text control synchronously inside simulation callbacks.
-        game.Message += _ => lastLogCount = -1;
+        game.Message += _ => logDirty = true;
         DpiChanged += (_, _) => ApplyScale();
         Deactivate += (_, _) => pressed.Clear();
         KeyDown += HandleKeyDown; KeyUp += (_, e) => pressed.Remove(e.KeyCode);
@@ -179,10 +219,20 @@ internal sealed class MainForm : Form
                 // battle first, rather than leaving a modal battle behind it.
                 OutcomeRequested = true; timer.Stop(); Close(); return;
             }
-            sea.AdvanceCamera(dt); sea.Invalidate(); instruments.Invalidate(); notice.Synchronize();
-            if (now - previousUi >= .1)
+            AdvanceSeaCamera(dt);
+            if (!game.State.Paused && !game.NoticePaused)
             {
-                previousUi = now; mini.Invalidate(); UpdateStatus(); UpdateMusic();
+                sea.Invalidate();
+                if (!fullscreen) instruments.Invalidate();
+            }
+            notice.Synchronize();
+            if (now - previousUi >= .2)
+            {
+                previousUi = now; UpdateStatus(); UpdateMusic();
+            }
+            if (now - previousMini >= .5)
+            {
+                previousMini = now; mini.Invalidate();
             }
         };
         ready = true; ApplyScale(); UpdateBriefing(); UpdateStatus(); RefreshLog();
@@ -232,6 +282,17 @@ internal sealed class MainForm : Form
     {
         if (!ready || ClientSize.Width < 1 || ClientSize.Height < 1) return;
         int width = ClientSize.Width, height = ClientSize.Height, gap = Px(6);
+        if (fullscreen)
+        {
+            sea.SetBounds(0, 0, width, height);
+            tubes.SetBounds(Px(8), Px(8), Math.Min(Px(360), Math.Max(Px(160), sea.Width / 2 - Px(16))), Px(72));
+            tubes.Font = Font;
+            SetSeaInterfaceScale(DeviceDpi / 96d * interfaceScale);
+            notice.SetBounds(gap, Math.Max(gap, (height - Px(180)) / 2), Math.Max(1, width - gap * 2), Math.Min(Px(260), Math.Max(Px(180), height - gap * 2)));
+            notice.Synchronize();
+            sea.Invalidate();
+            return;
+        }
         int rows = 1, used = 0, available = Math.Max(1, width - toolbar.Padding.Horizontal);
         foreach (var item in toolbarItems)
         {
@@ -275,7 +336,7 @@ internal sealed class MainForm : Form
         }
         tubes.SetBounds(Px(8), Px(8), Math.Min(Px(360), Math.Max(Px(160), sea.Width / 2 - Px(16))), Px(72));
         tubes.Font = Font;
-        sea.InterfacePixelScale = DeviceDpi / 96d * interfaceScale;
+        SetSeaInterfaceScale(DeviceDpi / 96d * interfaceScale);
         commands.SuspendLayout();
         commands.Width = Math.Max(1, controlsHost.ClientSize.Width - SystemInformation.VerticalScrollBarWidth - Px(4));
         int columns = compact && commands.Width >= Px(390) ? 3 : 2;
@@ -289,15 +350,20 @@ internal sealed class MainForm : Form
         notice.Synchronize();
         sea.Invalidate(); mini.Invalidate();
     }
+    private bool logDirty;
+    private int lastLogRenderedCount;
+    private string? lastLogFirstLine;
     private void Send(CommandKind kind, double value = 0)
     {
         if (game.Execute(new(kind, value)) && kind == CommandKind.GodMode && !editorPreview)
             Guard(() => game.SavePreferences(Path.Combine(Path.GetDirectoryName(savePath)!, "设置.json")));
-        UpdateStatus(); sea.Invalidate(); mini.Invalidate(); tubes.Invalidate();
+        UpdateStatus();
+        if (kind != CommandKind.Fire || game.State.Paused || game.NoticePaused) sea.Invalidate();
+        if (kind != CommandKind.Fire) mini.Invalidate();
     }
     private void ShowMap()
     {
-        var map = new MiniMap(game, art, sea) { Dock = DockStyle.Fill };
+        var map = gdiSea != null ? new MiniMap(game, art, gdiSea) { Dock = DockStyle.Fill } : new MiniMap(game, art, d2dSea!) { Dock = DockStyle.Fill };
         var window = new Form { Icon = GameIcon.Value, Text = "海图", ClientSize = new Size(Px(352), Px(416)), StartPosition = FormStartPosition.CenterParent, BackColor = PanelColor };
         window.Controls.Add(map); window.Show(this);
     }
@@ -321,10 +387,11 @@ internal sealed class MainForm : Form
         modeBox.SelectedIndex = game.State.Realistic ? 1 : 0; RefreshBoatChoices();
         navigationBox.SelectedIndex = (int)game.State.NavigationMode; noticeBox.SelectedIndex = (int)game.State.NoticeMode;
         preventSurface.Checked = game.State.PreventAutomaticSurface; autoFast.Checked = game.State.AutoFastForward;
+        hudOverlay.Checked = game.State.ShowHudOverlay;
         distanceRanges.Checked = game.State.ShowDetectionRanges;
         eventBoundaries.Checked = game.State.ShowEventBoundaries;
         timeBox.SelectedIndex = Array.IndexOf(new[] { 1d, 2, 4, 8 }, game.State.TimeScale);
-        pressed.Clear(); lastLogCount = -1; sea.Recenter(); UpdateBriefing(); RefreshLog(); UpdateStatus();
+        pressed.Clear(); lastLogCount = -1; RecenterSea(); UpdateBriefing(); RefreshLog(); UpdateStatus();
     }
     private void NewVoyage()
     {
@@ -338,7 +405,7 @@ internal sealed class MainForm : Form
         else game.Start(selected.Index, modeBox.SelectedIndex == 1);
         timeBox.SelectedIndex = 0;
         if (boatBox.SelectedItem is BoatProfile profile && game.State.BoatId != profile.Id) game.SelectBoatProfile(profile.Id);
-        pressed.Clear(); lastLogCount = -1; sea.Recenter(); UpdateBriefing(); RefreshLog(); UpdateStatus();
+        pressed.Clear(); lastLogCount = -1; RecenterSea(); UpdateBriefing(); RefreshLog(); UpdateStatus();
     }
     private void LoadGame()
     {
@@ -380,27 +447,50 @@ internal sealed class MainForm : Form
     private void UpdateStatus()
     {
         var s = game.State; var p = game.Player;
+        if (hudOverlay.Checked != s.ShowHudOverlay) hudOverlay.Checked = s.ShowHudOverlay;
         if (distanceRanges.Checked != s.ShowDetectionRanges) distanceRanges.Checked = s.ShowDetectionRanges;
         if (eventBoundaries.Checked != s.ShowEventBoundaries) eventBoundaries.Checked = s.ShowEventBoundaries;
         string heading = $"{Simulation.Normalize(p.Heading + 90):000}°";
         string medalLine = game.ExpectedMedal is int medal && medal >= 0 ? $"预计勋章：{content.Chinese[35 + medal]}\r\n" : "";
-        status.Text = $"{game.PlayerName}   {s.ShipsSunk} 艘击沉 · 得分 {game.CurrentScore}\r\n{medalLine}累计 {s.Career.TotalScore}\r\n航速 {p.Speed:0.0} 节 · 车钟 {s.Throttle}/4\r\n航向 {heading} · {new[] { "水面", "潜望深度", "深潜" }[(int)s.Depth]}\r\n艇体 {p.Health:0.##}/{s.Submarine.MaximumHealth:0.##} · 鱼雷 前{s.Ammunition} / 后{s.RearAmmunition}\r\n{(s.ReloadSeconds > 0 ? $"发射间隔 {s.ReloadSeconds:0.0}s" : "发射管就绪")}   {(s.GodMode ? "无敌已开启" : "")}";
-        pause.Text = s.Paused ? "继续  P" : "暂停  P";
-        attack.Text = s.AttackMode ? "瞄准器：开 / 右键" : "瞄准器 9 / 右键";
-        attack.Enabled = s.Realistic;
-        god.Text = s.GodMode ? "无敌：开" : "无敌：关";
-        terrain.Text = s.DestructibleTerrain ? "地形破坏：开" : "地形破坏：关";
-        tubes.Invalidate();
+        string nextStatus = $"{game.PlayerName}   {s.ShipsSunk} 艘击沉 · 得分 {game.CurrentScore}\r\n{medalLine}累计 {s.Career.TotalScore}\r\n航速 {p.Speed:0.0} 节 · 车钟 {s.Throttle}/4\r\n航向 {heading} · {new[] { "水面", "潜望深度", "深潜" }[(int)s.Depth]}\r\n艇体 {p.Health:0.##}/{s.Submarine.MaximumHealth:0.##} · 鱼雷 前{s.Ammunition} / 后{s.RearAmmunition}\r\n{(s.ReloadSeconds > 0 ? $"发射间隔 {s.ReloadSeconds:0.0}s" : "发射管就绪")}   {(s.GodMode ? "无敌已开启" : "")}";
+        if (status.Text != nextStatus) status.Text = nextStatus;
+        string nextPause = s.Paused ? "继续  P" : "暂停  P";
+        if (pause.Text != nextPause) pause.Text = nextPause;
+        string nextAttack = s.AttackMode ? "瞄准器：开 / 右键" : "瞄准器 9 / 右键";
+        if (attack.Text != nextAttack) attack.Text = nextAttack;
+        if (attack.Enabled != s.Realistic) attack.Enabled = s.Realistic;
+        string nextGod = s.GodMode ? "无敌：开" : "无敌：关";
+        if (god.Text != nextGod) god.Text = nextGod;
+        string nextTerrain = s.DestructibleTerrain ? "地形破坏：开" : "地形破坏：关";
+        if (terrain.Text != nextTerrain) terrain.Text = nextTerrain;
         UpdateEventStatus();
         RefreshLog();
     }
     private void RefreshLog()
     {
-        // A bounded log can keep the same count while replacing its oldest line.
-        int signature = game.State.Log.Count == 0 ? 0 : HashCode.Combine(game.State.Log.Count, game.State.Log[^1]);
-        if (signature == lastLogCount) return;
-        lastLogCount = signature; log.Text = string.Join("\r\n", game.State.Log);
-        log.SelectionStart = log.Text.Length; log.ScrollToCaret();
+        var entries = game.State.Log;
+        int signature = entries.Count == 0 ? 0 : HashCode.Combine(entries.Count, entries[^1]);
+        if (!logDirty && signature == lastLogCount) return;
+        logDirty = false;
+        if (entries.Count == 0)
+        {
+            if (log.TextLength != 0) log.Clear();
+            lastLogCount = 0; lastLogRenderedCount = 0; lastLogFirstLine = null;
+            return;
+        }
+        if (lastLogRenderedCount > 0 && entries.Count > lastLogRenderedCount && lastLogFirstLine == entries[0])
+        {
+            string added = string.Join("\r\n", entries.Skip(lastLogRenderedCount));
+            log.AppendText(log.TextLength == 0 ? added : "\r\n" + added);
+        }
+        else if (signature != lastLogCount)
+        {
+            log.Text = string.Join("\r\n", entries);
+            log.SelectionStart = log.TextLength; log.ScrollToCaret();
+        }
+        lastLogCount = signature;
+        lastLogRenderedCount = entries.Count;
+        lastLogFirstLine = entries[0];
     }
     private void UpdateEventStatus()
     {
@@ -416,32 +506,89 @@ internal sealed class MainForm : Form
         if (s.ReinforcementClock > 0) lines.Add($"敌舰刷新 / 增援：{s.ReinforcementClock:0.0}s{(s.ReinforcementEnabled ? "" : "（条件未满足，暂停计时）")}");
         if (s.MissionIndex is not (1 or 2)) lines.Add(s.RadioTask == null ? $"随机任务检查：{s.RadioTaskClock:0.0}s" : $"无线电任务剩余：{s.RadioTask.Remaining:0.0}s");
         foreach (var bomb in s.Bombs) lines.Add($"{(bomb.Splashed ? "深弹引爆" : "炸弹落水")}：{bomb.Seconds:0.0}s");
-        foreach (var ship in s.Vessels.Skip(1).Where(v => v.Active && v.Health > 0 && (v.Position.Distance(game.Player.Position) < 176 || v.RadioGenerated && v.LeaveAfterMove)).Take(6))
-            lines.Add($"{(ship.Friendly ? "友舰" : "敌舰")} #{ship.Id} {game.VesselName(ship.Type)}：{Simulation.VesselActivity(ship)}");
-        foreach (var item in s.Events.Where(e => e.Exists && e.Enabled).Take(12))
+        int shownShips = 0;
+        for (int i = 1; i < s.Vessels.Count && shownShips < 6; i++)
         {
+            var ship = s.Vessels[i];
+            if (!ship.Active || ship.Health <= 0) continue;
+            if (ship.Position.Distance(game.Player.Position) >= 176 && !(ship.RadioGenerated && ship.LeaveAfterMove)) continue;
+            lines.Add($"{(ship.Friendly ? "友舰" : "敌舰")} #{ship.Id} {game.VesselName(ship.Type)}：{Simulation.VesselActivity(ship)}");
+            shownShips++;
+        }
+        int shownEvents = 0;
+        for (int i = 0; i < s.Events.Count && shownEvents < 12; i++)
+        {
+            var item = s.Events[i];
+            if (!item.Exists || !item.Enabled) continue;
             string state = item.Cooldown > 0 ? $"冷却 {item.Cooldown:0.0}s" : item.Definition.Type switch
             {
                 2 => "等待接近 / 交互", 5 => "等待区域触发", 13 => $"等待事件 {item.Counter} 次", 16 => "检查深度 / 行为状态", 11 => "水雷有效", 4 => item.Generated ? "雷区已生成" : "等待接近生成雷区", 3 => "空袭区有效", _ => "等待触发"
             };
             lines.Add($"#{item.Id} {state}");
+            shownEvents++;
         }
         string text = string.Join("\r\n", lines);
         if (events.Text != text) events.Text = text;
     }
     private bool InputHasFocus() => missionBox.ContainsFocus || modeBox.ContainsFocus || boatBox.ContainsFocus || navigationBox.ContainsFocus || noticeBox.ContainsFocus || timeBox.ContainsFocus || zoomBox.ContainsFocus || information.ContainsFocus || events.ContainsFocus;
+    private void ToggleFullscreen()
+    {
+        fullscreen = !fullscreen;
+        if (fullscreen)
+        {
+            savedBorderStyle = FormBorderStyle;
+            savedWindowState = WindowState;
+            savedBounds = Bounds;
+            toolbar.Visible = false;
+            dashboard.Visible = false;
+            instruments.Visible = false;
+            information.Visible = false;
+            events.Visible = false;
+            if (gdiSea != null) gdiSea.ShowCockpitOverlay = true;
+            if (d2dSea != null) d2dSea.ShowCockpitOverlay = true;
+            WindowState = FormWindowState.Normal;
+            FormBorderStyle = FormBorderStyle.None;
+            Bounds = Screen.FromControl(this).Bounds;
+        }
+        else
+        {
+            if (gdiSea != null) gdiSea.ShowCockpitOverlay = false;
+            if (d2dSea != null) d2dSea.ShowCockpitOverlay = false;
+            FormBorderStyle = savedBorderStyle;
+            Bounds = savedBounds;
+            WindowState = savedWindowState;
+            toolbar.Visible = true;
+            dashboard.Visible = true;
+            instruments.Visible = true;
+            information.Visible = true;
+            events.Visible = true;
+        }
+        ApplyScale();
+        sea.Focus();
+    }
+
     private void HandleKeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.KeyCode is Keys.F2 or Keys.F3)
+        if (e.KeyCode == Keys.F11)
         {
-            if (pressed.Add(e.KeyCode)) Send(e.KeyCode == Keys.F2 ? CommandKind.DetectionOverlay : CommandKind.EventOverlay);
+            if (pressed.Add(e.KeyCode)) ToggleFullscreen();
+            e.SuppressKeyPress = true; return;
+        }
+        if (e.KeyCode is Keys.F1 or Keys.F2 or Keys.F3)
+        {
+            if (pressed.Add(e.KeyCode))
+                Send(e.KeyCode == Keys.F1 ? CommandKind.HudOverlay : e.KeyCode == Keys.F2 ? CommandKind.DetectionOverlay : CommandKind.EventOverlay);
             e.SuppressKeyPress = true; return;
         }
         if (game.State.Notices.Count > 0 && e.KeyCode is Keys.Enter or Keys.Space or Keys.D5 or Keys.NumPad5 or Keys.Escape)
         {
             Send(CommandKind.ConfirmNotice, e.KeyCode == Keys.Escape ? 0 : 1); notice.Synchronize(); e.SuppressKeyPress = true; return;
         }
-        if (e.KeyCode == Keys.Escape) { sea.Focus(); pressed.Clear(); e.SuppressKeyPress = true; return; }
+        if (e.KeyCode == Keys.Escape)
+        {
+            if (fullscreen) ToggleFullscreen();
+            sea.Focus(); pressed.Clear(); e.SuppressKeyPress = true; return;
+        }
         if (InputHasFocus()) return;
         bool first = pressed.Add(e.KeyCode);
         int digit = e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9 ? e.KeyCode - Keys.D0 : e.KeyCode >= Keys.NumPad0 && e.KeyCode <= Keys.NumPad9 ? e.KeyCode - Keys.NumPad0 : -1;
@@ -458,8 +605,7 @@ internal sealed class MainForm : Form
             Keys.P => CommandKind.Pause, _ => null
         };
         if (kind != null) Send(kind.Value, e.KeyCode is Keys.D8 or Keys.NumPad8 or Keys.S or Keys.Down ? -1 : 1);
-        if (e.KeyCode == Keys.Home) sea.Recenter();
-        if (e.KeyCode == Keys.F1) ShowMap();
+        if (e.KeyCode == Keys.Home) RecenterSea();
         if (e.KeyCode == Keys.F5) Guard(() => game.Save(savePath));
         if (e.KeyCode == Keys.F9) Guard(LoadGame);
         e.SuppressKeyPress = true;

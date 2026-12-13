@@ -21,8 +21,16 @@ public sealed partial class Simulation
         // a.z()/a.void_b: the original reference viewport has its own smoothed
         // center. Free PC camera movement never feeds back into this state.
         var player = Player.Position; var target = player;
-        var nearest = State.Vessels.Skip(1).Where(v => v.Active && !v.Friendly && v.Health > 0)
-            .OrderBy(v => v.Position.Distance(player)).FirstOrDefault();
+        Vessel? nearest = null;
+        double nearestSq = double.PositiveInfinity;
+        for (int i = 1; i < State.Vessels.Count; i++)
+        {
+            var v = State.Vessels[i];
+            if (!v.Active || v.Friendly || v.Health <= 0) continue;
+            double dx = v.Position.X - player.X, dy = v.Position.Y - player.Y;
+            double sq = dx * dx + dy * dy;
+            if (sq < nearestSq) { nearest = v; nearestSq = sq; }
+        }
         if (nearest != null)
         {
             double dx = (nearest.Position.X - player.X) / 2, dy = (nearest.Position.Y - player.Y) * 3 / 8;

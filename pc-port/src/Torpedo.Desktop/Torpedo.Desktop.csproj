@@ -5,6 +5,7 @@
     <OutputType>WinExe</OutputType>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationIcon>Assets/Game.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../Torpedo.Core/Torpedo.Core.csproj" /></ItemGroup>
   <ItemGroup>

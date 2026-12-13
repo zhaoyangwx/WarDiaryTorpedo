@@ -26,8 +26,15 @@ internal sealed partial class OriginalArt
     }
     public Bitmap Cockpit(Simulation game)
     {
-        var bitmap = new Bitmap(176, 52);
-        using var g = Graphics.FromImage(bitmap); Configure(g);
+        var bitmap = new Bitmap(176, 52, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+        using var g = Graphics.FromImage(bitmap);
+        PaintCockpit(g, game);
+        return bitmap;
+    }
+
+    public void PaintCockpit(Graphics g, Simulation game)
+    {
+        Configure(g);
         var state = game.State;
         // a.n()/a.j(): original 41px instrument + 94px observation slit + compass.
         // a.n(): 261 is the persistent instrument backing. The surfaced
@@ -129,7 +136,6 @@ internal sealed partial class OriginalArt
                 .OrderBy(e => e.Definition.Position.Distance(game.Player.Position)).FirstOrDefault();
             TargetLight(mine?.Definition.Position ?? radio.Position, true);
         }
-        return bitmap;
     }
     private int ScopeRange(int threshold) => OriginalTables.SegmentCounts[5] * content.Sprites[4].Width * 94 / Math.Max(1, threshold * sine[35] / 360);
     private int ScopeMaximumRange => ScopeRange(52) + 50;

@@ -15,15 +15,37 @@ internal sealed partial class SeaCanvas : Control
     private Point last;
     private List<Effect> navigationRipples = [];
     private readonly List<(Vessel Vessel, WorldPoint Screen, Depth Depth)> hullCandidates = [];
+    private readonly List<(Vessel Vessel, WorldPoint Screen, Depth Depth)> visibleVessels = [];
     private bool[] visibleHulls = [];
     private RegionalPlace[]? labelSource;
     private RegionalPlace[] labelPlaces = [];
     private readonly Dictionary<string, Size> labelSizes = [];
+    private readonly Dictionary<(string Name, bool Port), Bitmap> labelBitmaps = [];
     private readonly List<Rectangle> labelBounds = [];
     private Font? labelFont;
     private int labelDpi;
+    private Bitmap? hudStatusBitmap;
+    private string? hudStatusText;
+    private Size hudStatusSize;
+    private Bitmap? hudTipBitmap;
+    private string? hudTipText;
+    private Size hudTipSize;
+    private Font? hudFont;
+    private int hudDpi;
+    private readonly SolidBrush hudBgBrush = new(Color.FromArgb(205, 10, 24, 32));
+    private readonly SolidBrush aimDotBrush = new(Color.Red);
+    private readonly SolidBrush healthBgBrush = new(Color.FromArgb(0, 0, 1));
+    private readonly SolidBrush hpRedBrush = new(Color.Red);
+    private readonly SolidBrush hpYellowBrush = new(Color.Yellow);
+    private readonly SolidBrush hpLimeBrush = new(Color.Lime);
+    private readonly Dictionary<(Color Color, float Width, System.Drawing.Drawing2D.DashStyle Dash), Pen> cachedPens = [];
+    private readonly System.Diagnostics.Stopwatch fpsWatch = System.Diagnostics.Stopwatch.StartNew();
+    private int fpsFrames;
+    private double currentFps;
     internal TubePanel? TubeOverlay;
     internal double InterfacePixelScale = 1;
+    internal bool ShowCockpitOverlay;
+    private Bitmap? cockpitOverlayBitmap;
     public event Action? Changed;
     public Action<int>? ZoomInterface;
     internal bool EditorMode;
@@ -48,12 +70,43 @@ internal sealed partial class SeaCanvas : Control
         Camera.Width = Width; Camera.Height = Height;
         if (Follow && !game.State.Paused && !game.NoticePaused) Camera.UpdateFollow(game, seconds * game.EffectiveTimeScale);
     }
+    private Pen GetPen(Color color, float width, System.Drawing.Drawing2D.DashStyle dash = System.Drawing.Drawing2D.DashStyle.Solid)
+    {
+        var key = (color, width, dash);
+        if (!cachedPens.TryGetValue(key, out var pen))
+        {
+            pen = new Pen(color, width);
+            if (dash != System.Drawing.Drawing2D.DashStyle.Solid) pen.DashStyle = dash;
+            cachedPens.Add(key, pen);
+        }
+        return pen;
+    }
+
+    private static void DrawHudBanner(Graphics g, ref Bitmap? cached, ref string? cachedText, ref Size cachedSize,
+        string text, Rectangle bounds, Font font, Color foreColor, SolidBrush bgBrush, TextFormatFlags flags)
+    {
+        if (bounds.Width <= 0 || bounds.Height <= 0) return;
+        if (cached == null || cachedText != text || cachedSize != bounds.Size)
+        {
+            cached?.Dispose();
+            cached = new Bitmap(bounds.Width, bounds.Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+            using var target = Graphics.FromImage(cached);
+            target.Clear(bgBrush.Color);
+            TextRenderer.DrawText(target, text, font, new Rectangle(0, 0, bounds.Width, bounds.Height), foreColor, flags);
+            cachedText = text;
+            cachedSize = bounds.Size;
+        }
+        g.DrawImageUnscaled(cached, bounds.Location);
+    }
     public void CenterOn(WorldPoint point) { Camera.Center = point; Invalidate(); Changed?.Invoke(); }
     public void SetWorldZoom(double zoom, Point? anchor = null)
     {
         Camera.Width = Width; Camera.Height = Height;
+        double oldZoom = Camera.Zoom;
         var p = anchor ?? new Point(Width / 2, Height / 2);
-        Camera.SetZoom(zoom, new(p.X, p.Y)); Invalidate(); Changed?.Invoke();
+        Camera.SetZoom(zoom, new(p.X, p.Y));
+        if (Follow && zoom > oldZoom) Camera.UpdateFollow(game, 0, true);
+        Invalidate(); Changed?.Invoke();
     }
     protected override void OnPaint(PaintEventArgs e)
     {
@@ -70,29 +123,58 @@ internal sealed partial class SeaCanvas : Control
                 labelSource = game.State.RegionalPlaces;
                 labelPlaces = labelSource.Where(p => p.TileSprite == 0).OrderByDescending(p => p.Port).ToArray();
                 labelSizes.Clear();
+                foreach (var bmp in labelBitmaps.Values) bmp.Dispose();
+                labelBitmaps.Clear();
             }
             if (labelFont != Font || labelDpi != DeviceDpi)
             {
                 labelFont = Font;
                 labelDpi = DeviceDpi;
                 labelSizes.Clear();
+                foreach (var bmp in labelBitmaps.Values) bmp.Dispose();
+                labelBitmaps.Clear();
             }
+            var topLeft = Camera.ScreenToWorld(new(-300, -100));
+            var bottomRight = Camera.ScreenToWorld(new(Width + 100, Height + 100));
+            double minWX = topLeft.X, maxWX = bottomRight.X, minWY = topLeft.Y, maxWY = bottomRight.Y;
+            double zoom = Camera.Zoom;
             labelBounds.Clear();
             foreach (var place in labelPlaces)
             {
+                if (place.Position.X < minWX || place.Position.X > maxWX ||
+                    place.Position.Y < minWY || place.Position.Y > maxWY) continue;
                 var point = Camera.WorldToScreen(place.Position);
-                if (!ClientRectangle.Contains((int)point.X, (int)point.Y)) continue;
                 if (!labelSizes.TryGetValue(place.Name, out var size))
                 {
                     size = TextRenderer.MeasureText(g, place.Name, Font, Size.Empty, TextFormatFlags.NoPrefix);
                     labelSizes.Add(place.Name, size);
                 }
-                var bounds = new Rectangle(new Point((int)point.X + 6, (int)point.Y - Font.Height), size);
-                if (bounds.Right > Width) bounds.X = Math.Max(0, (int)point.X - size.Width - 6);
-                if (labelBounds.Any(label => label.IntersectsWith(bounds))) continue;
-                TextRenderer.DrawText(g, place.Name, Font, bounds.Location, place.Port ? Color.Gold : Color.Bisque,
-                    Color.FromArgb(14, 30, 38), TextFormatFlags.NoPrefix);
-                labelBounds.Add(bounds);
+                var bounds = new Rectangle(new Point((int)Math.Round(point.X) + 6, (int)Math.Round(point.Y) - Font.Height), size);
+                if (bounds.Right <= 0 || bounds.Left >= Width || bounds.Bottom <= 0 || bounds.Top >= Height) continue;
+                var worldRect = new Rectangle((int)Math.Round(place.Position.X * zoom) + 6, (int)Math.Round(place.Position.Y * zoom * .75) - Font.Height, size.Width, size.Height);
+                bool overlaps = false;
+                for (int i = 0; i < labelBounds.Count; i++)
+                    if (labelBounds[i].IntersectsWith(worldRect)) { overlaps = true; break; }
+                if (overlaps) continue;
+                var bmpKey = (place.Name, place.Port);
+                if (!labelBitmaps.TryGetValue(bmpKey, out var bmp))
+                {
+                    if (labelBitmaps.Count >= 512)
+                    {
+                        foreach (var old in labelBitmaps.Values) old.Dispose();
+                        labelBitmaps.Clear();
+                    }
+                    bmp = new Bitmap(Math.Max(1, size.Width), Math.Max(1, size.Height), System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+                    using (var target = Graphics.FromImage(bmp))
+                    {
+                        target.Clear(Color.FromArgb(14, 30, 38));
+                        TextRenderer.DrawText(target, place.Name, Font, Point.Empty,
+                            place.Port ? Color.Gold : Color.Bisque, Color.FromArgb(14, 30, 38), TextFormatFlags.NoPrefix);
+                    }
+                    labelBitmaps.Add(bmpKey, bmp);
+                }
+                g.DrawImageUnscaled(bmp, bounds.Location);
+                labelBounds.Add(worldRect);
             }
         }
         foreach (var runtime in game.State.Events.Where(ev => ev.Exists && ev.Enabled))
@@ -123,17 +205,14 @@ internal sealed partial class SeaCanvas : Control
             if (game.Player.Active && game.Player.Health > 0 && game.AimGuideVisible)
             {
                 var p = Camera.WorldToScreen(game.Player.Position);
-                using var pen = new Pen(Color.Red, (float)Math.Max(Camera.Zoom, DeviceDpi / 96d));
+                var pen = GetPen(Color.Red, (float)Math.Max(Camera.Zoom, DeviceDpi / 96d));
                 double angle = game.AttackHeading;
                 var dir = Simulation.PreciseDirection(angle);
                 var muzzle = Camera.WorldToScreen(game.LaunchPosition);
                 if (game.SelectedBank != TubeBank.Unavailable)
                     g.DrawLine(pen, (float)muzzle.X, (float)muzzle.Y, (float)(muzzle.X + dir.X * game.AimRange * Camera.Zoom), (float)(muzzle.Y + dir.Y * game.AimRange * .75 * Camera.Zoom));
                 else
-                {
-                    using var dot = new SolidBrush(Color.Red);
-                    g.FillRectangle(dot, (float)(p.X + dir.X * game.AimRange * Camera.Zoom), (float)(p.Y + dir.Y * game.AimRange * .75 * Camera.Zoom), pen.Width * 2, pen.Width * 2);
-                }
+                    g.FillRectangle(aimDotBrush, (float)(p.X + dir.X * game.AimRange * Camera.Zoom), (float)(p.Y + dir.Y * game.AimRange * .75 * Camera.Zoom), pen.Width * 2, pen.Width * 2);
             }
         foreach (var plane in state.AirRaids)
         {
@@ -162,27 +241,59 @@ internal sealed partial class SeaCanvas : Control
         }
         DrawAttackSectors(g);
         DrawOverlays(g);
+        fpsFrames++;
+        double fpsElapsed = fpsWatch.Elapsed.TotalSeconds;
+        if (fpsElapsed >= 0.25)
+        {
+            currentFps = fpsFrames / fpsElapsed;
+            fpsFrames = 0;
+            fpsWatch.Restart();
+        }
         int px = Math.Max(8, (int)Math.Round(12 * DeviceDpi / 96f));
-        using var background = new SolidBrush(Color.FromArgb(205, 10, 24, 32));
-        bool wideTubes = TubeOverlay != null && Width - TubeOverlay.Right < 220 * DeviceDpi / 96f;
-        int textLeft = wideTubes ? px : TubeOverlay?.Right + px ?? px;
-        int textTop = wideTubes ? TubeOverlay!.Bottom + px : px;
-        var message = new Rectangle(textLeft, textTop, Math.Max(1, Width - textLeft - px), Font.Height + px);
-        g.FillRectangle(background, message);
-        string status = state.Completed ? "任务完成" : state.Failed ? "任务失败" : state.Paused ? "已暂停" : "航行中";
-        TextRenderer.DrawText(g, $"{status}   {Camera.Zoom:0.#}×   {(Follow ? "自动取景" : "自由观察")}   {game.EffectiveTimeScale:0}× 时间{(game.AutomaticFastForward ? "（自动快进）" : "")}", Font, message, Color.FromArgb(238, 221, 181), TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+        if (state.ShowHudOverlay)
+        {
+            if (hudFont != Font || hudDpi != DeviceDpi)
+            {
+                hudFont = Font;
+                hudDpi = DeviceDpi;
+                hudStatusText = null;
+                hudTipText = null;
+            }
+            bool wideTubes = TubeOverlay != null && Width - TubeOverlay.Right < 220 * DeviceDpi / 96f;
+            int textLeft = wideTubes ? px : TubeOverlay?.Right + px ?? px;
+            int textTop = wideTubes ? TubeOverlay!.Bottom + px : px;
+            var message = new Rectangle(textLeft, textTop, Math.Max(1, Width - textLeft - px), Font.Height + px);
+            string status = state.Completed ? "任务完成" : state.Failed ? "任务失败" : state.Paused ? "已暂停" : "航行中";
+            string statusText = $"{status}   {Camera.Zoom:0.#}×   {(Follow ? "自动取景" : "自由观察")}   {game.EffectiveTimeScale:0}× 时间{(game.AutomaticFastForward ? "（自动快进）" : "")}   GDI+   {currentFps:0} FPS";
+            DrawHudBanner(g, ref hudStatusBitmap, ref hudStatusText, ref hudStatusSize, statusText, message, Font,
+                Color.FromArgb(238, 221, 181), hudBgBrush, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+            var tip = new Rectangle(textLeft, textTop + px + Font.Height, Math.Max(1, Width - textLeft - px), Font.Height + px);
+            string controls = state.Paused || game.NoticePaused ? "暂停查看 · 中键移动视野 · 滚轮缩放 · 小地图定位" : state.Realistic && state.AttackMode ? "鼠标跟随瞄准 · 左键发射 · 右键关闭瞄准器" : state.Realistic ? "左键航向 · 右键打开手动瞄准器" : "自动瞄准 · 左键航向 · 5 / 空格发射";
+            DrawHudBanner(g, ref hudTipBitmap, ref hudTipText, ref hudTipSize, controls + " · 中键拖动 · Home 回艇", tip, Font,
+                Color.WhiteSmoke, hudBgBrush, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        }
         if (state.EncounterFlashSeconds > 0 && (int)(state.Seconds * 1000 / 256) % 2 == 1)
         {
-            using var alert = new Pen(Color.Red, Math.Max(1, DeviceDpi / 96f));
-            g.DrawRectangle(alert, 1, 1, Math.Max(1, Width - 3), Math.Max(1, Height - 3));
+            g.DrawRectangle(GetPen(Color.Red, Math.Max(1, DeviceDpi / 96f)), 1, 1, Math.Max(1, Width - 3), Math.Max(1, Height - 3));
             TextRenderer.DrawText(g, "遇敌", Font, new Point(Math.Max(px, Width - px - Font.Height * 3), px), Color.OrangeRed);
         }
-        var tip = new Rectangle(textLeft, textTop + px + Font.Height, Math.Max(1, Width - textLeft - px), Font.Height + px);
-        g.FillRectangle(background, tip);
-        string controls = state.Paused || game.NoticePaused ? "暂停查看 · 中键移动视野 · 滚轮缩放 · 小地图定位" : state.Realistic && state.AttackMode ? "鼠标跟随瞄准 · 左键发射 · 右键关闭瞄准器" : state.Realistic ? "左键航向 · 右键打开手动瞄准器" : "自动瞄准 · 左键航向 · 5 / 空格发射";
-        TextRenderer.DrawText(g, controls + " · 中键拖动 · Home 回艇", Font, tip, Color.WhiteSmoke, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         TubeOverlay?.DrawOverlay(g, InterfacePixelScale);
         DrawOffscreenMarkers(g);
+        if (ShowCockpitOverlay)
+        {
+            cockpitOverlayBitmap ??= new Bitmap(176, 52, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+            using (var cg = Graphics.FromImage(cockpitOverlayBitmap))
+            {
+                cg.Clear(Color.Transparent);
+                art.PaintCockpit(cg, game);
+            }
+            int dashHeight = Math.Max(1, (int)Math.Round(86 * InterfacePixelScale));
+            int scale = Math.Max(1, (dashHeight - 8) / 52);
+            int cw = 176 * scale, ch = 52 * scale;
+            int margin = Math.Max(12, (int)Math.Round(16 * DeviceDpi / 96f));
+            int cx = (Width - cw) / 2, cy = Math.Max(0, Height - ch - margin);
+            g.DrawImage(cockpitOverlayBitmap, new Rectangle(cx, cy, cw, ch), 0, 0, 176, 52, GraphicsUnit.Pixel);
+        }
         EditorPaint?.Invoke(g);
     }
     private void DrawVisibleVessels(Graphics graphics)
@@ -212,8 +323,13 @@ internal sealed partial class SeaCanvas : Control
             Parallel.For(0, hullCandidates.Count, new ParallelOptions { MaxDegreeOfParallelism = Math.Min(Environment.ProcessorCount, 4) }, Prepare);
         else
             for (int i = 0; i < hullCandidates.Count; i++) Prepare(i);
-        foreach (var item in hullCandidates.Where((_, i) => visibleHulls[i]).OrderBy(item => item.Vessel.Position.Y))
+        visibleVessels.Clear();
+        for (int i = 0; i < hullCandidates.Count; i++)
+            if (visibleHulls[i]) visibleVessels.Add(hullCandidates[i]);
+        visibleVessels.Sort((a, b) => a.Vessel.Position.Y.CompareTo(b.Vessel.Position.Y));
+        for (int i = 0; i < visibleVessels.Count; i++)
         {
+            var item = visibleVessels[i];
             art.DrawVessel(graphics, item.Vessel, item.Screen, zoom, item.Depth);
             if (item.Vessel.Health > 0) DrawHealth(graphics, item.Vessel, item.Screen);
         }
@@ -306,8 +422,8 @@ internal sealed partial class SeaCanvas : Control
             var hull = Simulation.Direction(game.Player.Heading);
             double offset = OriginalTables.SegmentCounts[game.Player.Type] * 2 * (bank == TubeBank.Rear ? -1 : 1);
             var position = Camera.WorldToScreen(new(game.Player.Position.X + hull.X * offset, game.Player.Position.Y + hull.Y * offset));
-            using var pen = new Pen(game.SelectedBank == bank ? Color.FromArgb(254, 254, 254) : Color.FromArgb(153, 153, 153), (float)Math.Max(Camera.Zoom, DeviceDpi / 96d));
-            pen.DashStyle = System.Drawing.Drawing2D.DashStyle.Dot;
+            var pen = GetPen(game.SelectedBank == bank ? Color.FromArgb(254, 254, 254) : Color.FromArgb(153, 153, 153),
+                (float)Math.Max(Camera.Zoom, DeviceDpi / 96d), System.Drawing.Drawing2D.DashStyle.Dot);
             foreach (int sign in new[] { -1, 1 })
             {
                 var d = Simulation.PreciseDirection(angle + sign * half);
@@ -319,7 +435,7 @@ internal sealed partial class SeaCanvas : Control
     private void DrawBrackets(Graphics g, WorldPoint point, Color color)
     {
         float scale = (float)Math.Max(1, Camera.Zoom), radius = 8 * scale, arm = 3 * scale;
-        using var pen = new Pen(color, scale);
+        var pen = GetPen(color, scale);
         foreach (int x in new[] { -1, 1 }) foreach (int y in new[] { -1, 1 })
         {
             float px = (float)point.X + x * radius, py = (float)point.Y + y * radius;
@@ -339,15 +455,14 @@ internal sealed partial class SeaCanvas : Control
         double fillPixels = Math.Min(visibleLimit, Math.Max(1, Math.Floor(vessel.Health * 7 / maximum)));
         double barPixels = Math.Max(7, fillPixels);
         float x = (float)(p.X + 5 * zoom), y = (float)(p.Y - 13 * zoom - Math.Abs(Simulation.Direction(vessel.Heading).Y) * OriginalTables.SegmentCounts[type] * 1.5 * zoom);
-        using var bg = new SolidBrush(Color.FromArgb(0, 0, 1));
-        using var hp = new SolidBrush(vessel.Health < Math.Floor(maximum / 4) ? Color.Red : vessel.Health < Math.Floor(maximum / 2) ? Color.Yellow : Color.Lime);
-        g.FillRectangle(bg, x - (float)zoom, y - (float)zoom, (float)((barPixels + 2) * zoom), (float)(5 * zoom));
+        var hp = vessel.Health < Math.Floor(maximum / 4) ? hpRedBrush : vessel.Health < Math.Floor(maximum / 2) ? hpYellowBrush : hpLimeBrush;
+        g.FillRectangle(healthBgBrush, x - (float)zoom, y - (float)zoom, (float)((barPixels + 2) * zoom), (float)(5 * zoom));
         g.FillRectangle(hp, x, y, (float)(fillPixels * zoom), (float)(3 * zoom));
         int marker = vessel.Id == 0 ? 163 : Simulation.ContactSprite(vessel.Type);
         art.Draw(g, marker, x - 4 * zoom, y + zoom, zoom);
         if (!vessel.Friendly && vessel.TargetId >= 0 && (int)(game.State.Seconds * 1000 / 256) % 2 == 1)
         {
-            using var border = new Pen(Color.Red, Math.Max(1, (float)zoom));
+            var border = GetPen(Color.Red, Math.Max(1, (float)zoom));
             g.DrawRectangle(border, x - (float)(8 * zoom), y - (float)(2 * zoom), (float)((barPixels + 10) * zoom), (float)(6 * zoom));
         }
     }
@@ -377,6 +492,20 @@ internal sealed partial class SeaCanvas : Control
             game.VisualInterest = null;
             foreach (var pen in overlayPens.Values) pen.Dispose();
             foreach (var path in overlayPaths.Values) path.Dispose();
+            foreach (var bmp in overlayLabelBitmaps.Values) bmp.Dispose();
+            foreach (var stamp in ringStamps.Values) stamp.Image.Dispose();
+            overlayLayerCache?.Dispose();
+            foreach (var bmp in labelBitmaps.Values) bmp.Dispose();
+            foreach (var pen in cachedPens.Values) pen.Dispose();
+            hudStatusBitmap?.Dispose();
+            hudTipBitmap?.Dispose();
+            cockpitOverlayBitmap?.Dispose();
+            hudBgBrush.Dispose();
+            aimDotBrush.Dispose();
+            healthBgBrush.Dispose();
+            hpRedBrush.Dispose();
+            hpYellowBrush.Dispose();
+            hpLimeBrush.Dispose();
         }
         base.Dispose(disposing);
     }

@@ -6,12 +6,18 @@ internal sealed class MiniMap : Control
 {
     private readonly Simulation game;
     private readonly OriginalArt art;
-    private readonly SeaCanvas sea;
+    private readonly SeaCanvas? sea;
+    private readonly Direct2DSeaCanvas? d2dSea;
     private RectangleF mapBounds;
     private Bitmap? buffer;
     public MiniMap(Simulation game, OriginalArt art, SeaCanvas sea)
     {
         this.game = game; this.art = art; this.sea = sea; DoubleBuffered = true; BackColor = Color.FromArgb(0, 40, 40);
+        SetStyle(ControlStyles.ResizeRedraw, true);
+    }
+    public MiniMap(Simulation game, OriginalArt art, Direct2DSeaCanvas d2dSea)
+    {
+        this.game = game; this.art = art; this.d2dSea = d2dSea; DoubleBuffered = true; BackColor = Color.FromArgb(0, 40, 40);
         SetStyle(ControlStyles.ResizeRedraw, true);
     }
     protected override void OnPaint(PaintEventArgs e)
@@ -36,11 +42,11 @@ internal sealed class MiniMap : Control
         base.OnMouseDown(e); if (!mapBounds.Contains(e.Location)) return;
         var target = new WorldPoint((e.X - mapBounds.X) / mapBounds.Width * (game.Map.IsCustom ? game.Map.Width : 1200),
             (e.Y - mapBounds.Y) / mapBounds.Height * (game.Map.IsCustom ? game.Map.Height : 2400));
-        sea.Follow = false;
-        sea.CenterOn(target);
+        if (sea != null) { sea.Follow = false; sea.CenterOn(target); }
+        else if (d2dSea != null) { d2dSea.Follow = false; d2dSea.CenterOn(target); }
         Invalidate();
     }
-    protected override void OnMouseDoubleClick(MouseEventArgs e) { base.OnMouseDoubleClick(e); sea.Recenter(); Invalidate(); }
+    protected override void OnMouseDoubleClick(MouseEventArgs e) { base.OnMouseDoubleClick(e); sea?.Recenter(); d2dSea?.Recenter(); Invalidate(); }
     protected override void Dispose(bool disposing)
     {
         if (disposing) buffer?.Dispose();

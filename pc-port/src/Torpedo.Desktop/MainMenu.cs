@@ -266,9 +266,13 @@ internal sealed class MainMenu : Form
         soundfont.SelectedIndex = game.State.SystemMidi ? 1 : 0;
         var language = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 260 };
         language.Items.AddRange(content.Languages.Keys.Cast<object>().ToArray()); language.SelectedItem = content.Language;
+        var engine = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 540 };
+        engine.Items.AddRange(["GDI+（原版兼容渲染）", "Direct2D（GPU 硬件加速渲染，独立海图引擎）"]);
+        engine.SelectedIndex = game.State.RenderEngine == RenderEngine.Direct2D ? 1 : 0;
         panel.Controls.AddRange([manual, target, timed, prevent, fast, sound, new Label { Text = "音乐音色 / 播放方式", AutoSize = true }, soundfont,
             new Label { Text = "两种音色均由 MeltySynth 播放，不调用系统 MIDI 设备。", AutoSize = true }, new Label { Text = "音乐音量", AutoSize = true }, volume,
-            new Label { Text = "原版文本语言", AutoSize = true }, language]);
+            new Label { Text = "原版文本语言", AutoSize = true }, language,
+            new Label { Text = "海图渲染引擎（重开战斗生效）", AutoSize = true }, engine]);
         var apply = new Button { Text = "确认并保存设置", AutoSize = true };
         apply.Click += (_, _) =>
         {
@@ -276,6 +280,7 @@ internal sealed class MainMenu : Form
             game.Execute(new(CommandKind.NoticeMode, timed.Checked ? 1 : 0)); game.State.PreventAutomaticSurface = prevent.Checked; game.State.AutoFastForward = fast.Checked;
             game.State.MusicEnabled = sound.Checked; game.State.MusicVolume = (int)volume.Value;
             game.State.SystemMidi = soundfont.SelectedIndex == 1;
+            game.State.RenderEngine = engine.SelectedIndex == 1 ? RenderEngine.Direct2D : RenderEngine.GdiPlus;
             content.SelectLanguage((string)language.SelectedItem!); game.SavePreferences(preferencesPath); UpdateMusic(); settings.Close();
         };
         panel.Controls.Add(apply); settings.ShowDialog(this);

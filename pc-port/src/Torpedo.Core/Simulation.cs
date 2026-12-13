@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace Torpedo.Core;
 
 public enum Depth { Surface, Periscope, Deep }
-public enum CommandKind { Throttle, Turn, Heading, Aim, AimStep, Fire, Rise, Dive, Pause, AttackMode, TimeScale, GodMode, Reload, Complete, Fail, DestructibleTerrain, SetAimMode, NextMission, SelectBoat, NoticeMode, ConfirmNotice, NavigationMode, DetectionOverlay, EventOverlay }
+public enum CommandKind { Throttle, Turn, Heading, Aim, AimStep, Fire, Rise, Dive, Pause, AttackMode, TimeScale, GodMode, Reload, Complete, Fail, DestructibleTerrain, SetAimMode, NextMission, SelectBoat, NoticeMode, ConfirmNotice, NavigationMode, DetectionOverlay, EventOverlay, HudOverlay }
 public enum TubeBank { Front, Rear, Unavailable }
 public readonly record struct GameCommand(CommandKind Kind, double Value = 0);
 public sealed class Vessel
@@ -105,9 +105,11 @@ public sealed class GameState
     public bool PreventAutomaticSurface { get; set; }
     public bool ShowDetectionRanges { get; set; }
     public bool ShowEventBoundaries { get; set; }
+    public bool ShowHudOverlay { get; set; } = true;
     public bool MusicEnabled { get; set; } = true;
     public int MusicVolume { get; set; } = 60;
     public bool SystemMidi { get; set; } = true;
+    public RenderEngine RenderEngine { get; set; } = RenderEngine.GdiPlus;
     public double ForcedSurfaceFlashSeconds { get; set; }
     public NavigationMode NavigationMode { get; set; }
     public WorldPoint? NavigationTarget { get; set; }
@@ -245,7 +247,7 @@ public sealed partial class Simulation
         State = new GameState { MissionIndex = missionIndex, Realistic = realistic, Career = prior.Career, NoticeMode = prior.NoticeMode,
             NavigationMode = prior.NavigationMode, GodMode = prior.GodMode, Submarine = prior.Submarine, AutomaticTubes = prior.AutomaticTubes, ManualTubes = prior.ManualTubes, BoatId = prior.BoatId, BoatName = prior.BoatName,
             PreventAutomaticSurface = prior.PreventAutomaticSurface, AutoFastForward = prior.AutoFastForward, ShowDetectionRanges = prior.ShowDetectionRanges,
-            ShowEventBoundaries = prior.ShowEventBoundaries, MusicEnabled = prior.MusicEnabled, MusicVolume = prior.MusicVolume, SystemMidi = prior.SystemMidi };
+            ShowEventBoundaries = prior.ShowEventBoundaries, ShowHudOverlay = prior.ShowHudOverlay, MusicEnabled = prior.MusicEnabled, MusicVolume = prior.MusicVolume, SystemMidi = prior.SystemMidi, RenderEngine = prior.RenderEngine };
         Map = new(Content.ResourceBytes(31));
         State.Vessels.Add(new Vessel { Id = 0, Type = boatType, Position = Mission.Start, Heading = 45, Health = State.Submarine.MaximumHealth });
         State.ReferenceCenter = ClampOriginalCenter(Player.Position);
@@ -263,6 +265,7 @@ public sealed partial class Simulation
         {
             case CommandKind.DetectionOverlay: State.ShowDetectionRanges = !State.ShowDetectionRanges; return true;
             case CommandKind.EventOverlay: State.ShowEventBoundaries = !State.ShowEventBoundaries; return true;
+            case CommandKind.HudOverlay: State.ShowHudOverlay = !State.ShowHudOverlay; return true;
             case CommandKind.NavigationMode:
                 if (command.Value is not (0 or 1)) return false;
                 State.NavigationMode = (NavigationMode)(int)command.Value; CancelNavigation(); return true;
@@ -377,16 +380,23 @@ public sealed partial class Simulation
         UpdateDepthChange(dt);
         UpdateNavigator();
         State.Seconds += dt;
-        foreach (var vessel in State.Vessels.Where(v => v.Active && v.Health <= 0 && v.SinkingRemaining > 0))
+        for (int i = 0; i < State.Vessels.Count; i++)
         {
-            vessel.SinkingRemaining = Math.Max(0, vessel.SinkingRemaining - dt);
-            if (vessel.SinkingRemaining == 0) vessel.Active = false;
+            var vessel = State.Vessels[i];
+            if (!vessel.Active) continue;
+            if (vessel.Health <= 0 && vessel.SinkingRemaining > 0)
+            {
+                vessel.SinkingRemaining = Math.Max(0, vessel.SinkingRemaining - dt);
+                if (vessel.SinkingRemaining == 0) vessel.Active = false;
+            }
         }
         State.ReloadSeconds = Math.Max(0, State.ReloadSeconds - dt);
         State.FireAnimationSeconds = Math.Max(0, State.FireAnimationSeconds - dt);
         State.EncounterFlashSeconds = Math.Max(0, State.EncounterFlashSeconds - dt);
-        foreach (var vessel in State.Vessels.Skip(1).Where(v => v.Active && !v.Friendly && v.Health > 0))
+        for (int i = 1; i < State.Vessels.Count; i++)
         {
+            var vessel = State.Vessels[i];
+            if (!vessel.Active || vessel.Friendly || vessel.Health <= 0) continue;
             bool visible = InOriginalEncounterRange(vessel);
             if (visible && !vessel.ContactSeen)
             {
@@ -460,7 +470,12 @@ public sealed partial class Simulation
         State.Torpedoes.RemoveAll(t => t.Life <= 0);
         AdvanceEffects(State.Effects, dt, 1024);
         AdvanceEffects(State.Wakes, dt, MaximumWakes);
-        bool supply = State.Vessels.Skip(1).Any(v => v.Active && v.Type == 14 && v.Health > 0 && v.Position.Distance(Player.Position) < 28);
+        bool supply = false;
+        for (int i = 1; i < State.Vessels.Count; i++)
+        {
+            var v = State.Vessels[i];
+            if (v.Active && v.Type == 14 && v.Health > 0 && v.Position.Distance(Player.Position) < 28) { supply = true; break; }
+        }
         if (supply && (State.Ammunition < FrontCapacity || State.RearAmmunition < RearCapacity)) { Refill(); Tell("靠近补给点，前后发射管装填完毕。"); }
         UpdateAirRaids(dt); UpdateMission(dt);
         if (!NoticePaused && !State.Completed && !State.Failed) UpdateDynamicEncounters(dt, realDt);
@@ -670,6 +685,7 @@ public sealed partial class Simulation
         }
         next.Version = 4; Map = restoredMap;
         if (next.Career.Medals.All(n => n >= 3)) next.Career.MedalLimitUnlocked = true;
+        next.RenderEngine = State.RenderEngine;
         State = next; EnsureImplicitRadioEvents();
         if (restoreBoatIdentity) RestoreBoatIdentity();
         MaintainInfiniteAmmunition(); Tell("已读取航行存档。");

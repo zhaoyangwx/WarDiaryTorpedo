@@ -4,6 +4,9 @@ public sealed partial class Simulation
 {
     private int nativeAiMilliseconds;
     private readonly List<Vessel> friendlyContacts = [];
+    private readonly List<Vessel> activeAiShips = [];
+    private readonly Dictionary<int, Vessel> vesselById = [];
+    private readonly Dictionary<(int RouteSource, int LeaderKey), double> formationMinSpeeds = [];
     private void ParkPersistentShip(Vessel ship)
     {
         foreach (var member in State.Vessels.Where(v => v.Id == ship.Id || v.EscortLeaderId == ship.Id))
@@ -96,7 +99,10 @@ public sealed partial class Simulation
         foreach (var friendly in friendlyContacts)
         {
             if (!friendly.Active || friendly.Health <= 0) continue;
-            double dx = friendly.Position.X - ship.Position.X, dy = friendly.Position.Y - ship.Position.Y;
+            double dx = friendly.Position.X - ship.Position.X;
+            if (dx > 190 || dx < -190) continue;
+            double dy = friendly.Position.Y - ship.Position.Y;
+            if (dy > 190 || dy < -190) continue;
             double squared = dx * dx + dy * dy;
             if (squared >= nearestSquared) continue;
             nearest = friendly; nearestSquared = squared;
@@ -138,17 +144,33 @@ public sealed partial class Simulation
         State.AiMillisecondRemainder -= nativeAiMilliseconds;
         dt = nativeAiMilliseconds / 1000d;
         friendlyContacts.Clear();
+        activeAiShips.Clear();
+        vesselById.Clear();
+        formationMinSpeeds.Clear();
         foreach (var vessel in State.Vessels)
+        {
+            vesselById[vessel.Id] = vessel;
+            if (!vessel.Active || vessel.Health <= 0) continue;
             // a.void_a(byte) registers types 9–13 as enemy contacts. Type 14
             // supply ships are still part of the separate torpedo hit scan.
-            if (vessel.Type is >= 9 and <= 13 && vessel.Active && vessel.Health > 0) friendlyContacts.Add(vessel);
-        foreach (var ship in State.Vessels.Skip(1).Where(v => v.Active && v.Health > 0).ToArray())
+            if (vessel.Type is >= 9 and <= 13) friendlyContacts.Add(vessel);
+            if (vessel.Id != 0) activeAiShips.Add(vessel);
+            if (vessel.Formation != 0)
+            {
+                int leaderKey = vessel.CustomFleetMember ? (vessel.EscortLeaderId >= 0 ? vessel.EscortLeaderId : vessel.Id) : -1;
+                var fKey = (vessel.RouteSource, leaderKey);
+                double speed = Math.Min(vessel.FormationCruiseSpeed > 0 ? vessel.FormationCruiseSpeed : 18, OriginalTables.Speed[OriginalTables.TypeMap[vessel.Type]]);
+                if (!formationMinSpeeds.TryGetValue(fKey, out double minSpeed) || speed < minSpeed)
+                    formationMinSpeeds[fKey] = speed;
+            }
+        }
+        foreach (var ship in activeAiShips)
         {
             if (ship.Friendly && ship.RetireWhenOffscreen && !InOriginalSceneRange(ship.Position))
             { ship.Active = false; continue; }
             if (!ship.Friendly) ship.RetireWhenOffscreen = false;
             ship.Alerted = ship.Behavior is 9 or 10 or 11;
-            var target = ship.TargetId < 0 ? null : State.Vessels.FirstOrDefault(v => v.Id == ship.TargetId);
+            var target = ship.TargetId < 0 ? null : (vesselById.TryGetValue(ship.TargetId, out var t) ? t : null);
             if (target?.Type == 14)
             {
                 // Saves from earlier PC versions may still contain a supply lock.
@@ -159,7 +181,7 @@ public sealed partial class Simulation
             if (ship.Parked)
             {
                 SenseTargets(ship);
-                target = ship.TargetId < 0 ? null : State.Vessels.FirstOrDefault(v => v.Id == ship.TargetId && v.Active && v.Health > 0);
+                target = ship.TargetId < 0 ? null : (vesselById.TryGetValue(ship.TargetId, out var t2) && t2.Active && t2.Health > 0 ? t2 : null);
                 if (target != null && ship.Type is >= 3 and <= 8) UpdateVesselWeapons(ship, target, dt);
                 ship.Speed = ship.OrderedSpeed = 0; continue;
             }
@@ -186,9 +208,7 @@ public sealed partial class Simulation
             WorldPoint? goal = ship.MoveTarget;
             double throttle = ship.Behavior < AiThrottle.Length ? AiThrottle[ship.Behavior] : 0;
             int formationLeader = ship.EscortLeaderId >= 0 ? ship.EscortLeaderId : ship.Id;
-            double FormationSpeed() => State.Vessels.Where(v => v.Active && v.Health > 0 && v.Formation != 0 && v.RouteSource == ship.RouteSource &&
-                (ship.CustomFleetMember ? v.Id == formationLeader || v.EscortLeaderId == formationLeader : !v.CustomFleetMember))
-                .Select(v => Math.Min(v.FormationCruiseSpeed > 0 ? v.FormationCruiseSpeed : 18, OriginalTables.Speed[OriginalTables.TypeMap[v.Type]])).DefaultIfEmpty(12).Min();
+            double FormationSpeed() => formationMinSpeeds.TryGetValue((ship.RouteSource, ship.CustomFleetMember ? formationLeader : -1), out double min) ? min : 12;
             if (ship.Formation != 0 && ship.EscortLeaderId < 0)
                 throttle = FormationSpeed() * 4 / OriginalTables.Speed[OriginalTables.TypeMap[ship.Type]];
             if (ship.Behavior == 2 && ship.Route >= 0)
@@ -208,7 +228,7 @@ public sealed partial class Simulation
             }
             else if (ship.EscortLeaderId >= 0 && ship.Behavior == 4)
             {
-                var leader = State.Vessels.FirstOrDefault(v => v.Id == ship.EscortLeaderId && v.Active && v.Health > 0);
+                var leader = vesselById.TryGetValue(ship.EscortLeaderId, out var l) && l.Active && l.Health > 0 ? l : null;
                 if (leader != null)
                 {
                     var behind = Direction(leader.Heading + 180); int lane = ship.Formation & 3, rank = ship.Formation >> 2;
