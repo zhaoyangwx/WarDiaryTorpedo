@@ -51,6 +51,11 @@
       "RequiresChoice": false
     },
     {
+      "Text": "\u53D1\u73B0\u6218\u6597\u673A\uFF01",
+      "Action": 0,
+      "RequiresChoice": false
+    },
+    {
       "Text": "\u5C06\u519B\u767B\u8230\u4E86\uFF0C\u957F\u5B98\uFF01\u7687\u5BB6\u96F7\u514B\u65AF\u53F7\u6B63\u5728\u7B49\u6211\u4EEC\u4E00\u540C\u524D\u5F80\u5B89\u8FBE\u66FC\u7FA4\u5C9B\u3002",
       "Action": 0,
       "RequiresChoice": false
@@ -1741,9 +1746,11 @@
   "PreventAutomaticSurface": false,
   "ShowDetectionRanges": false,
   "ShowEventBoundaries": false,
+  "ShowHudOverlay": true,
   "MusicEnabled": true,
   "MusicVolume": 60,
   "SystemMidi": true,
+  "RenderEngine": 0,
   "ForcedSurfaceFlashSeconds": 0,
   "NavigationMode": 0,
   "NavigationTarget": null,
@@ -2888,6 +2895,7 @@
   "TerrainEdits": [],
   "Log": [
     "00:00:00  \u5DF2\u51FA\u822A\u3002\u975E\u7784\u51C6\u65F6\u5DE6\u952E\u64CD\u8235\uFF1B\u624B\u52A8\u6A21\u5F0F\u53F3\u952E\u5F00\u5173\u7784\u51C6\u5668\uFF0C\u9F20\u6807\u8DDF\u968F\uFF0C\u5DE6\u952E\u6216\u7A7A\u683C\u53D1\u5C04\u3002",
+    "00:00:00  \u53D1\u73B0\u6218\u6597\u673A\uFF01",
     "00:00:00  \u53D1\u73B0\u6218\u6597\u673A\uFF01",
     "00:00:00  \u5C06\u519B\u767B\u8230\u4E86\uFF0C\u957F\u5B98\uFF01\u7687\u5BB6\u96F7\u514B\u65AF\u53F7\u6B63\u5728\u7B49\u6211\u4EEC\u4E00\u540C\u524D\u5F80\u5B89\u8FBE\u66FC\u7FA4\u5C9B\u3002",
     "00:00:00  \u96F7\u514B\u65AF\u53F7\u8D1F\u8D23\u628A\u5C06\u519B\u9001\u5230\u5317\u9762\u7684\u963F\u62C9\u5E72\u3002\u6211\u4EEC\u5FC5\u987B\u4FDD\u62A4\u96F7\u514B\u65AF\u53F7\u3002",

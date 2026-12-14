@@ -1,0 +1,41 @@
+var choices=new List<int>();
+foreach(var e in entries){
+ var tt=e.GetProperty("tiles").EnumerateArray().Select(t=>(Val(t,"x"),Val(t,"y"))).ToArray();
+ if(tt.Length==0){choices.Add(0);continue;}
+ int x=Val(e,"x"),y=Val(e,"y");
+ string dir=e.GetProperty("dir").GetString()!;
+ bool hor=dir=="N"||dir=="S";
+ using var img=new Bitmap(96,72);
+ using var gg=Graphics.FromImage(img);configure.Invoke(null,[gg]);
+ void DrawCell(int i,int j)=>render.Invoke(art,[gg,map,after,x+i,y+j,24+24*i,18+18*j,null,true]);
+ for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++)DrawCell(i,j);
+ int best=0;double score=double.MaxValue;
+ void SetMask(int mask){
+ for(int k=0;k<tt.Length;k++){
+ var t=tt[k];after[t]=after[t] with {OverlayOnly=(mask&(1<<k))!=0};
+ DrawCell(t.Item1-x,t.Item2-y);
+ }}
+ bool Green(Color c)=>c.G>c.B*1.3&&c.G>c.R*1.3;
+ bool Blue(Color c)=>c.B>c.R*1.4&&c.B>c.G*1.05;
+ for(int mask=0;mask<(1<<tt.Length);mask++){
+ SetMask(mask);gg.Flush();double cost=0;
+ for(int u=0;u<(hor?48:36);u++)for(int v=0;v<(hor?6:10);v++){
+ var c=img.GetPixel(24+(hor?u:dir=="E"?47-v:v),18+(!hor?u:dir=="S"?17-v:v));
+ if(Green(c))cost+=500;
+ if(c.R>150&&c.G>140&&c.B<c.R*.9)cost+=3;
+ }
+ double Jump(int xx,int yy,int dx,int dy){
+ var c=img.GetPixel(xx,yy);var d=img.GetPixel(xx+dx,yy+dy);
+ return Green(c)&&Blue(d)||Blue(c)&&Green(d)?2:0;
+ }
+ for(int k=0;k<tt.Length;k++){
+ if((mask&(1<<k))!=0)cost+=2;
+ int X=24+(tt[k].Item1-x)*24,Y=18+(tt[k].Item2-y)*18;
+ for(int j=0;j<18;j++)cost+=Jump(X,Y+j,-1,0)+Jump(X+23,Y+j,1,0);
+ for(int i=0;i<24;i++)cost+=Jump(X+i,Y,0,-1)+Jump(X+i,Y+17,0,1);
+ }
+ if(cost<score){score=cost;best=mask;}
+ }
+ SetMask(best);choices.Add(best);
+}
+File.WriteAllText(folder+"masks.json",JsonSerializer.Serialize(choices));

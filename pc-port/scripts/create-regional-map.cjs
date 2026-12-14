@@ -286,7 +286,7 @@ const portPlans = new Map([
   ['Visakhapatnam', { column: 27, row: 27, tiles: yangonTiles }],
   ['Colombo', { column: 6, row: 100, tiles: myeikTiles }],
   ['Pondicherry', { column: 4, row: 67, tiles: yangonTiles }],
-  ['Trincomalee', { column: 14, row: 89, tiles: yangonTiles }],
+  ['Trincomalee', { column: 14, row: 89, tiles: [[386, null], yangonTiles[1]] }],
   ['Bassein', { column: 104, row: 34, tiles: myeikTiles }],
   ['Malacca', { column: 154, row: 131, tiles: myeikUpperRight, trimBase: true }],
   ['Songkhla', { column: 143, row: 98, tiles: yangonTiles }],

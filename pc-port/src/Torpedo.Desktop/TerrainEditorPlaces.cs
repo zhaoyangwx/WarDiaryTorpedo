@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Torpedo.Core;
 
 namespace Torpedo.Desktop;
@@ -8,65 +7,19 @@ internal sealed partial class TerrainEditor
     private RegionalPlace[] NamedPlaces => places.Where(p => p.TileSprite == 0).ToArray();
     private RegionalPlace[] ListedPlaces => dockMode != DockMode.Inspect
         ? places.Where(p => p.TileSprite is >= 386 and <= 393).ToArray() : NamedPlaces;
-    private RegionalPlace? SelectedPlace => ListedPlaces.ElementAtOrDefault(placesList.SelectedIndex);
-    private string? terrainPath;
+    private RegionalPlace[] displayedPlaces = [];
+    private RegionalPlace? SelectedPlace => displayedPlaces.ElementAtOrDefault(placesList.SelectedIndex);
 
     private void RefreshPlaces(RegionalPlace? selected = null)
     {
-        if (!editPlaces) return;
         placesList.BeginUpdate();
         placesList.Items.Clear();
-        var names = ListedPlaces;
+        var names = displayedPlaces = ListedPlaces;
         foreach (var place in names) placesList.Items.Add(place.TileSprite == 0
             ? (place.Port ? "港口 · " : "城市 · ") + place.Name
             : $"{place.Name} · {place.TileSprite} ({place.Position.X / 24},{place.Position.Y / 24})");
         if (selected != null) placesList.SelectedIndex = Array.IndexOf(names, selected);
         placesList.EndUpdate();
-    }
-    private void ChooseBase()
-    {
-        if (ChooseChartFile() is not string path) return;
-        var next = ReadMap(path);
-        if (places.Any(p => !p.IsValid(next))) throw new ArgumentException("现有地点超出所选海图范围。");
-        map = next;
-        terrainPath = path;
-        undo.RemoveAll(state => state.Places.Any(p => !p.IsValid(map)));
-        redo.RemoveAll(state => state.Places.Any(p => !p.IsValid(map)));
-        ResetCamera();
-    }
-    private void OpenPlaces()
-    {
-        if (!Discard()) return;
-        using var dialog = new OpenFileDialog { Filter = "海图地点 (*.places.json)|*.places.json",
-            InitialDirectory = Directory.Exists(charts) ? charts : Path.Combine(AppContext.BaseDirectory, "regions") };
-        if (dialog.ShowDialog(this) != DialogResult.OK) return;
-        var next = JsonSerializer.Deserialize<RegionalPlace[]>(File.ReadAllText(dialog.FileName)) ?? [];
-        const string extension = ".places.json";
-        string companion = dialog.FileName.EndsWith(extension, StringComparison.OrdinalIgnoreCase)
-            ? dialog.FileName[..^extension.Length] + ".dat" : Path.ChangeExtension(dialog.FileName, ".dat");
-        bool hasCompanion = File.Exists(companion);
-        var nextMap = hasCompanion ? ReadMap(companion) : map;
-        if (next.Length > RegionalPlace.MaximumCount || next.Any(p => p == null || !p.IsValid(nextMap)))
-            throw new InvalidDataException("地点文件含无效数据，或与当前底图不匹配。");
-        if (hasCompanion) terrainPath = companion;
-        map = nextMap; places = next; ResetHistory(dialog.FileName);
-    }
-    private void EditCurrentTerrain()
-    {
-        using var editor = new TerrainEditor(content, root, currentTerrain: Snapshot().Terrain,
-            currentTerrainPath: terrainPath, terrainContext: places);
-        editor.ShowDialog(this);
-        if (editor.file is string path) ReloadTerrain(path);
-    }
-    private void ReloadTerrain(string path)
-    {
-        var reloaded = ReadMap(path);
-        if (reloaded.Columns != map.Columns || reloaded.Rows != map.Rows)
-            throw new InvalidDataException("底图尺寸已改变，现有地点没有移动。请重新选择底图。");
-        map = reloaded;
-        terrainPath = path;
-        view.Invalidate();
-        status.Text = $"已重新载入底图 · {Path.GetFileName(path)}";
     }
     private void PaintPlaces(Graphics graphics)
     {
@@ -163,19 +116,50 @@ internal sealed partial class TerrainEditor
         }).ToArray();
         if (result.Any(p => !p.IsValid(map))) throw new ArgumentException("关联建筑移出海图，请调整坐标。");
         places = old == null ? [.. result, updated] : result;
+        if (old?.Name == selectedPortName) selectedPortName = updated.Port ? updated.Name : null;
         Record(before); RefreshPlaces(updated); view.Invalidate();
     }
     private void DeletePlace()
     {
         var selected = SelectedPlace ?? throw new ArgumentException("请先选择一个地点。");
         var before = Snapshot();
+        if (selected.TileSprite == 0 && selected.Name == selectedPortName) selectedPortName = null;
         places = places.Where(p => p != selected && (selected.TileSprite != 0 || p.TileSprite == 0 || p.Name != selected.Name)).ToArray();
         Record(before); RefreshPlaces(); view.Invalidate();
     }
 
-    internal void SmokeEdit(string output)
+    internal void SmokeEdit(string output, bool testPlaces)
     {
-        if (editPlaces)
+        var sidebar = navigator.Parent!;
+        var initialMap = map;
+        map = new(LegacyMap.CreateBlank(1001, 501), true);
+        ResetCamera();
+        var wide = NavigationBounds();
+        if (wide.Width + 2 != placesList.Width || Math.Abs(wide.Height - wide.Width * .375) > .5)
+            throw new InvalidOperationException("横向小地图未按列表宽度等比缩放。");
+        foreach (double zoom in Camera.ZoomLevels)
+        {
+            camera.SetZoom(zoom, new(view.Width / 2d, view.Height / 2d));
+            var center = camera.Center;
+            NavigationKey(Keys.Right, 0);
+            NavigationKey(Keys.W, 0);
+            StopPan();
+            var screen = camera.WorldToScreen(center);
+            if (screen.X != view.Width / 2d - 192 || screen.Y != view.Height / 2d + 144)
+                throw new InvalidOperationException($"地图在 {zoom}× 下的键盘平移距离错误。");
+        }
+        map = initialMap;
+        ResetCamera();
+        var portrait = NavigationBounds();
+        if (Math.Abs(portrait.Height - portrait.Width * .75 * map.Height / map.Width) > 1 ||
+            (placesList.Width - 2) * .75 * map.Height / map.Width <= navigator.Height - 1.5 &&
+            portrait.Width + 2 != placesList.Width)
+            throw new InvalidOperationException("纵向小地图比例或宽度错误。");
+        if (sidebar.Top != 0 || sidebar.Bottom != ClientSize.Height || sidebar.Right != ClientSize.Width ||
+            sidebarGrip.Right != sidebar.Left || view.Right != sidebarGrip.Left || status.Right != sidebarGrip.Left || view.Bottom != status.Top ||
+            navigator.Bottom != placesList.Top || placesList.Bottom != sidebar.Height)
+            throw new InvalidOperationException("地图编辑器侧栏或画布布局错误。");
+        if (testPlaces)
         {
             var added = new RegionalPlace("试验港", new(map.Width / 2d, map.Height / 2d), true);
             ChangePlace(null, added);
@@ -209,19 +193,25 @@ internal sealed partial class TerrainEditor
             if (ListedPlaces.Single() != moved) throw new InvalidOperationException("无操作应恢复地点点选。");
             var contentBefore = places;
             var cameraBefore = camera.Center;
-            using var terrainWindow = new TerrainEditor(content, root, currentTerrain: Snapshot().Terrain, terrainContext: places);
             int originalDepth = map.DepthAt(600, 600);
             int changedDepth = (originalDepth + 1) % 4;
-            terrainWindow.map.PaintDepth(50, 50, changedDepth);
-            if (map.DepthAt(600, 600) != originalDepth) throw new InvalidOperationException("地形窗口直接改动了地点编辑器底图。");
-            string path = Path.Combine(root, "work", "terrain-reload-" + Guid.NewGuid().ToString("N") + ".dat");
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            SelectTerrain(changedDepth);
+            var before = Snapshot();
+            PaintStroke(new(600, 600));
+            Record(before);
+            SetDockMode(DockMode.Set);
+            Restore(undo, redo);
+            if (map.DepthAt(600, 600) != originalDepth || !places.SequenceEqual(contentBefore))
+                throw new InvalidOperationException("跨笔刷撤销错误。");
+            Restore(redo, undo);
+            string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".chart");
             try
             {
-                File.WriteAllBytes(path, terrainWindow.Snapshot().Terrain);
-                ReloadTerrain(path);
-                if (map.DepthAt(600, 600) != changedDepth || !places.SequenceEqual(contentBefore) || camera.Center != cameraBefore)
-                    throw new InvalidOperationException("重载地形时没有保持地点和视野。");
+                new RegionalChart(1, Snapshot().Terrain, places).Save(path);
+                var loaded = RegionalChart.Load(path);
+                if (new LegacyMap(loaded.Terrain, true).DepthAt(600, 600) != changedDepth ||
+                    !loaded.Places.SequenceEqual(contentBefore) || camera.Center != cameraBefore)
+                    throw new InvalidOperationException("单文件海图往返或视野保持错误。");
             }
             finally { File.Delete(path); }
         }
@@ -247,6 +237,35 @@ internal sealed partial class TerrainEditor
             PointerDown(view, new MouseEventArgs(MouseButtons.Left, 1, hover.Value.X, hover.Value.Y, 0));
             if (stroke != null) throw new InvalidOperationException("未选择地形时仍开始绘制。");
             SelectTerrain(3);
+        }
+        if (!testPlaces)
+        {
+            int oldWidth = sidebar.Width;
+            sidebarGrip.SplitPosition = oldWidth - 40;
+            if (sidebar.Width != oldWidth - 40 || navigator.Width != placesList.Width)
+                throw new InvalidOperationException("右栏宽度调整未同步。");
+            sidebarGrip.SplitPosition = oldWidth;
+            var bounds = NavigationBounds();
+            var previous = Snapshot();
+            var start = camera.Center;
+            NavigationKey(Keys.D, 0);
+            NavigationKey(Keys.D, 40);
+            AdvancePan(100);
+            if (camera.Center.X != start.X + 24) throw new InvalidOperationException("地图点动或重复按键错误。");
+            AdvancePan(201);
+            NavigationKey(Keys.Up, 201);
+            StopPan();
+            if (camera.Center != new WorldPoint(start.X + 72, start.Y - 24))
+                throw new InvalidOperationException("地图长按平移或向上取整错误。");
+            NavigationKey(Keys.OemMinus | Keys.Shift, 300);
+            if (camera.Zoom != 4) throw new InvalidOperationException("键盘缩小失败。");
+            NavigationKey(Keys.Add, 301);
+            Navigate(new(bounds.Right, bounds.Bottom), PointF.Empty);
+            var frame = ViewportBounds(bounds);
+            if (bounds.IsEmpty || Math.Abs(frame.Right - bounds.Right) > .01 ||
+                Math.Abs(frame.Bottom - bounds.Bottom) > .01 || !Matches(previous) || camera.Zoom != 8)
+                throw new InvalidOperationException("小地图导航、视野边界或笔刷隔离错误。");
+            Navigate(new(bounds.Left + bounds.Width / 2, bounds.Top + bounds.Height / 2), PointF.Empty);
         }
         using var image = new Bitmap(Width, Height);
         DrawToBitmap(image, new Rectangle(Point.Empty, image.Size));

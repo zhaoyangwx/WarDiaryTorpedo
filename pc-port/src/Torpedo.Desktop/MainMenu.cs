@@ -89,7 +89,6 @@ internal sealed class MainMenu : Form
         Action("PC扩展", () => changeMenu(90));
         Action("关卡编辑器", () => { using var editor = new MissionEditor(content, root); editor.ShowDialog(this); });
         Action("地图编辑器", () => { using var editor = new TerrainEditor(content, root); editor.ShowDialog(this); });
-        Action("海图地点编辑器", () => { using var editor = new TerrainEditor(content, root, editPlaces: true); editor.ShowDialog(this); });
         Action("数据编辑器", () => { using var editor = new DataEditor(game, savePath); editor.ShowDialog(this); });
         Action("军旅档案 / 新闻", () =>
         {
@@ -118,7 +117,7 @@ internal sealed class MainMenu : Form
             {
                 9 => ["出航作战", "生涯纪录", "战地快报", "潜艇信息", "返回"],
                 15 => ["军旅生涯", "自由猎杀", "打开自定义关卡…", "返回"],
-                90 => ["保存游戏", "读取存档…", "数据编辑器", "关卡编辑器", "地图编辑器", "海图地点编辑器", "导入原版存档…", "导出原版存档…", "返回"],
+                90 => ["保存游戏", "读取存档…", "数据编辑器", "关卡编辑器", "地图编辑器", "导入原版存档…", "导出原版存档…", "返回"],
                 _ => ["继续游戏", "开始", "设置", "PC扩展", "帮助", "关于", "退出"]
             };
             panel.SuspendLayout();

@@ -14,7 +14,7 @@ internal sealed partial class TerrainEditor
 
     private void AddDockTools(FlowLayoutPanel tools)
     {
-        tools.SetFlowBreak(tools.Controls[^1], true);
+
         var strip = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new(0) };
         var modes = new FlowLayoutPanel { FlowDirection = FlowDirection.LeftToRight, AutoSize = true, WrapContents = false };
         foreach (var (mode, symbol, label) in new[]
@@ -31,15 +31,13 @@ internal sealed partial class TerrainEditor
             dockModeButtons.Add(mode, button);
             modes.Controls.Add(button);
         }
+        strip.Controls.Add(new Label { Text = "码头", AutoSize = true, Margin = new(10, 15, 4, 0) });
         strip.Controls.Add(modes);
         AddGroup("仰光港", [386, 387, 388, 389]);
         AddGroup("墨吉港", [392, 391, 393, 390]);
         void AddGroup(string name, int[] sprites)
         {
-            var group = new TableLayoutPanel { ColumnCount = 2, RowCount = 3, AutoSize = true, Margin = new(8, 0, 4, 0) };
-            var caption = new Label { Text = name, AutoSize = true, Anchor = AnchorStyles.None };
-            group.Controls.Add(caption, 0, 0);
-            group.SetColumnSpan(caption, 2);
+            var group = new TableLayoutPanel { ColumnCount = 2, RowCount = 2, AutoSize = true, Margin = new(8, 0, 4, 0) };
             for (int index = 0; index < sprites.Length; index++)
             {
                 int id = sprites[index];
@@ -55,7 +53,7 @@ internal sealed partial class TerrainEditor
                 tile.Click += (_, _) => { SelectDockSprite(id); SetDockMode(DockMode.Set); };
                 terrainHints.SetToolTip(tile, $"{name} · {id}");
                 dockPalette.Add(id, tile);
-                group.Controls.Add(tile, index % 2, 1 + index / 2);
+                group.Controls.Add(tile, index % 2, index / 2);
             }
             strip.Controls.Add(group);
         }
@@ -66,12 +64,16 @@ internal sealed partial class TerrainEditor
 
     private void SetDockMode(DockMode mode)
     {
-        if (mode != dockMode)
+        bool changed = mode != dockMode;
+        editPlaces = true;
+        CancelDockMove();
+        placeTool = null;
+        view.Cursor = Cursors.Default;
+        foreach (var button in terrainTools) MarkDockButton(button, false);
+        foreach (var (id, button) in dockPalette) MarkDockButton(button, mode == DockMode.Set && id == dockSprite);
+        if (changed)
         {
-            CancelDockMove();
             dockMode = mode;
-            placeTool = null;
-            view.Cursor = Cursors.Default;
             RefreshPlaces();
         }
         foreach (var (tool, button) in dockModeButtons)

@@ -415,6 +415,7 @@ public sealed partial class Simulation
         Player.Speed += Math.Clamp(maxSpeed - Player.Speed, -dt * State.Submarine.Acceleration, dt * State.Submarine.Acceleration);
         Player.OrderedSpeed = maxSpeed;
         Move(Player, dt);
+        BuildVesselIndex();
         UpdateVesselAi(dt);
         UpdateVesselCollisions();
         UpdateOriginalCamera(dt);
@@ -477,7 +478,7 @@ public sealed partial class Simulation
             if (v.Active && v.Type == 14 && v.Health > 0 && v.Position.Distance(Player.Position) < 28) { supply = true; break; }
         }
         if (supply && (State.Ammunition < FrontCapacity || State.RearAmmunition < RearCapacity)) { Refill(); Tell("靠近补给点，前后发射管装填完毕。"); }
-        UpdateAirRaids(dt); UpdateMission(dt);
+        UpdateAirRaids(dt); ProcessMissionEvents(dt);
         if (!NoticePaused && !State.Completed && !State.Failed) UpdateDynamicEncounters(dt, realDt);
     }
 

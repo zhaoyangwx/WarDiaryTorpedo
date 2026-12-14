@@ -51,7 +51,19 @@ internal sealed partial class TerrainEditor
 
     private void SelectTerrain(int value)
     {
+        if (value < 0) { SetDockMode(DockMode.Inspect); return; }
+        CancelDockMove();
+        placeTool = null;
+        editPlaces = false;
+        view.Cursor = Cursors.Default;
+        if (dockMode != DockMode.Inspect)
+        {
+            dockMode = DockMode.Inspect;
+            RefreshPlaces();
+        }
+        foreach (var button in dockModeButtons.Values.Concat(dockPalette.Values)) MarkDockButton(button, false);
         selectedDepth = value;
+        UpdateStatus();
         for (int index = 0; index < terrainTools.Count; index++)
         {
             bool selected = index == value + 1;

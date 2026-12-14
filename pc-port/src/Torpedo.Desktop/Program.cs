@@ -156,14 +156,14 @@ internal static class Program
                 missionEditor.Close();
                 foreach (bool editPlaces in new[] { false, true })
                 {
-                    using var mapEditor = new TerrainEditor(content, root, editPlaces)
+                    using var mapEditor = new TerrainEditor(content, root)
                     {
                         StartPosition = FormStartPosition.CenterScreen, Opacity = 0, ShowInTaskbar = false,
                     };
                     mapEditor.Show();
                     Application.DoEvents();
                     mapEditor.SmokeEdit(Path.Combine(root, "pc-port", "outputs", "smoke",
-                        editPlaces ? "place-editor.png" : "terrain-editor.png"));
+                        editPlaces ? "place-editor.png" : "terrain-editor.png"), editPlaces);
                     mapEditor.Close();
                 }
                 return 0;

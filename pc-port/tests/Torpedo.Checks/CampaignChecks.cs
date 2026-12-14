@@ -33,8 +33,12 @@ internal static class CampaignChecks
             throw new Exception("扩展区建筑没有对应的港口或城市地名");
         if (region.State.RegionalPlaces.Any(p => p.Port && p.Name.All(char.IsAscii) &&
             !geographicTiles.Any(tile => tile.TileSprite is >= 386 and <= 393 && tile.Name == p.Name)) ||
-            geographicTiles.Count(p => p.Name == "Trincomalee" && p.TileSprite is >= 386 and <= 389 && !p.MirrorX) != 4 ||
-            tiles.GetValueOrDefault(new(14 * 24, 89 * 24)) != 386 || region.Map.DepthAt(32 * 12, 181 * 12) == 3 ||
+            !geographicTiles.Where(p => p.Name == "Trincomalee").OrderBy(p => p.TileSprite)
+                .Select(p => (p.TileSprite, p.Position, p.MirrorX))
+                .SequenceEqual([(386, new WorldPoint(14 * 24, 89 * 24), false),
+                    (388, new WorldPoint(14 * 24, 90 * 24), false),
+                    (389, new WorldPoint(15 * 24, 90 * 24), false)]) ||
+            tiles.ContainsKey(new(15 * 24, 89 * 24)) || region.Map.DepthAt(32 * 12, 181 * 12) == 3 ||
             new[] { "Galle", "Malacca" }.Any(name =>
                 !geographicTiles.Where(p => p.Name == name).Select(p => p.TileSprite).Order().SequenceEqual([390, 391, 392]) ||
                 !geographicTiles.Any(p => p.Name == name && p.TileSprite == 390 && p.OverlayOnly)) ||
@@ -74,6 +78,9 @@ internal static class CampaignChecks
         Console.WriteLine("PASS: 扩展底图、超出原图坐标读档、战区裁剪和原版底图隔离。");
         if (regionalFixture != null) CheckRegionalHunt(content, regionalFixture);
 
+        CheckMissionVesselIndex(content);
+        string Label(int index) => (index == 0 ? "自由巡航" : $"任务 {Math.Max(1, index - 1):00}") +
+            $"（索引 {index:00}，资源 {content.Missions[index].File}）";
         var damage = typeof(Simulation).GetMethod("Damage", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
         var failures = new List<string>();
         foreach (int index in Enumerable.Range(0, content.Missions.Count))
@@ -95,7 +102,7 @@ internal static class CampaignChecks
                 (actor ?? game.Player).Position = point;
                 int before = ev.TriggerCount;
                 game.UpdateMission(.05);
-                if (ev.TriggerCount == before) throw new Exception($"事件 #{ev.Id} 未触发 (启用={ev.Enabled})");
+                if (ev.TriggerCount == before) throw new Exception($"事件 #{ev.Id} 未触发 (类型={ev.Definition.Type}，启用={ev.Enabled}，存在={ev.Exists}，参与船=#{(actor ?? game.Player).Id})");
             }
             void Sink(Vessel target)
             {
@@ -136,9 +143,9 @@ internal static class CampaignChecks
                 while (game.State.Notices.Count > 0 && !game.State.Completed)
                     game.Execute(new(CommandKind.ConfirmNotice, 1));
                 if (!game.State.Completed || !game.State.Career.CompletedMissions.Contains(index)) throw new Exception("返航或结算未完成");
-                Console.WriteLine($"PASS: {index:00} {content.Missions[index].File} 任务链、存读档和结算");
+                Console.WriteLine($"PASS: {Label(index)} 任务链、存读档和结算");
             }
-            catch (Exception ex) { failures.Add($"{index:00} {content.Missions[index].File}: {ex.Message}"); }
+            catch (Exception ex) { failures.Add($"{Label(index)}: {ex.Message}"); }
         }
         // Exercise mission-specific failure rather than the generic cheat.
         foreach (int index in new[] { 5, 7, 9, 15 })
@@ -173,11 +180,54 @@ internal static class CampaignChecks
                 game.RestartCurrentMission();
                 if (game.State.Failed || game.State.Completed || game.State.MissionIndex != index)
                     throw new Exception("失败后未能重新开始同一任务");
-                Console.WriteLine($"PASS: {index - 1:00} 失败条件与同关重开");
+                Console.WriteLine($"PASS: {Label(index)} 失败条件与同关重开");
             }
-            catch (Exception ex) { failures.Add($"任务 {index - 1:00} 失败分支: {ex.Message}"); }
+            catch (Exception ex) { failures.Add($"{Label(index)} 失败分支: {ex.Message}"); }
         }
         if (failures.Count > 0) throw new Exception(string.Join(Environment.NewLine, failures));
+    }
+
+    private static void CheckMissionVesselIndex(LegacyContent content)
+    {
+        var game = new Simulation(content);
+        // Reuse the same ship id in different scenes to expose stale object references.
+        foreach (bool fullTick in new[] { false, true })
+        {
+            game.Start(fullTick ? 6 : 5, false);
+            game.State.NoticeMode = NoticeMode.Timed;
+            game.State.Events.Clear();
+            game.State.Vessels.RemoveRange(1, game.State.Vessels.Count - 1);
+            var point = game.Player.Position;
+            var ship = new Vessel { Id = 1, Type = 7, Position = point, Active = false, Health = 8 };
+            game.State.Vessels.Add(ship);
+            RuntimeEvent Add(int id, int flags, int type, params int[] args)
+            {
+                var item = new RuntimeEvent { Id = id, Enabled = true,
+                    Definition = new(point, true, flags, type, 0, 48, 48, [[], [], []], args) };
+                game.State.Events.Add(item);
+                return item;
+            }
+            var activate = Add(2, 8, 7, ship.Id);
+            var area = Add(3, 2, 2, 3, ship.Id);
+            var follow = Add(4, 1, 2, 1, ship.Id);
+            follow.Definition = follow.Definition with { Position = new(0, 0) };
+            double seconds = game.State.Seconds;
+            if (fullTick) game.Step(1d / 60);
+            else game.UpdateMission(.05);
+            if (!ship.Active || area.TriggerCount != 1 || follow.TriggerCount != 1 ||
+                follow.Definition.Position != ship.Position || (!fullTick && game.State.Seconds != seconds))
+                throw new Exception($"船只激活或跟随事件索引错误（完整帧={fullTick}）");
+            activate.Enabled = false;
+            ship.Position = new(point.X + 120, point.Y);
+            game.UpdateMission(0);
+            if (follow.Definition.Position != ship.Position || area.TriggerCount != 1)
+                throw new Exception("跟随事件仍在使用旧船位");
+            ship.Position = point;
+            ship.Health = 0;
+            game.UpdateMission(0);
+            if (area.TriggerCount != 1) throw new Exception("已沉没船只仍触发区域事件");
+        }
+        Console.WriteLine("PASS: 独立任务更新、完整模拟帧、跨关同编号船只、同帧激活与移动目标。");
     }
 
     private static void CheckRegionalHunt(LegacyContent content, string path)

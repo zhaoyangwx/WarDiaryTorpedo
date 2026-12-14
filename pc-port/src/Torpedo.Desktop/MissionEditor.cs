@@ -98,7 +98,7 @@ internal sealed partial class MissionEditor : Form
     private void Safe(Action action)
     {
         try { action(); }
-        catch (Exception ex) when (ex is IOException or ArgumentException or InvalidOperationException or System.Text.Json.JsonException or FormatException or OverflowException)
+        catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or InvalidOperationException or System.Text.Json.JsonException or FormatException or OverflowException)
         { MessageBox.Show(this, ex.Message, "编辑未完成", MessageBoxButtons.OK, MessageBoxIcon.Information); }
     }
     private bool Discard() => !dirty || MessageBox.Show(this, "放弃尚未保存的编辑？", "关卡编辑器", MessageBoxButtons.YesNo) == DialogResult.Yes;
@@ -401,20 +401,16 @@ internal sealed partial class MissionEditor : Form
     private void NewRegionalScene()
     {
         if (!Discard()) return;
-        using var file = new OpenFileDialog { Title = "选择区域海图", Filter = "区域海图 (*.dat)|*.dat",
-            InitialDirectory = Path.Combine(AppContext.BaseDirectory, "regions") };
+        var charts = Path.Combine(root, "pc-port", "user-data", "海图");
+        using var file = new OpenFileDialog { Title = "选择区域海图", Filter = RegionalChart.Filter,
+            InitialDirectory = Directory.Exists(charts) ? charts : Path.Combine(AppContext.BaseDirectory, "regions") };
         if (file.ShowDialog(this) != DialogResult.OK) return;
-        if (new FileInfo(file.FileName).Length > LegacyMap.MaxCustomFileBytes)
-            throw new InvalidDataException("区域海图超过当前支持的尺寸。");
-        byte[] terrain = File.ReadAllBytes(file.FileName);
-        var map = new LegacyMap(terrain, true);
-        string placePath = Path.ChangeExtension(file.FileName, ".places.json");
-        RegionalPlace[] places = File.Exists(placePath)
-            ? JsonSerializer.Deserialize<RegionalPlace[]>(File.ReadAllText(placePath)) ?? []
-            : [];
-        if (places.Length > RegionalPlace.MaximumCount || places.Any(p => p == null || !p.IsValid(map)))
-            throw new InvalidDataException("配套地名文件含无效名称或坐标。");
+        var chart = RegionalChart.Load(file.FileName);
+        var map = new LegacyMap(chart.Terrain, true);
+        var places = chart.Places;
         string mapName = Path.GetFileNameWithoutExtension(file.FileName);
+        if (file.FileName.EndsWith(".places.json", StringComparison.OrdinalIgnoreCase))
+            mapName = Path.GetFileNameWithoutExtension(mapName);
         using var previewArt = new OriginalArt(content);
         previewArt.EnsureMap(map, places);
         using var overview = OriginalArt.UsesMapChunks(map) ? OriginalArt.TerrainOverview(map, OriginalArt.StrategicLayout(map, false).Size) : null;

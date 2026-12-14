@@ -1,0 +1,23 @@
+var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+var dt=type.Assembly.GetType("Torpedo.Desktop.Direct2DSeaCanvas")!;
+using var canvas=(IDisposable)Activator.CreateInstance(dt,[new Simulation(content),art])!;
+var overlay=(System.Collections.Concurrent.ConcurrentDictionary<(int,int,bool,bool),int[]>)dt.GetField("overlayPixels",flags)!.GetValue(canvas)!;
+foreach(var p in after.Values.Where(p=>p.OverlayOnly||p.MirrorX)){
+ var key=(p.TileSprite,p.QuarterTurns,p.MirrorX,p.OverlayOnly);
+ if(!overlay.ContainsKey(key))overlay[key]=(int[])dt.GetMethod("CreateOverlayPixels",flags)!.Invoke(canvas,[p])!;
+}
+int diff=0,count=0;
+using var im=new Bitmap(24,18);using var gg=Graphics.FromImage(im);configure.Invoke(null,[gg]);
+foreach(var group in after.Where(pair=>pair.Value.TileSprite>=386).GroupBy(pair=>(pair.Key.Item1/32,pair.Key.Item2/32))){
+ var (cx,cy)=group.Key;int rows=Math.Min(32,1200-cy*32);
+ var pix=(int[])dt.GetMethod("BuildChunkPixels",flags)!.Invoke(canvas,[map,after,cx,cy,32,rows])!;
+ foreach(var pair in group){
+ var (x,y)=pair.Key;
+ gg.Clear(Color.FromArgb(38,83,107));render.Invoke(art,[gg,map,after,x,y,0,0,null,true]);gg.Flush();
+ int n=0;
+ for(int j=0;j<18;j++)for(int i=0;i<24;i++)if(im.GetPixel(i,j).ToArgb()!=pix[(y%32*18+j)*768+x%32*24+i])n++;
+ count++;if(n!=0&&++diff<6)Console.WriteLine($"{pair.Value.Name} {n}");
+ }
+}
+Console.WriteLine($"Compared {count} tiles, differing: {diff}");
+}

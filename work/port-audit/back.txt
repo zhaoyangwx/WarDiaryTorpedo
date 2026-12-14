@@ -1,0 +1,15 @@
+const filled=[];
+for(let o of a){
+ if(!o.tiles.length)continue;
+ let {dir,x,y}=o;
+ let back=Array.from({length:5},(_,u)=>[2*x+(dir=='W'?4:dir=='E'?0:u),2*y+(dir=='N'?2:dir=='S'?0:u)]);
+ if(back.filter(([X,Y])=>land(X,Y)).length>=3)continue;
+ for(let [X,Y] of back.slice(1,4)){
+ if(land(X,Y))continue;
+ if(m.Vessels.some(({Position:v})=>Math.hypot(X*12-v.X,Y*12-v.Y)<22))continue;
+ if([0,-1].some(dx=>[0,-1].some(dy=>routes.has(key((X+dx)>>1,(Y+dy)>>1)))))continue;
+ if(a.some(z=>z.cut?.some(([i,j])=>X===i&&Y===j)))continue;
+ b[cell(X,Y)]|=3<<shift(X,Y);filled.push([o.i,X,Y]);
+ }
+}
+fs.writeFileSync(D+'filled.json',JSON.stringify(filled));

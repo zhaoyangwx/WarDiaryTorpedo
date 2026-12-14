@@ -1,0 +1,105 @@
+using System.Reflection;
+using System.Text.Json;
+using Torpedo.Core;
+const string folder="work/port-audit/";
+var content=new LegacyContent(Path.GetFullPath("pc-port/content/original"));
+var type=Assembly.Load("Torpedo.Desktop").GetType("Torpedo.Desktop.OriginalArt")!;
+using var art=(IDisposable)Activator.CreateInstance(type,content)!;
+var render=type.GetMethod("RenderMapTile",BindingFlags.NonPublic|BindingFlags.Instance)!;
+var configure=type.GetMethod("Configure")!;
+var data=JsonDocument.Parse(File.ReadAllText(folder+"fix.json")).RootElement;
+var scores=new List<int[]>();
+foreach(bool global in new[]{true}){
+ string stem=folder+"fix",source=folder+"base";
+ LegacyMap Load(string name)=>new(File.ReadAllBytes(name+".dat"),true);
+ Dictionary<(int,int),RegionalPlace> Places(string name)=>JsonSerializer.Deserialize<RegionalPlace[]>(File.ReadAllText(name+".places.json"))!.Where(p=>p.TileSprite!=0).ToDictionary(p=>((int)p.Position.X/24,(int)p.Position.Y/24));
+ var old=Load(source);var map=Load(stem);var before=Places(source);var after=Places(stem);
+ var entries=data.GetProperty(global?"results":"records").EnumerateArray().ToArray();
+ int Val(JsonElement e,string key)=>e.GetProperty(key).GetInt32();
+var choices=new List<int>();
+foreach(var e in entries){
+ var tt=e.GetProperty("tiles").EnumerateArray().Select(t=>(Val(t,"x"),Val(t,"y"))).ToArray();
+ if(tt.Length==0){choices.Add(0);continue;}
+ int x=Val(e,"x"),y=Val(e,"y");
+ string dir=e.GetProperty("dir").GetString()!;
+ bool hor=dir=="N"||dir=="S";
+ using var img=new Bitmap(96,72);
+ using var gg=Graphics.FromImage(img);configure.Invoke(null,[gg]);
+ void DrawCell(int i,int j)=>render.Invoke(art,[gg,map,after,x+i,y+j,24+24*i,18+18*j,null,true]);
+ for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++)DrawCell(i,j);
+ int best=0;double score=double.MaxValue;
+ void SetMask(int mask){
+ for(int k=0;k<tt.Length;k++){
+ var t=tt[k];after[t]=after[t] with {OverlayOnly=(mask&(1<<k))!=0};
+ DrawCell(t.Item1-x,t.Item2-y);
+ }}
+ bool Green(Color c)=>c.G>c.B*1.3&&c.G>c.R*1.3;
+ bool Blue(Color c)=>c.B>c.R*1.4&&c.B>c.G*1.05;
+ for(int mask=0;mask<(1<<tt.Length);mask++){
+ SetMask(mask);gg.Flush();double cost=0;
+ for(int u=0;u<(hor?48:36);u++)for(int v=0;v<(hor?6:24);v++){
+ var c=img.GetPixel(24+(hor?u:dir=="E"?47-v:v),18+(!hor?u:dir=="S"?17-v:v));
+ if(Green(c))cost+=500;
+ if(c.R>150&&c.G>140&&c.B<c.R*.9)cost+=3;
+ }
+ double Jump(int xx,int yy,int dx,int dy){
+ var c=img.GetPixel(xx,yy);var d=img.GetPixel(xx+dx,yy+dy);
+ return Green(c)&&Blue(d)||Blue(c)&&Green(d)?2:0;
+ }
+ for(int k=0;k<tt.Length;k++){
+ if((mask&(1<<k))!=0)cost+=2;
+ int X=24+(tt[k].Item1-x)*24,Y=18+(tt[k].Item2-y)*18;
+ for(int j=0;j<18;j++)cost+=Jump(X,Y+j,-1,0)+Jump(X+23,Y+j,1,0);
+ for(int i=0;i<24;i++)cost+=Jump(X+i,Y,0,-1)+Jump(X+i,Y+17,0,1);
+ }
+ if(cost<score){score=cost;best=mask;}
+ }
+ SetMask(best);choices.Add(best);
+}
+File.WriteAllText(folder+"masks.json",JsonSerializer.Serialize(choices));
+
+ int index=0;
+ foreach(var e in entries){
+ int ox=Val(e,global?"ox":"oldX"),oy=Val(e,global?"oy":"oldY");
+ int left=Math.Clamp(ox-4,0,map.Columns-10),top=Math.Clamp(oy-4,0,map.Rows-10);
+ using var image=new Bitmap(432,162);
+ using var g=Graphics.FromImage(image);configure.Invoke(null,[g]);g.Clear(Color.FromArgb(38,83,107));
+ var metrics=new int[5];
+ for(int side=0;side<2;side++){
+ var dec=side==0?before:after;
+ for(int i=0;i<9;i++)for(int j=0;j<9;j++)
+ render.Invoke(art,[g,side==0?old:map,dec,left+i,top+j,side*216+24*i,j*18,null,true]);
+ g.Flush();
+ if(side==1&&e.GetProperty("tiles").GetArrayLength()>0){
+ int xx=216+(Val(e,"x")-left)*24,yy=(Val(e,"y")-top)*18;
+ string dir=e.GetProperty("dir").GetString()!;
+ bool horiz=dir=="N"||dir=="S";
+ int len=horiz?48:36;
+ for(int u=0;u<len;u++)for(int v=-5;v<(horiz?6:24);v++){
+ int X=xx+(horiz?u:dir=="E"?47-v:v),Y=yy+(!horiz?u:dir=="S"?17-v:v);
+ if(X<216||X>=432||Y<0||Y>=162)continue;
+ var c=image.GetPixel(X,Y);
+ if(Green(c))metrics[v>=0?2:3]++;
+ if(v==-3&&Blue(c))metrics[4]++;
+ }
+ }
+ bool Green(Color c)=>c.G>c.B*1.3&&c.G>c.R*1.3;
+ bool Blue(Color c)=>c.B>c.R*1.4&&c.B>c.G*1.05;
+ int Jump(int x,int y,int dx,int dy){
+ var c=image.GetPixel(side*216+x,y);var d=image.GetPixel(side*216+x+dx,y+dy);
+ return Green(c)&&Blue(d)||Blue(c)&&Green(d)?1:0;
+ }
+ for(int i=0;i<9;i++)for(int j=0;j<9;j++){
+ bool Dock(int a,int b)=>dec.TryGetValue((left+a,top+b),out var p)&&p.TileSprite>=386;
+ if(i>0&&(Dock(i,j)||Dock(i-1,j)))for(int k=0;k<18;k++)metrics[side]+=Jump(i*24-1,j*18+k,1,0);
+ if(j>0&&(Dock(i,j)||Dock(i,j-1)))for(int k=0;k<24;k++)metrics[side]+=Jump(i*24,j*18-1,0,1);
+ }
+ }
+ scores.Add(metrics);
+ image.Save(folder+(global?"f":"r")+index+++".png");
+ }
+}
+File.WriteAllText(folder+"finalscores.json",JsonSerializer.Serialize(scores));
+
+
+

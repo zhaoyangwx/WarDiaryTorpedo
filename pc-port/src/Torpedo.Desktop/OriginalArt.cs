@@ -88,11 +88,11 @@ internal sealed partial class OriginalArt : IDisposable
         EnsureMap(content.Map);
     }
     private RegionalPlace[]? renderedPlaces;
-    private readonly Dictionary<(int Sprite, int QuarterTurns, bool MirrorX), Bitmap> placeOverlays = [];
-    private void DrawPlaceOverlay(Graphics graphics, RegionalPlace place, int x, int y)
+    private readonly Dictionary<(int Sprite, int QuarterTurns, bool MirrorX, bool OverlayOnly), Bitmap> placeOverlays = [];
+    internal void DrawPlaceOverlay(Graphics graphics, RegionalPlace place, int x, int y)
     {
         int sprite = place.TileSprite;
-        var key = (sprite, place.QuarterTurns, place.MirrorX);
+        var key = (sprite, place.QuarterTurns, place.MirrorX, place.OverlayOnly);
         if (!placeOverlays.TryGetValue(key, out var overlay))
         {
             overlay = new Bitmap(sprites[sprite]);

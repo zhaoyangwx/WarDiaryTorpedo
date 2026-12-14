@@ -271,7 +271,15 @@ public sealed partial class Simulation
         if (e.Shape == 0) return e.Position.Distance(p) < e.Width;
         return e.Shape == 1 && Math.Abs(p.X - e.Position.X) <= e.Width / 2d && Math.Abs(p.Y - e.Position.Y) <= e.Height / 2d;
     }
+    // Standalone event updates have no preceding AI tick. Never reuse an index
+    // from a previous scene or advance the simulation just to populate it.
     public void UpdateMission(double dt)
+    {
+        BuildVesselIndex();
+        ProcessMissionEvents(dt);
+    }
+
+    private void ProcessMissionEvents(double dt)
     {
         eventBudget = 256;
         PresentPendingObjectiveReturn();
@@ -314,6 +322,9 @@ public sealed partial class Simulation
             if ((definition.Flags & 1) != 0 && Inside(definition, Player.Position)) TriggerEvent(item.Id, 0);
             if ((definition.Flags & (2 | 4)) != 0)
             {
+                // A preceding event can activate a ship during this scan. Refresh
+                // between events so the current actor loop is never invalidated.
+                if (vesselActivated) BuildVesselIndex();
                 for (int s = 0; s < activeAiShips.Count; s++)
                 {
                     var ship = activeAiShips[s];
@@ -391,7 +402,11 @@ public sealed partial class Simulation
                 break;
             case 7:
                 var activated = State.Vessels.FirstOrDefault(v => v.Id == TargetShip(0));
-                if (activated != null) activated.Active = true;
+                if (activated is { Active: false })
+                {
+                    activated.Active = true;
+                    vesselActivated = true;
+                }
                 break;
             case 8:
                 State.Failed = true; PresentNotice(Content.Chinese[89]); break;

@@ -66,6 +66,11 @@
       "RequiresChoice": false
     },
     {
+      "Text": "\u53D1\u73B0\u6218\u6597\u673A\uFF01",
+      "Action": 0,
+      "RequiresChoice": false
+    },
+    {
       "Text": "\u6240\u6709\u961F\u5458\u90FD\u5DF2\u767B\u8230\u3002\u56DE\u64A4\u5230\u516C\u6D77\uFF01",
       "Action": 0,
       "RequiresChoice": false
@@ -2321,9 +2326,11 @@
   "PreventAutomaticSurface": false,
   "ShowDetectionRanges": false,
   "ShowEventBoundaries": false,
+  "ShowHudOverlay": true,
   "MusicEnabled": true,
   "MusicVolume": 60,
   "SystemMidi": true,
+  "RenderEngine": 0,
   "ForcedSurfaceFlashSeconds": 0,
   "NavigationMode": 0,
   "NavigationTarget": null,
@@ -3422,6 +3429,7 @@
     "00:00:00  \u53D1\u73B0\u6218\u6597\u673A\uFF01",
     "00:00:00  \u7A81\u51FB\u961F\u5DF2\u767B\u8239\uFF0C\u957F\u5B98\uFF01",
     "00:00:00  \u4FA6\u6D4B\u5230\u7A81\u51FB\u961F\u4FE1\u53F7\uFF0C\u957F\u5B98\uFF01",
+    "00:00:00  \u53D1\u73B0\u6218\u6597\u673A\uFF01",
     "00:00:00  \u6240\u6709\u961F\u5458\u90FD\u5DF2\u767B\u8230\u3002\u56DE\u64A4\u5230\u516C\u6D77\uFF01",
     "00:00:00  \u4EFB\u52A1\u5B8C\u6210\uFF01 \n\u8FD4\u56DE\u57FA\u5730\u4E48\uFF1F",
     "00:00:00  \u8FD4\u56DE\u57FA\u5730\u4E48\uFF1F"

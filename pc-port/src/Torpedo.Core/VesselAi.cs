@@ -137,12 +137,11 @@ public sealed partial class Simulation
         2 => OriginalMapPoint(OriginalTables.HarbourX[9] * 24, (OriginalTables.HarbourY[9] - 2) * 24),
         _ => OriginalMapPoint(49 * 24, 90 * 24),
     };
-    private void UpdateVesselAi(double dt)
+    private bool vesselActivated;
+
+    private void BuildVesselIndex()
     {
-        State.AiMillisecondRemainder += dt * 1000;
-        nativeAiMilliseconds = (int)State.AiMillisecondRemainder;
-        State.AiMillisecondRemainder -= nativeAiMilliseconds;
-        dt = nativeAiMilliseconds / 1000d;
+        vesselActivated = false;
         friendlyContacts.Clear();
         activeAiShips.Clear();
         vesselById.Clear();
@@ -164,6 +163,14 @@ public sealed partial class Simulation
                     formationMinSpeeds[fKey] = speed;
             }
         }
+    }
+
+    private void UpdateVesselAi(double dt)
+    {
+        State.AiMillisecondRemainder += dt * 1000;
+        nativeAiMilliseconds = (int)State.AiMillisecondRemainder;
+        State.AiMillisecondRemainder -= nativeAiMilliseconds;
+        dt = nativeAiMilliseconds / 1000d;
         foreach (var ship in activeAiShips)
         {
             if (ship.Friendly && ship.RetireWhenOffscreen && !InOriginalSceneRange(ship.Position))
