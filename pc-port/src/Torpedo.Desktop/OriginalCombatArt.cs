@@ -91,15 +91,19 @@ internal sealed partial class OriginalArt
         {
             Draw(g, 240, 88, 0, 1);
             for (int x = 46; x < 133; x += Math.Max(1, content.Sprites[241].Width)) if (Math.Abs(x - 88) > 15) Draw(g, 241, x, 0, 1);
-            if (firingDepth != Depth.Deep)
+            if (state.DepthAnimationSeconds <= 0)
             {
-                Draw(g, firingDepth == Depth.Surface ? 306 : 307, 0, 0, 1);
-                Draw(g, firingDepth == Depth.Surface ? 308 : 296, 0, 0, 1);
-                if (firingDepth == Depth.Surface) Draw(g, 305, 0, 0, 1);
+                if (firingDepth != Depth.Deep)
+                {
+                    Draw(g, firingDepth == Depth.Surface ? 306 : 307, 0, 0, 1);
+                    Draw(g, firingDepth == Depth.Surface ? 308 : 296, 0, 0, 1);
+                    if (firingDepth == Depth.Surface) Draw(g, 305, 0, 0, 1);
+                }
+                else Draw(g, 256, 0, 0, 1);
             }
-            else Draw(g, 256, 0, 0, 1);
         }
-        else Draw(g, state.Depth switch { Depth.Surface => 297, Depth.Periscope => 261, _ => 256 }, 0, 0, 1);
+        else if (state.DepthAnimationSeconds <= 0)
+            Draw(g, state.Depth switch { Depth.Surface => 297, Depth.Periscope => 261, _ => 256 }, 0, 0, 1);
         if (!firing && (!state.AttackMode || state.Depth == Depth.Deep) && state.DepthAnimationSeconds <= 0 && state.Depth != Depth.Surface)
             Draw(g, state.Depth == Depth.Periscope ? 301 : 291, 0, 0, 1);
         if (state.DepthAnimationSeconds > 0)
