@@ -467,6 +467,11 @@ internal sealed class Direct2DSeaCanvas : Control
             if (id < 0 || !spritePixels.TryGetValue(id, out var src)) return;
             var s = game.Content.Sprites[id];
             int sx0 = dx - s.AnchorX, sy0 = dy - s.AnchorY;
+            BlitPixels(src, sx0, sy0, clipX, clipY);
+        }
+
+        void BlitPixels((int Width, int Height, int[] Pixels) src, int sx0, int sy0, int clipX, int clipY)
+        {
             int minX = Math.Max(clipX, sx0), minY = Math.Max(clipY, sy0);
             int maxX = Math.Min(clipX + 24, sx0 + src.Width), maxY = Math.Min(clipY + 18, sy0 + src.Height);
             for (int y = minY; y < maxY; y++)
@@ -509,6 +514,11 @@ internal sealed class Direct2DSeaCanvas : Control
                     if (east >= 0) BlitSprite(east, px + 24, py, px, py);
                     if (south >= 0) BlitSprite(south, px, py + 18, px, py);
                     if (se >= 0) BlitSprite(se, px + 24, py + 18, px, py);
+                }
+                if (tile[2] >= 0 && art.DiagonalCoasts.TryGetValue((tile[1], tile[2]), out var coast))
+                {
+                    BlitPixels((24, 18, coast.Pixels), px, py, px, py);
+                    continue;
                 }
                 if (tile[1] >= 0) BlitSprite(tile[1], px, py, px, py);
                 if (tile[2] >= 0) BlitSprite(tile[2], px, py, px, py);

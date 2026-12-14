@@ -84,6 +84,7 @@ internal sealed partial class OriginalArt : IDisposable
         int velocity = 20520, position = 0;
         for (int i = 0; i < 360; i++) { int n = position / 57; position += (velocity -= n) / 57; sine[i] = n; }
         Map = new Bitmap(content.Map.Width, content.Map.Height * 3 / 4, PixelFormat.Format32bppPArgb);
+        BuildDiagonalCoasts();
         EnsureMap(content.Map);
     }
     private RegionalPlace[]? renderedPlaces;
@@ -239,6 +240,11 @@ internal sealed partial class OriginalArt : IDisposable
             if (layers.East >= 0) Draw(target, layers.East, left + 24, top, 1);
             if (layers.South >= 0) Draw(target, layers.South, left, top + 18, 1);
             if (layers.SouthEast >= 0) Draw(target, layers.SouthEast, left + 24, top + 18, 1);
+            if (layers.Overlay >= 0 && DiagonalCoasts.TryGetValue((layers.Shore, layers.Overlay), out var coast))
+            {
+                target.DrawImageUnscaled(coast.Image, left, top);
+                return;
+            }
             if (layers.Shore >= 0) Draw(target, layers.Shore, left, top, 1);
             if (layers.Overlay >= 0) Draw(target, layers.Overlay, left, top, 1);
         }
@@ -381,6 +387,7 @@ internal sealed partial class OriginalArt : IDisposable
         foreach (var entry in vesselImages.Values) entry.Image.Dispose();
         ClearMapChunks();
         foreach (var tile in mapTileImages.Values) tile.Dispose();
+        foreach (var coast in DiagonalCoasts.Values) coast.Image.Dispose();
         Map.Dispose(); foreach (var image in scaledSprites.Values) image.Dispose();
         strategicBackdrop?.Dispose();
         foreach (var image in placeOverlays.Values) image.Dispose();

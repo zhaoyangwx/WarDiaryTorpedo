@@ -104,6 +104,14 @@ internal static class Program
                     using var chart = regionArt.StrategicMap(expanded, true);
                     chart.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "southeast-chart.png"));
                 }
+                string globalHunt = Path.Combine(root, "pc-port", "user-data", "关卡", "自由猎杀·全球海域.mission.json");
+                if (File.Exists(globalHunt))
+                {
+                    var expanded = new Simulation(content);
+                    expanded.Load(globalHunt);
+                    using var chart = regionArt.StrategicMap(expanded, true);
+                    chart.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "world-chart.png"));
+                }
                 using var shoreWindow = new Form { StartPosition = FormStartPosition.Manual,
                     Location = new Point(-20000, -20000), ClientSize = new Size(1120, 730) };
                 using var shoreCanvas = new SeaCanvas(region, regionArt) { Dock = DockStyle.Fill };

@@ -598,7 +598,7 @@ public sealed partial class Simulation
             throw new InvalidDataException("区域底图只能用于独立自定义关卡。");
         var restoredMap = new LegacyMap(next.CustomMap ?? Content.ResourceBytes(31), next.CustomMap != null);
         bool InLoadedMap(WorldPoint point) => FinitePoint(point, restoredMap);
-        if (next.RegionalPlaces == null || next.RegionalPlaces.Length > 2000 ||
+        if (next.RegionalPlaces == null || next.RegionalPlaces.Length > RegionalPlace.MaximumCount ||
             next.RegionalPlaces.Length > 0 && !restoredMap.IsCustom ||
             next.RegionalPlaces.Any(p => p == null || !p.IsValid(restoredMap)))
             throw new InvalidDataException("区域地名数据无效。");
@@ -606,7 +606,7 @@ public sealed partial class Simulation
         if (next.CustomMissionName == null || next.CustomMissionName.Length > 200 || next.CustomMissionSourcePath == null || next.CustomMissionSourcePath.Length > 4096 || next.CustomBriefing == null || next.CustomBriefing.Length > 20000 ||
             next.CustomObjectiveText == null || next.CustomObjectiveText.Length > 20000 ||
             next.CustomRoutes == null || next.CustomRoutes.Count > Content.Missions.Count || next.CustomRoutes.Any(pair =>
-                pair.Key < 0 || pair.Key >= Content.Missions.Count || pair.Value == null || pair.Value.Length > 100 ||
+                pair.Key < 0 || pair.Key >= Content.Missions.Count || pair.Value == null || pair.Value.Length > 1200 ||
                 pair.Value.Any(route => route == null || route.Length is < 1 or > 1000 || route.Any(point => !InLoadedMap(point)))))
             throw new InvalidDataException("自定义关卡数据无效。");
         ValidateFleetWaveSettings(next);

@@ -1,0 +1,8 @@
+column,row,edge,landPixelsMismatch,pattern,neighbor,worldX,worldY
+260,134,S,8,.../..L/.LL,.LL/LLL/LL.,6240,3240
+291,252,E,5,.../.LL/LLL,.LL/LLL/LL.,7008,6048
+292,251,S,8,.LL/.LL/.LL,.LL/LLL/LL.,7008,6048
+296,252,E,5,LL./LLL/LLL,..L/LLL/L..,7128,6048
+297,251,S,17,.../.../..L,..L/LLL/L..,7128,6048
+297,252,E,6,..L/LLL/L..,LL./L../...,7152,6048
+297,252,S,14,..L/LLL/L..,L../L../...,7128,6072

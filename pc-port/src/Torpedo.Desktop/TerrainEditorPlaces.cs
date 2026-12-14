@@ -46,7 +46,7 @@ internal sealed partial class TerrainEditor
             ? dialog.FileName[..^extension.Length] + ".dat" : Path.ChangeExtension(dialog.FileName, ".dat");
         bool hasCompanion = File.Exists(companion);
         var nextMap = hasCompanion ? ReadMap(companion) : map;
-        if (next.Length > 2000 || next.Any(p => p == null || !p.IsValid(nextMap)))
+        if (next.Length > RegionalPlace.MaximumCount || next.Any(p => p == null || !p.IsValid(nextMap)))
             throw new InvalidDataException("地点文件含无效数据，或与当前底图不匹配。");
         if (hasCompanion) terrainPath = companion;
         map = nextMap; places = next; ResetHistory(dialog.FileName);
@@ -151,7 +151,7 @@ internal sealed partial class TerrainEditor
     {
         if (!updated.IsValid(map) || NamedPlaces.Any(p => p != old && p.Name == updated.Name))
             throw new ArgumentException("地点须有唯一名称，坐标也须位于海图中。");
-        if (old == null && places.Length >= 2000) throw new ArgumentException("地点数量已达上限。");
+        if (old == null && places.Length >= RegionalPlace.MaximumCount) throw new ArgumentException("地点数量已达上限。");
         var before = Snapshot();
         var result = places.Select(p =>
         {

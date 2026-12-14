@@ -146,7 +146,7 @@ internal sealed partial class TerrainEditor
         if (!newTile.IsValid(map)) throw new ArgumentException("码头图块超出海图范围。");
         if (places.Any(p => p.TileSprite != 0 && p != oldTile && p.Position == newTile.Position))
             throw new ArgumentException("目标格已有建筑图块。");
-        if (oldTile == null && places.Length >= 2000) throw new ArgumentException("地点数量已达上限。");
+        if (oldTile == null && places.Length >= RegionalPlace.MaximumCount) throw new ArgumentException("地点数量已达上限。");
         var before = Snapshot();
         places = oldTile == null ? [.. places, newTile] : places.Select(p => p == oldTile ? newTile : p).ToArray();
         Record(before);

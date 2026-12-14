@@ -2,8 +2,20 @@
 // depth tiers are a gameplay approximation based on distance to land.
 const fs = require('node:fs');
 const path = require('node:path');
-const source = name => JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../work/ne-' + name + '.geojson'), 'utf8'));
+const { createHash } = require('node:crypto');
 const global = process.argv.includes('--global');
+const globalSourceHashes = {
+  land: '5d81dd021de972c1d3a9e3528c310b5b8949180576110b9669401f08877bb8f4',
+  populated_places_simple: '10f56a05651e35c695f3001d7b2fe0208404e0104e0ab89c99853f35cda7f451',
+  populated_places: '9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b',
+  ports: '5d0a2426d78a1ae584827e0bf9c5a64c621206540bc6d4eb3347395920081da2',
+};
+function source(name) {
+  const bytes = fs.readFileSync(path.resolve(__dirname, '../../work/ne-' + name + '.geojson'));
+  if (global && createHash('sha256').update(bytes).digest('hex') !== globalSourceHashes[name])
+    throw new Error(`Natural Earth v5.1.2 input hash mismatch: ${name}`);
+  return JSON.parse(bytes);
+}
 const doubling = global || process.argv.includes('--double-southeast');
 const extending = doubling || process.argv.includes('--southeast');
 const directory = path.resolve(__dirname, '../content/regions');
@@ -11,6 +23,16 @@ const oldStem = 'bay-andaman-malacca';
 const stem = global ? 'world' : extending ? 'bay-andaman-southeast' : oldStem;
 const baseStem = doubling ? 'bay-andaman-southeast' : oldStem;
 const outputDirectory = process.argv.find(arg => arg.startsWith('--output='))?.slice(9) ?? directory;
+const chineseCities = global ? new Map(source('populated_places').features
+  .map(({ properties: p }) => p)
+  .filter(p => ['CHN', 'TWN', 'HKG', 'MAC'].includes(p.ADM0_A3))
+  .map(p => [p.NE_ID, p.NAME_ZH])) : new Map();
+const chinesePorts = new Map(Object.entries({
+  Tianjin: '天津', Dalian: '大连', Qingdao: '青岛', Shanghai: '上海', Ningbo: '宁波',
+  Yantai: '烟台', Lianyungang: '连云港', Qinhuangdao: '秦皇岛', Yingkou: '营口',
+}));
+// The upper St. Lawrence is too narrow at this scale for naval patrol loops.
+const inlandPorts = new Set(['Montreal', 'Trois-Rivieres (Three Rivers)', 'Sorel']);
 const prior = extending ? fs.readFileSync(path.join(directory, baseStem + '.dat')) : null;
 const priorHeader = global ? 5 : 3;
 const priorColumns = (global ? prior.readUInt16BE(1) : prior?.[0]) ?? 0, priorRows = prior?.readUInt16BE(priorHeader - 2) ?? 0;
@@ -284,8 +306,9 @@ for (const [layer, port] of [['ports', true], ['populated_places_simple', false]
         insideOriginal(x / 2, y / 2) || insidePrior(x / 2, y / 2)) continue;
     if (!port && feature.properties.pop_max < 25000 && feature.properties.scalerank > 6) continue;
     const name = feature.properties.name;
-    if (port && (name === 'Yangon' || name === 'Phnom Penh')) continue;
-    const Name = name === 'Madras' ? 'Chennai' : name;
+    if (port && (name === 'Yangon' || name === 'Phnom Penh' || global && inlandPorts.has(name))) continue;
+    const localized = global ? (port ? chinesePorts.get(name) : chineseCities.get(feature.properties.ne_id)) : null;
+    const Name = localized || (name === 'Madras' ? 'Chennai' : name);
     const Position = Name === 'Singapore' && port ? { X: 331 * 12, Y: 281 * 12 } :
       { X: Math.round(x * 12), Y: Math.round(y * 12) };
     if (places.some(p => Math.hypot(p.Position.X - Position.X, p.Position.Y - Position.Y) <

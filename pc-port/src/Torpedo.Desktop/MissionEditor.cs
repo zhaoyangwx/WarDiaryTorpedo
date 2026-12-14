@@ -412,7 +412,7 @@ internal sealed partial class MissionEditor : Form
         RegionalPlace[] places = File.Exists(placePath)
             ? JsonSerializer.Deserialize<RegionalPlace[]>(File.ReadAllText(placePath)) ?? []
             : [];
-        if (places.Length > 2000 || places.Any(p => p == null || !p.IsValid(map)))
+        if (places.Length > RegionalPlace.MaximumCount || places.Any(p => p == null || !p.IsValid(map)))
             throw new InvalidDataException("配套地名文件含无效名称或坐标。");
         string mapName = Path.GetFileNameWithoutExtension(file.FileName);
         using var previewArt = new OriginalArt(content);

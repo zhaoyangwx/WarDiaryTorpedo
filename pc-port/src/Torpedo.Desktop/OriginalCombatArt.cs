@@ -248,6 +248,7 @@ internal sealed partial class OriginalArt
     }
     private Bitmap? strategicBackdrop;
     private LegacyMap? strategicTerrain;
+    private RegionalPlace[]? strategicPlaces;
     private int strategicRevision;
     private bool strategicFrame;
 
@@ -278,11 +279,13 @@ internal sealed partial class OriginalArt
     internal void PaintStrategicMap(Graphics g, Simulation game, bool frame)
     {
         var (size, chart) = StrategicLayout(game.Map, frame);
-        if (strategicBackdrop == null || strategicTerrain != game.Map || strategicRevision != game.Map.Revision || strategicFrame != frame)
+        if (strategicBackdrop == null || strategicTerrain != game.Map || strategicRevision != game.Map.Revision ||
+            strategicFrame != frame || !ReferenceEquals(strategicPlaces, game.State.RegionalPlaces))
         {
             strategicBackdrop?.Dispose();
             strategicBackdrop = new Bitmap(size.Width, size.Height);
             strategicTerrain = game.Map;
+            strategicPlaces = game.State.RegionalPlaces;
             strategicRevision = game.Map.Revision;
             strategicFrame = frame;
             using var background = Graphics.FromImage(strategicBackdrop);
@@ -302,6 +305,14 @@ internal sealed partial class OriginalArt
             }
             else Draw(background, 829, chart.X + 66, chart.Y, 1);
             if (frame && game.Map.IsCustom) DrawStrategicFrame(background, size);
+            if (game.Map.IsCustom)
+            {
+                background.SetClip(chart);
+                foreach (var place in strategicPlaces)
+                    if (place.Port && place.TileSprite == 0) Draw(background, 864,
+                        chart.X + (int)(place.Position.X * chart.Width / game.Map.Width),
+                        chart.Y + (int)(place.Position.Y * chart.Height / game.Map.Height), 1);
+            }
         }
         Configure(g);
         g.DrawImageUnscaled(strategicBackdrop, 0, 0);
@@ -313,8 +324,6 @@ internal sealed partial class OriginalArt
         for (int i = 0; !game.Map.IsCustom && i < 3; i++)
             Marker(new((OriginalTables.HarbourX[new[] { 1, 4, 9 }[i]] - (i == 1 ? 2 : 0)) * 24,
                 (OriginalTables.HarbourY[new[] { 1, 5, 9 }[i]] + new[] { 3, 1, -2 }[i]) * 24), 864);
-        foreach (var place in game.State.RegionalPlaces)
-            if (place.Port && place.TileSprite == 0) Marker(place.Position, 864);
         Marker(game.Player.Position, 865);
         if (game.PrimaryGoal is WorldPoint goal) Marker(goal, 866);
         if (game.State.RadioTask is RadioTask task) Marker(task.Position, 867);

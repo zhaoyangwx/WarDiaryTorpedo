@@ -5,6 +5,7 @@ public sealed record RegionalHuntSettings(WorldPoint OriginalOrigin, int Northwe
 public sealed record RegionalPlace(string Name, WorldPoint Position, bool Port, int TileSprite = 0, bool OverlayOnly = false,
     int QuarterTurns = 0, bool MirrorX = false)
 {
+    public const int MaximumCount = 16000;
     public bool IsValid(LegacyMap map) =>
         !string.IsNullOrWhiteSpace(Name) && Name.Length <= 200 &&
         Position.X >= 0 && Position.Y >= 0 && Position.X < map.Width && Position.Y < map.Height &&

@@ -1,0 +1,42 @@
+Mission x: 15 vessels, 21 events, 4 routes
+tutorial_hard: 1 vessels, 29 events, 1 routes
+tutorial_easy: 1 vessels, 29 events, 1 routes
+Mission 2: 0 vessels, 8 events, 0 routes
+Mission 3: 5 vessels, 10 events, 1 routes
+Mission 5: 5 vessels, 14 events, 3 routes
+Mission 6: 7 vessels, 15 events, 1 routes
+Mission 4: 5 vessels, 13 events, 2 routes
+Mission 12: 3 vessels, 7 events, 1 routes
+Mission 8: 4 vessels, 12 events, 4 routes
+Mission 10: 0 vessels, 3 events, 0 routes
+Mission 11: 4 vessels, 3 events, 1 routes
+Mission 7: 4 vessels, 10 events, 1 routes
+Mission 14: 7 vessels, 13 events, 3 routes
+Mission 13: 5 vessels, 13 events, 1 routes
+Mission 15: 12 vessels, 9 events, 1 routes
+PASS: 原始文件一致；907 精灵；六语言；16 关卡；地图恢复。
+PASS: 4851 个海岸图块与 310464 个深度样本匹配原 Java 参考结果。
+PASS: 扩展底图、超出原图坐标读档、战区裁剪和原版底图隔离。
+PASS: 区域自由猎杀的原版坐标、原事件及航线、扩展港口和全图增援。
+PASS: 00 Mission x 任务链、存读档和结算
+PASS: 01 tutorial_hard 任务链、存读档和结算
+PASS: 02 tutorial_easy 任务链、存读档和结算
+PASS: 03 Mission 2 任务链、存读档和结算
+PASS: 04 Mission 3 任务链、存读档和结算
+PASS: 09 Mission 8 任务链、存读档和结算
+PASS: 10 Mission 10 任务链、存读档和结算
+PASS: 11 Mission 11 任务链、存读档和结算
+PASS: 12 Mission 7 任务链、存读档和结算
+PASS: 13 Mission 14 任务链、存读档和结算
+PASS: 14 Mission 13 任务链、存读档和结算
+PASS: 15 Mission 15 任务链、存读档和结算
+PASS: 04 失败条件与同关重开
+PASS: 06 失败条件与同关重开
+PASS: 08 失败条件与同关重开
+System.Exception: 05 Mission 5: 雷克斯号未收到第一段航行命令
+06 Mission 6: 事件 #37 未触发 (启用=True)
+07 Mission 4: 事件 #32 未触发 (启用=False)
+08 Mission 12: 事件 #26 未触发 (启用=True)
+任务 14 失败分支: 任务失败未触发
+   at CampaignChecks.Run(LegacyContent content, String root, String regionalFixture) in C:\Users\Administrator\Source\Repos\WarDiaryTorpedo\pc-port\tests\Torpedo.Checks\CampaignChecks.cs:line 180
+   at Program.<Main>$(String[] args) in C:\Users\Administrator\Source\Repos\WarDiaryTorpedo\pc-port\tests\Torpedo.Checks\Program.cs:line 64
