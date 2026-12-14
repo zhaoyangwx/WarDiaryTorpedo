@@ -98,7 +98,7 @@ internal sealed class MainForm : Form
         tubes = new(game, art) { ForeColor = Ink };
         instruments = new(game, art); notice = new(game, art) { Visible = false };
         savePath = customSavePath ?? Path.Combine(root, "pc-port", "user-data", "航行存档.json");
-        Text = "鱼雷战纪 · PC 0.6.2"; BackColor = Color.FromArgb(12, 25, 32); ForeColor = Ink;
+        Text = $"鱼雷战纪 · PC {Program.Version}"; BackColor = Color.FromArgb(12, 25, 32); ForeColor = Ink;
         AutoScaleMode = AutoScaleMode.None; KeyPreview = true; DoubleBuffered = true;
         StartPosition = FormStartPosition.CenterScreen;
         float dpi = DeviceDpi / 96f;
@@ -122,12 +122,14 @@ internal sealed class MainForm : Form
         boatBox.SelectedIndex = Math.Max(0, game.Boats.Profiles.FindIndex(p => p.Id == game.State.BoatId));
         boatBox.SelectedIndexChanged += (_, _) => { if (ready && boatBox.SelectedItem is BoatProfile profile && game.State.BoatId != profile.Id) { Send(CommandKind.SelectBoat, boatBox.SelectedIndex); RefreshBoatChoices(); } };
         timeBox.Items.AddRange(["时间 1×", "时间 2×", "时间 4×", "时间 8×"]); timeBox.SelectedIndex = 0;
-        zoomBox.Items.AddRange(Camera.ZoomLevels.Select(level => $"视野 {level:0.#}×").ToArray()); zoomBox.SelectedIndex = 2;
+        zoomBox.Items.Add("全图");
+        zoomBox.Items.AddRange(Camera.ScaleSteps.Select(level => $"{level:0.#####}×").ToArray());
+        zoomBox.SelectedIndex = 1 + Camera.ScaleSteps.TakeWhile(z => z < 2).Count();
         timeBox.SelectedIndexChanged += (_, _) => Send(CommandKind.TimeScale, 1 << timeBox.SelectedIndex);
-        zoomBox.SelectedIndexChanged += (_, _) =>
+        zoomBox.SelectionChangeCommitted += (_, _) =>
         {
-            if (ready && zoomBox.SelectedIndex >= 0 && Camera.ZoomLevels[zoomBox.SelectedIndex] != SeaCamera.Zoom)
-                SetSeaZoom(Camera.ZoomLevels[zoomBox.SelectedIndex]);
+            if (ready && zoomBox.SelectedIndex >= 0)
+                SetSeaZoom(zoomBox.SelectedIndex == 0 ? 0 : Camera.ScaleSteps[zoomBox.SelectedIndex - 1]);
         };
         AddToolbar(missionBox, 180); AddToolbar(modeBox, 108);
         AddToolbar(boatBox, 130);
@@ -183,7 +185,7 @@ internal sealed class MainForm : Form
         help.Text = "航行：2/8 或 W/S 调速；4/6 或 A/D 持续转向。\r\n深度：1/7 或 Q/E 上浮、下潜。\r\n攻击：5/空格发射；手动模式下 9 / 右键开关瞄准器，鼠标跟随瞄准、左键发射。\r\n非瞄准状态：原版操控左键指定航向；目标操控左键选择目的地，自动转向和调速，到达停车。键盘操舵可接管。\r\n中键拖动视野；滚轮缩放世界；Ctrl+滚轮缩放界面；Home 恢复跟随。\r\nP 暂停；F5 保存；F9 读取；F1 独立海图；Esc 返回场景或取消返航。\r\n任务横幅可切换暂停确认或三秒消失。返航可用按钮或 Enter 确认。\r\n数据编辑器可修改管数、速度、转向、耐久、鱼雷速度和射程并保存。\r\n禁止自动上浮：默认关闭，开启后在需要被迫上浮的位置停止。\r\n\r\n原版作弊序列：\r\n226666668：无敌\r\n344488833NN：任务成功及跳关\r\n23338：任务失败\r\n2288777744：地形破坏\r\n\r\n完整迁移差异见 outputs/原版功能核对.md。";
         void OnSeaChanged()
         {
-            int idx = Camera.ZoomLevels.TakeWhile(level => level < SeaCamera.Zoom).Count();
+            int idx = SeaCamera.IsFit ? 0 : 1 + Camera.ScaleSteps.TakeWhile(level => level < SeaCamera.Zoom).Count();
             if (zoomBox.SelectedIndex != idx) zoomBox.SelectedIndex = idx;
             mini.Invalidate();
         }

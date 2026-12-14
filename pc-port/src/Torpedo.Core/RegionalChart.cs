@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace Torpedo.Core;
 
 // Single-file custom chart. Terrain is the existing packed .dat payload.
-public sealed record RegionalChart(int Version, byte[] Terrain, RegionalPlace[] Places)
+public sealed record RegionalChart(int Version, byte[] Terrain, RegionalPlace[] Places, bool WrapX = false)
 {
     public const string Filter = "海图 (*.chart;*.dat;*.places.json)|*.chart;*.dat;*.places.json|单文件海图 (*.chart)|*.chart";
     private const int MaxBytes = 32 * 1024 * 1024;

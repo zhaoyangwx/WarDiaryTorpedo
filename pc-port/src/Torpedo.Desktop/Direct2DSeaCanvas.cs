@@ -7,11 +7,8 @@ using static Torpedo.Desktop.Direct2DNative;
 
 namespace Torpedo.Desktop;
 
-internal sealed class Direct2DSeaCanvas : Control
+internal sealed class Direct2DSeaCanvas : SeaCanvasBase
 {
-    public Camera Camera { get; } = new();
-    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-    public bool Follow { get; set; } = true;
     internal TubePanel? TubeOverlay;
     internal double InterfacePixelScale = 1;
     internal bool ShowCockpitOverlay;
@@ -59,6 +56,9 @@ internal sealed class Direct2DSeaCanvas : Control
     private Dictionary<(int, int), RegionalPlace> chunkDecorations = [];
     private float cachedTextFontSize;
     private bool d2dFailed;
+    internal event Action? DeviceUnavailable;
+    private Bitmap? editorLayer;
+    internal bool EditorFrameRendered { get; private set; }
     private readonly System.Diagnostics.Stopwatch fpsWatch = System.Diagnostics.Stopwatch.StartNew();
     private int fpsFrames;
     private double currentFps;
@@ -114,14 +114,14 @@ internal sealed class Direct2DSeaCanvas : Control
         Camera.Width = Width; Camera.Height = Height;
         if (Follow && !game.State.Paused && !game.NoticePaused) Camera.UpdateFollow(game, seconds * game.EffectiveTimeScale);
     }
-    public void CenterOn(WorldPoint point) { Camera.Center = point; Invalidate(); Changed?.Invoke(); }
+    public override void CenterOn(WorldPoint point) { Camera.Center = point; Invalidate(); Changed?.Invoke(); }
     public void SetWorldZoom(double zoom, Point? anchor = null)
     {
         Camera.Width = Width; Camera.Height = Height;
         double oldZoom = Camera.Zoom;
         var p = anchor ?? new Point(Width / 2, Height / 2);
-        Camera.SetZoom(zoom, new(p.X, p.Y));
-        if (Follow && zoom > oldZoom) Camera.UpdateFollow(game, 0, true);
+        Camera.SelectScale(game.Map, zoom, new(p.X, p.Y));
+        if (Follow && (Camera.IsFit || zoom > oldZoom)) Camera.UpdateFollow(game, 0, true);
         Invalidate(); Changed?.Invoke();
     }
 
@@ -185,6 +185,7 @@ internal sealed class Direct2DSeaCanvas : Control
         catch
         {
             d2dFailed = true;
+            if (DeviceUnavailable is Action fallback) BeginInvoke(fallback);
             DiscardDeviceResources();
             return false;
         }
@@ -238,7 +239,7 @@ internal sealed class Direct2DSeaCanvas : Control
         if (!EnsureDeviceResources()) return false;
         TubeOverlay?.LayoutOverlay(Width, InterfacePixelScale);
         Camera.Width = Width; Camera.Height = Height;
-        Camera.ClampToWorld(game.Map.Width, game.Map.Height);
+        Camera.Constrain(game.Map);
         frameCounter++;
 
         BeginDraw(renderTarget);
@@ -260,8 +261,27 @@ internal sealed class Direct2DSeaCanvas : Control
         RenderTubeOverlay();
         RenderOffscreenMarkers();
         RenderCockpitOverlay();
+        if (EditorPaint != null)
+        {
+            // Composite the same transparent editing handles over the native D2D scene.
+            if (editorLayer == null || editorLayer.Size != ClientSize)
+            {
+                editorLayer?.Dispose();
+                editorLayer = new Bitmap(Width, Height, PixelFormat.Format32bppPArgb);
+            }
+            using (var g = Graphics.FromImage(editorLayer))
+            {
+                g.Clear(Color.Transparent);
+                OriginalArt.Configure(g);
+                EditorPaint(g);
+            }
+            var layer = CreateBitmapFromGdi(renderTarget, editorLayer);
+            try { DrawBitmap(renderTarget, layer, new D2D1_RECT_F(0, 0, Width, Height)); }
+            finally { Release(ref layer); }
+        }
 
         int hr = EndDraw(renderTarget);
+        EditorFrameRendered = EditorPaint != null && hr >= 0;
         if (hr == D2DERR_RECREATE_TARGET)
         {
             DiscardDeviceResources();
@@ -310,7 +330,7 @@ internal sealed class Direct2DSeaCanvas : Control
                     overviewMapWidth = Math.Max(1, map.Columns - 1);
                     overviewMapHeight = Math.Max(1, map.Rows - 1);
                     var overviewPixels = new int[overviewMapWidth * overviewMapHeight];
-                    int[] overviewPalette = [unchecked((int)0xFF26536B), unchecked((int)0xFF2B5E78), unchecked((int)0xFF366C84), unchecked((int)0xFF537851)];
+                    var overviewPalette = art.ChartColors;
                     for (int oy = 0; oy < overviewMapHeight; oy++)
                         for (int ox = 0; ox < overviewMapWidth; ox++)
                             overviewPixels[oy * overviewMapWidth + ox] = overviewPalette[map.DepthAt((ox + .5) * map.Width / overviewMapWidth, (oy + .5) * map.Height / overviewMapHeight)];
@@ -363,7 +383,17 @@ internal sealed class Direct2DSeaCanvas : Control
             }
         }
 
-        var origin = Camera.WorldToScreen(default);
+        float inset = (float)Camera.HorizontalInset;
+        if (inset > 0) PushAxisAlignedClip(renderTarget, new D2D1_RECT_F(inset, 0, Width - inset, Height));
+        var origin = Camera.Project(default);
+        DrawMapStrip(map, origin);
+        if (Camera.ExtraStrip != 0)
+            DrawMapStrip(map, new(origin.X + Camera.ExtraStrip * map.Width * Camera.Zoom, origin.Y));
+        if (inset > 0) PopAxisAlignedClip(renderTarget);
+    }
+
+    private void DrawMapStrip(LegacyMap map, WorldPoint origin)
+    {
         double zoom = Camera.Zoom;
         if (!OriginalArt.UsesMapChunks(map))
         {
@@ -373,6 +403,13 @@ internal sealed class Direct2DSeaCanvas : Control
                     (float)(origin.X + art.Map.Width * zoom), (float)(origin.Y + art.Map.Height * zoom));
                 DrawBitmap(renderTarget, d2dFullMap, dest);
             }
+            return;
+        }
+
+        if (zoom < .5 && d2dOverviewMap != IntPtr.Zero)
+        {
+            DrawBitmap(renderTarget, d2dOverviewMap, new D2D1_RECT_F((float)origin.X, (float)origin.Y,
+                (float)(origin.X + map.Width * zoom), (float)(origin.Y + map.Height * .75 * zoom)));
             return;
         }
 
@@ -586,7 +623,7 @@ internal sealed class Direct2DSeaCanvas : Control
 
     private void RenderPlaceLabels()
     {
-        if (Camera.Zoom < 2 || game.State.RegionalPlaces.Length == 0) return;
+        if (Camera.Zoom < (EditorMode ? .5 : 2) || game.State.RegionalPlaces.Length == 0) return;
         if (!ReferenceEquals(labelSource, game.State.RegionalPlaces))
         {
             labelSource = game.State.RegionalPlaces;
@@ -598,7 +635,7 @@ internal sealed class Direct2DSeaCanvas : Control
         labelBounds.Clear();
         foreach (var place in labelPlaces)
         {
-            if (place.Position.X < topLeft.X || place.Position.X > bottomRight.X ||
+            if (!Camera.Wrapping && (place.Position.X < topLeft.X || place.Position.X > bottomRight.X) ||
                 place.Position.Y < topLeft.Y || place.Position.Y > bottomRight.Y) continue;
             var pt = Camera.WorldToScreen(place.Position);
             var sz = MeasureLabel(place.Name);
@@ -936,7 +973,18 @@ internal sealed class Direct2DSeaCanvas : Control
             overlayLabels.Add((text, new Rectangle(lx, ly, width, height), color));
         }
 
-        if (game.State.ShowEventBoundaries)
+        if (EditorMode && game.State.ShowEventBoundaries)
+        {
+            VisitEventBoundaries(game, (position, shape, width, height, color, label) =>
+            {
+                var at = Camera.WorldToScreen(position);
+                float rx = (float)((shape == 0 ? width : width / 2) * Camera.Zoom);
+                float ry = (float)((shape == 0 ? width : height / 2) * Camera.Zoom * .75);
+                if (DrawBoundary(at, rx, ry, shape == 0, color, DashStyle.Dash))
+                    AddLabel(label, at.X - rx, at.Y - ry, color);
+            });
+        }
+        else if (game.State.ShowEventBoundaries)
         {
             foreach (var item in game.State.Events)
             {
@@ -1021,7 +1069,7 @@ internal sealed class Direct2DSeaCanvas : Control
             var msgRect = new D2D1_RECT_F(textLeft, textTop, Math.Max(textLeft + 1, Width - px), textTop + Font.Height + px);
             FillRectangle(renderTarget, msgRect, Brush(bg));
             string status = state.Completed ? "任务完成" : state.Failed ? "任务失败" : state.Paused ? "已暂停" : "航行中";
-            string statusText = $"{status}   {Camera.Zoom:0.#}×   {(Follow ? "自动取景" : "自由观察")}   {game.EffectiveTimeScale:0}× 时间{(game.AutomaticFastForward ? "（自动快进）" : "")}   Direct2D   {currentFps:0} FPS";
+            string statusText = $"{status}   {Camera.ZoomLabel}   {(Follow ? "自动取景" : "自由观察")}   {game.EffectiveTimeScale:0}× 时间{(game.AutomaticFastForward ? "（自动快进）" : "")}   Direct2D   {currentFps:0} FPS";
             DrawText(renderTarget, statusText, textFormat, new D2D1_RECT_F(msgRect.Left + 4, msgRect.Top + 4, msgRect.Right, msgRect.Bottom), Brush(Color.FromArgb(238, 221, 181)));
 
             var tipRect = new D2D1_RECT_F(textLeft, textTop + px + Font.Height, Math.Max(textLeft + 1, Width - px), textTop + px * 2 + Font.Height * 2);
@@ -1076,7 +1124,7 @@ internal sealed class Direct2DSeaCanvas : Control
         {
             var vessel = game.State.Vessels[i];
             if (!vessel.Active || vessel.Health <= 0) continue;
-            double dx = vessel.Position.X - game.Player.Position.X, dy = vessel.Position.Y - game.Player.Position.Y;
+            double dx = game.Map.DeltaX(vessel.Position.X - game.Player.Position.X), dy = vessel.Position.Y - game.Player.Position.Y;
             if (dx * dx + dy * dy > range * range) continue;
             var point = Camera.WorldToScreen(vessel.Position);
             if (point.X >= -margin && point.X <= Width + margin && point.Y >= -margin && point.Y <= Height + margin &&
@@ -1109,7 +1157,7 @@ internal sealed class Direct2DSeaCanvas : Control
         DrawBitmap(renderTarget, d2dCockpitBitmap, new D2D1_RECT_F(cx, cy, cx + cw, cy + ch));
     }
 
-    private double MouseBearing(WorldPoint point) => Simulation.Normalize(Math.Atan2(point.Y - game.Player.Position.Y, point.X - game.Player.Position.X) * 180 / Math.PI);
+    private double MouseBearing(WorldPoint point) => Simulation.Normalize(Math.Atan2(point.Y - game.Player.Position.Y, game.Map.DeltaX(point.X - game.Player.Position.X)) * 180 / Math.PI);
     public void NavigateOrTurn(WorldPoint target)
     {
         if (game.State.Paused || game.NoticePaused) { CenterOn(target); return; }
@@ -1124,8 +1172,10 @@ internal sealed class Direct2DSeaCanvas : Control
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e); Focus();
+        if (EditorMode && e.Button != MouseButtons.Middle) { EditorDown?.Invoke(e); return; }
         if (e.Button == MouseButtons.Middle) { dragging = true; middleMoved = false; middleOrigin = last = e.Location; Capture = true; return; }
-        var target = Camera.ScreenToWorld(new(e.X, e.Y));
+        var target = Camera.MapPoint(new(e.X, e.Y));
+        if (target.X < 0 || target.X >= game.Map.Width || target.Y < 0 || target.Y >= game.Map.Height) return;
         if (e.Button == MouseButtons.Left)
         {
             if (game.State.Realistic && game.State.AttackMode)
@@ -1141,11 +1191,12 @@ internal sealed class Direct2DSeaCanvas : Control
     protected override void OnMouseMove(MouseEventArgs e)
     {
         base.OnMouseMove(e);
+        if (EditorMode && !dragging) { EditorMove?.Invoke(e); return; }
         if (!dragging)
         {
             if (game.State.Realistic && game.State.AttackMode)
             {
-                var point = Camera.ScreenToWorld(new(e.X, e.Y));
+                var point = Camera.MapPoint(new(e.X, e.Y));
                 game.Execute(new(CommandKind.Aim, MouseBearing(point)));
             }
             return;
@@ -1161,6 +1212,7 @@ internal sealed class Direct2DSeaCanvas : Control
     protected override void OnMouseUp(MouseEventArgs e)
     {
         base.OnMouseUp(e);
+        if (EditorMode && e.Button != MouseButtons.Middle) { EditorUp?.Invoke(e); return; }
         if (e.Button == MouseButtons.Middle && dragging)
         {
             bool recenter = !middleMoved; dragging = false; Capture = false;
@@ -1172,9 +1224,7 @@ internal sealed class Direct2DSeaCanvas : Control
     {
         base.OnMouseWheel(e);
         if ((ModifierKeys & Keys.Control) != 0) { ZoomInterface?.Invoke(e.Delta); return; }
-        var steps = Camera.ZoomLevels;
-        double next = e.Delta > 0 ? steps.FirstOrDefault(v => v > Camera.Zoom, steps[^1]) : steps.LastOrDefault(v => v < Camera.Zoom, steps[0]);
-        SetWorldZoom(next, e.Location);
+        SetWorldZoom(Camera.NextScale(game.Map, e.Delta > 0), e.Location);
     }
 
     protected override void Dispose(bool disposing)
@@ -1191,6 +1241,7 @@ internal sealed class Direct2DSeaCanvas : Control
             Release(ref d2dFactory);
             foreach (var img in gdiSprites.Values) img.Dispose();
             cockpitOverlayBitmap?.Dispose();
+            editorLayer?.Dispose();
         }
         base.Dispose(disposing);
     }

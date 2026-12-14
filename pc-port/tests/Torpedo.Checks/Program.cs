@@ -28,6 +28,49 @@ var worldCopy = new LegacyMap(worldMap.Crop(0, 0, worldMap.Columns, worldMap.Row
 var edgeCrop = new LegacyMap(worldMap.Crop(worldMap.Columns - 3, worldMap.Rows - 3, 3, 3), true);
 Assert(worldCopy.Columns == 2401 && worldCopy.Rows == 1201 && worldCopy.DepthAt(4799 * 12, 2399 * 12) == 3 &&
     edgeCrop.DepthAt(36, 36) == 3, "全球尺寸海图往返或旧格式裁剪错误");
+{
+    var globe = new LegacyMap(LegacyMap.CreateBlank(2401, 1201), true, true);
+    var lens = new Camera { Width = 1400, Height = 700 };
+    for (int i = 0; i < 12; i++) lens.SelectScale(globe, lens.NextScale(globe, false), default);
+    Assert(lens.IsFit && lens.Wrapping && Math.Abs(globe.Width * lens.Zoom - 1400) < .001, "全球全图水平适配");
+    lens.Height = 300;
+    lens.Constrain(globe);
+    Assert(Math.Abs(globe.Height * lens.Zoom * .75 - 300) < .001 && lens.ExtraStrip == 0, "全图随窗口高度调整");
+    lens.Center = new(-12, 9000);
+    lens.Constrain(globe);
+    Assert(lens.IsFit && lens.Center == new WorldPoint(globe.Width - 12, 9000) && lens.ExtraStrip == 1 &&
+        lens.MapPoint(new(700, 150)) == lens.Center, "全图平移和跨界");
+    lens.SelectScale(globe, 1, default);
+    lens.Center = new(4, 500);
+    lens.Constrain(globe);
+    var west = new WorldPoint(globe.Width - 10, 500);
+    Assert(lens.ExtraStrip == -1 && lens.WorldToScreen(west).X == 686 && lens.MapPoint(new(686, 150)) == west, "跨界鼠标与投影");
+    lens.Center = west;
+    lens.Constrain(globe);
+    Assert(lens.ExtraStrip == 1 && lens.WorldToScreen(new(4, 500)).X == 714, "东侧拼接");
+    globe.PaintDepth(4800, 20, 3);
+    Assert(globe.DepthAt(-1, 240) == 3 && globe.DepthAt(0, 240) == 3 && !worldMap.WrapX, "边界地形同步与普通地图隔离");
+    var voyage = new Simulation(content);
+    voyage.StartRegion(LegacyMap.CreateBlank(81, 61), "环航", true);
+    lens.SelectScale(voyage.Map, 0, default);
+    voyage.Player.Position = new(voyage.Map.Width - 1, 300);
+    lens.UpdateFollow(voyage, 0, true);
+    Assert(lens.Center == voyage.Player.Position && lens.IsFit, "全图跟随");
+    voyage.State.NavigationMode = NavigationMode.Target;
+    voyage.Player.Heading = 0;
+    voyage.Player.Speed = 5;
+    Assert(voyage.NavigateTo(new(100, 300)) && voyage.State.TargetHeading == 0, "跨界导航方向");
+    for (int i = 0; i < 10; i++) voyage.Step(.05);
+    Assert(voyage.Player.Position.X < 100, "向东越界后回到西侧");
+    string wrapSave = Path.GetTempFileName();
+    try
+    {
+        voyage.Save(wrapSave);
+        voyage.Load(wrapSave);
+        Assert(voyage.Map.WrapX, "存档保留东西循环");
+    }
+    finally { File.Delete(wrapSave); }
+}
 Assert(content.Missions.Count == 16, "关卡数量");
 foreach (var mission in content.Missions) Console.WriteLine($"{mission.File}: {mission.Ships.Length} vessels, {mission.Events.Length} events, {mission.Routes.Length} routes");
 Console.WriteLine($"PASS: 原始文件一致；{content.Sprites.Count} 精灵；六语言；{content.Missions.Count} 关卡；地图恢复。");

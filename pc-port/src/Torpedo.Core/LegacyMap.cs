@@ -12,7 +12,15 @@ public sealed partial class LegacyMap
     public bool IsCustom { get; }
     public int Width => (Columns - 1) * 24;
     public int Height => (Rows - 1) * 24;
-    public LegacyMap(byte[] bytes, bool isCustom = false)
+    public bool WrapX { get; }
+    public double NormalizeX(double x) => WrapX ? x - Width * Math.Floor(x / Width) : x;
+    public double BoundX(double x) => WrapX ? NormalizeX(x) : Math.Clamp(x, 0, Width - 1);
+    public double DeltaX(double delta) => WrapX ? Math.IEEERemainder(delta, Width) : delta;
+    public WorldPoint Nearest(WorldPoint from, WorldPoint to) =>
+        WrapX ? new(from.X + DeltaX(to.X - from.X), to.Y) : to;
+    public double Distance(WorldPoint from, WorldPoint to) => from.Distance(Nearest(from, to));
+
+    public LegacyMap(byte[] bytes, bool isCustom = false, bool wrapX = false)
     {
         var r = new BigEndianReader(bytes);
         Columns = r.Byte();
@@ -20,11 +28,13 @@ public sealed partial class LegacyMap
         if (wide) Columns = r.UInt16();
         Rows = r.UInt16();
         IsCustom = isCustom;
+        WrapX = isCustom && wrapX;
         if (isCustom && (Columns > MaxCustomColumns || Rows > MaxCustomRows))
             throw new InvalidDataException("自定义战区最多 2400 × 1200 格。");
         if (Columns < 2 || Rows < 2 || bytes.Length != (wide ? 5 : 3) + Columns * Rows)
             throw new InvalidDataException("Invalid original map.");
         cells = Enumerable.Range(0, Columns).Select(_ => r.Bytes(Rows)).ToArray();
+        if (WrapX) cells[^1] = cells[0]; // duplicate sampling column, not an extra playable tile
     }
     public byte[] Crop(int left, int top, int columns, int rows)
     {
@@ -49,6 +59,7 @@ public sealed partial class LegacyMap
     }
     public int DepthAt(double x, double y)
     {
+        x = NormalizeX(x);
         if (x < 0 || y < 0 || x >= Width || y >= Height) return 0;
         // Original lookup: each packed cell contains four 12-unit samples,
         // with 6/18-unit nearest-sample thresholds.
@@ -60,6 +71,7 @@ public sealed partial class LegacyMap
     public bool LandTile(int x, int y) => (cells[x][y] >> 6 & 3) == 3 && (cells[x+1][y] >> 6 & 3) == 3 && (cells[x][y+1] >> 6 & 3) == 3 && (cells[x+1][y+1] >> 6 & 3) == 3;
     public int BaseTile(int x, int y)
     {
+        if (WrapX && x == Columns - 1) x = 0;
         if (x < 0 || y < 0 || x >= Columns - 1 || y >= Rows - 1) return -1;
         int value = cells[x][y] >> 6 & 3;
         if (value < 3) return OriginalTables.TerrainSprites[value == 0 ? 51 : value == 1 ? 50 : 1];

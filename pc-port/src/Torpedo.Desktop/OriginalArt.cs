@@ -256,6 +256,22 @@ internal sealed partial class OriginalArt : IDisposable
         for (int y = edit.Row - 2; y <= edit.Row + 1; y++)
             for (int x = edit.Column - 2; x <= edit.Column + 1; x++) dirtyTiles.Add((x, y));
     }
+    private Bitmap? chartOverview;
+    private LegacyMap? chartMap;
+    private int chartRevision;
+
+    public void DrawChart(Graphics graphics, Camera camera, LegacyMap map, Size viewport)
+    {
+        var clip = camera.HorizontalInset;
+        var saved = clip > 0 ? graphics.Save() : null;
+        if (saved != null) graphics.IntersectClip(new RectangleF((float)clip, 0, (float)(viewport.Width - 2 * clip), viewport.Height));
+        var origin = camera.Project(default);
+        DrawMap(graphics, origin, camera.Zoom, viewport);
+        if (camera.ExtraStrip != 0)
+            DrawMap(graphics, new(origin.X + camera.ExtraStrip * map.Width * camera.Zoom, origin.Y), camera.Zoom, viewport);
+        if (saved != null) graphics.Restore(saved);
+    }
+
     public void DrawMap(Graphics graphics, WorldPoint origin, double zoom, Size viewport)
     {
         int x = (int)Math.Round(origin.X), y = (int)Math.Round(origin.Y);
@@ -263,7 +279,19 @@ internal sealed partial class OriginalArt : IDisposable
         graphics.CompositingMode = CompositingMode.SourceCopy;
         try
         {
-            if (renderedMap is LegacyMap map && UsesMapChunks(map)) DrawMapChunks(graphics, map, x, y, zoom, viewport);
+            if (renderedMap is LegacyMap large && UsesMapChunks(large) && zoom < .5)
+            {
+                if (chartOverview == null || chartMap != large || chartRevision != large.Revision)
+                {
+                    chartOverview?.Dispose();
+                    chartOverview = TerrainOverview(large, new(large.Columns - 1, large.Rows - 1), ChartColors);
+                    chartMap = large;
+                    chartRevision = large.Revision;
+                }
+                graphics.DrawImage(chartOverview, new RectangleF((float)origin.X, (float)origin.Y,
+                    (float)(large.Width * zoom), (float)(large.Height * .75 * zoom)));
+            }
+            else if (renderedMap is LegacyMap map && UsesMapChunks(map)) DrawMapChunks(graphics, map, x, y, zoom, viewport);
             else DrawMapBitmap(graphics, Map, x, y, zoom, viewport);
         }
         finally { graphics.CompositingMode = previousMode; }
@@ -383,6 +411,7 @@ internal sealed partial class OriginalArt : IDisposable
     }
     public void Dispose()
     {
+        chartOverview?.Dispose();
         if (renderedMap != null) renderedMap.Changed -= TerrainChanged;
         foreach (var entry in vesselImages.Values) entry.Image.Dispose();
         ClearMapChunks();

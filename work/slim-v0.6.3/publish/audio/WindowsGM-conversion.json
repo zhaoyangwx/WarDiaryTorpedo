@@ -1,0 +1,13 @@
+{
+  "source": "C:/Windows/System32/drivers/gm.dls",
+  "sourceSha256": "3229b09b9d7d9f3f4793b0d9b34fe6abc75cfa4a2503c0c90f43ff651ba7f2c0",
+  "outputSha256": "e02603de75da720b7663832e901a9bd32e86748f7eefd348f5b0f8e2c94adb87",
+  "converter": "spessasynth_core 4.4.13",
+  "dependencies": {
+    "fflate": "0.8.3",
+    "stb-vorbis": "0.0.8"
+  },
+  "presets": 235,
+  "samples": 495,
+  "note": "Converted locally from this Windows installation. Original sample ownership is unchanged."
+}

@@ -9,6 +9,7 @@ public sealed partial class LegacyMap
     // a.a(tileX,tileY,limit), using the original nine terrain samples.
     public bool HasLandSamples(int x, int y, int limit)
     {
+        if (WrapX) x = (x % (Columns - 1) + Columns - 1) % (Columns - 1);
         if (x < 0 || y < 0 || x >= Columns - 1 || y >= Rows - 1) return false;
         int count = 0;
         for (int yy = 0; yy < 3; yy++) for (int xx = 0; xx < 3; xx++)
@@ -34,6 +35,7 @@ public sealed partial class LegacyMap
     public TerrainEdit? PaintDepth(int sampleX, int sampleY, int depth)
     {
         if (depth is < 0 or > 3) throw new ArgumentOutOfRangeException(nameof(depth));
+        if (WrapX) sampleX = (int)NormalizeX(sampleX * 12d) / 12;
         if (sampleX < 0 || sampleY < 0 || sampleX > (Columns - 1) * 2 || sampleY > (Rows - 1) * 2) return null;
         int x = sampleX / 2, y = sampleY / 2;
         int shift = 6 - (sampleY % 2) * 4 - (sampleX % 2) * 2;
@@ -51,5 +53,7 @@ public sealed partial class LegacyMap
         if (cells[edit.Column][edit.Row] == edit.Value) return;
         cells[edit.Column][edit.Row] = edit.Value; Revision++;
         Changed?.Invoke(edit);
+        if (WrapX && (edit.Column == 0 || edit.Column == Columns - 1))
+            Changed?.Invoke(edit with { Column = Columns - 1 - edit.Column });
     }
 }

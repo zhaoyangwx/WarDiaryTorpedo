@@ -13,10 +13,11 @@ public sealed partial class Simulation
         foreach (var ship in State.Vessels.Skip(1).Where(v => v.Active && v.Health > 0))
         {
             double half = HullHalfLength(ship);
-            if (ship.Position.Distance(Player.Position) >= half + playerHalf) continue;
+            var local = Map.Nearest(Player.Position, ship.Position);
+            if (local.Distance(Player.Position) >= half + playerHalf) continue;
             var d = Direction(ship.Heading);
-            var c = new WorldPoint(ship.Position.X - d.X * half, ship.Position.Y - d.Y * half);
-            var e = new WorldPoint(ship.Position.X + d.X * half, ship.Position.Y + d.Y * half);
+            var c = new WorldPoint(local.X - d.X * half, local.Y - d.Y * half);
+            var e = new WorldPoint(local.X + d.X * half, local.Y + d.Y * half);
             double dx = b.X - a.X, dy = b.Y - a.Y, sx = e.X - c.X, sy = e.Y - c.Y;
             double divisor = dx * sy - dy * sx;
             if (Math.Abs(divisor) < 1e-10) continue;
@@ -33,29 +34,31 @@ public sealed partial class Simulation
         double half = HullHalfLength(vessel), beam = Content.Sprites[4].Height;
         // Reject distant hulls using the entire swept segment, so a fast
         // projectile still cannot tunnel through a ship between substeps.
+        var center = Map.Nearest(torpedo.Previous, vessel.Position);
+        var end = Map.Nearest(torpedo.Previous, torpedo.Position);
         double extent = half + beam + 1;
-        if (Math.Max(torpedo.Previous.X, torpedo.Position.X) < vessel.Position.X - extent ||
-            Math.Min(torpedo.Previous.X, torpedo.Position.X) > vessel.Position.X + extent ||
-            Math.Max(torpedo.Previous.Y, torpedo.Position.Y) < vessel.Position.Y - extent ||
-            Math.Min(torpedo.Previous.Y, torpedo.Position.Y) > vessel.Position.Y + extent) return false;
+        if (Math.Max(torpedo.Previous.X, end.X) < center.X - extent ||
+            Math.Min(torpedo.Previous.X, end.X) > center.X + extent ||
+            Math.Max(torpedo.Previous.Y, end.Y) < center.Y - extent ||
+            Math.Min(torpedo.Previous.Y, end.Y) > center.Y + extent) return false;
         var axis = Direction(vessel.Heading);
         var normal = Direction(vessel.Heading + 90);
         Span<WorldPoint> corners = stackalloc WorldPoint[4];
         for (int i = 0; i < 4; i++)
         {
             int along = i is 0 or 3 ? -1 : 1, across = i < 2 ? 1 : -1;
-            corners[i] = new(vessel.Position.X + along * (int)(axis.X * half) + across * normal.X * beam,
-                vessel.Position.Y + along * (int)(axis.Y * half) + across * normal.Y * beam);
+            corners[i] = new(center.X + along * (int)(axis.X * half) + across * normal.X * beam,
+                center.Y + along * (int)(axis.Y * half) + across * normal.Y * beam);
         }
-        if (HullContains(corners, torpedo.Previous) || HullContains(corners, torpedo.Position)) return true;
+        if (HullContains(corners, torpedo.Previous) || HullContains(corners, end)) return true;
         for (int i = 0; i < 4; i++)
         {
             var a = corners[i]; var b = corners[(i + 1) % 4];
-            double c = Cross(a, b, torpedo.Previous), d = Cross(a, b, torpedo.Position);
-            double e = Cross(torpedo.Previous, torpedo.Position, a), f = Cross(torpedo.Previous, torpedo.Position, b);
-            if (c * d <= 0 && e * f <= 0 && Math.Max(a.X, b.X) >= Math.Min(torpedo.Previous.X, torpedo.Position.X) &&
-                Math.Min(a.X, b.X) <= Math.Max(torpedo.Previous.X, torpedo.Position.X) && Math.Max(a.Y, b.Y) >= Math.Min(torpedo.Previous.Y, torpedo.Position.Y) &&
-                Math.Min(a.Y, b.Y) <= Math.Max(torpedo.Previous.Y, torpedo.Position.Y)) return true;
+            double c = Cross(a, b, torpedo.Previous), d = Cross(a, b, end);
+            double e = Cross(torpedo.Previous, end, a), f = Cross(torpedo.Previous, end, b);
+            if (c * d <= 0 && e * f <= 0 && Math.Max(a.X, b.X) >= Math.Min(torpedo.Previous.X, end.X) &&
+                Math.Min(a.X, b.X) <= Math.Max(torpedo.Previous.X, end.X) && Math.Max(a.Y, b.Y) >= Math.Min(torpedo.Previous.Y, end.Y) &&
+                Math.Min(a.Y, b.Y) <= Math.Max(torpedo.Previous.Y, end.Y)) return true;
         }
         return false;
     }

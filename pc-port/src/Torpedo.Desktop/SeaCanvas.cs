@@ -2,11 +2,8 @@ using Torpedo.Core;
 
 namespace Torpedo.Desktop;
 
-internal sealed partial class SeaCanvas : Control
+internal sealed partial class SeaCanvas : SeaCanvasBase
 {
-    public Camera Camera { get; } = new();
-    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-    public bool Follow { get; set; } = true;
     private readonly Simulation game;
     private readonly OriginalArt art;
     private bool dragging;
@@ -48,9 +45,6 @@ internal sealed partial class SeaCanvas : Control
     private Bitmap? cockpitOverlayBitmap;
     public event Action? Changed;
     public Action<int>? ZoomInterface;
-    internal bool EditorMode;
-    internal Action<Graphics>? EditorPaint;
-    internal Action<MouseEventArgs>? EditorDown, EditorMove, EditorUp;
     public SeaCanvas(Simulation game, OriginalArt art)
     {
         this.game = game; this.art = art;
@@ -98,14 +92,14 @@ internal sealed partial class SeaCanvas : Control
         }
         g.DrawImageUnscaled(cached, bounds.Location);
     }
-    public void CenterOn(WorldPoint point) { Camera.Center = point; Invalidate(); Changed?.Invoke(); }
+    public override void CenterOn(WorldPoint point) { Camera.Center = point; Invalidate(); Changed?.Invoke(); }
     public void SetWorldZoom(double zoom, Point? anchor = null)
     {
         Camera.Width = Width; Camera.Height = Height;
         double oldZoom = Camera.Zoom;
         var p = anchor ?? new Point(Width / 2, Height / 2);
-        Camera.SetZoom(zoom, new(p.X, p.Y));
-        if (Follow && zoom > oldZoom) Camera.UpdateFollow(game, 0, true);
+        Camera.SelectScale(game.Map, zoom, new(p.X, p.Y));
+        if (Follow && (Camera.IsFit || zoom > oldZoom)) Camera.UpdateFollow(game, 0, true);
         Invalidate(); Changed?.Invoke();
     }
     protected override void OnPaint(PaintEventArgs e)
@@ -113,10 +107,10 @@ internal sealed partial class SeaCanvas : Control
         base.OnPaint(e); var g = e.Graphics; OriginalArt.Configure(g);
         TubeOverlay?.LayoutOverlay(Width, InterfacePixelScale);
         Camera.Width = Width; Camera.Height = Height;
-        Camera.ClampToWorld(game.Map.Width, game.Map.Height);
+        Camera.Constrain(game.Map);
         art.EnsureMap(game.Map, game.State.RegionalPlaces);
-        art.DrawMap(g, Camera.WorldToScreen(default), Camera.Zoom, ClientSize);
-        if ((EditorMode || Camera.Zoom >= 2) && game.State.RegionalPlaces.Length != 0)
+        art.DrawChart(g, Camera, game.Map, ClientSize);
+        if ((EditorMode && Camera.Zoom >= .5 || Camera.Zoom >= 2) && game.State.RegionalPlaces.Length != 0)
         {
             if (!ReferenceEquals(labelSource, game.State.RegionalPlaces))
             {
@@ -141,7 +135,7 @@ internal sealed partial class SeaCanvas : Control
             labelBounds.Clear();
             foreach (var place in labelPlaces)
             {
-                if (place.Position.X < minWX || place.Position.X > maxWX ||
+                if (!Camera.Wrapping && (place.Position.X < minWX || place.Position.X > maxWX) ||
                     place.Position.Y < minWY || place.Position.Y > maxWY) continue;
                 var point = Camera.WorldToScreen(place.Position);
                 if (!labelSizes.TryGetValue(place.Name, out var size))
@@ -264,7 +258,7 @@ internal sealed partial class SeaCanvas : Control
             int textTop = wideTubes ? TubeOverlay!.Bottom + px : px;
             var message = new Rectangle(textLeft, textTop, Math.Max(1, Width - textLeft - px), Font.Height + px);
             string status = state.Completed ? "任务完成" : state.Failed ? "任务失败" : state.Paused ? "已暂停" : "航行中";
-            string statusText = $"{status}   {Camera.Zoom:0.#}×   {(Follow ? "自动取景" : "自由观察")}   {game.EffectiveTimeScale:0}× 时间{(game.AutomaticFastForward ? "（自动快进）" : "")}   GDI+   {currentFps:0} FPS";
+            string statusText = $"{status}   {Camera.ZoomLabel}   {(Follow ? "自动取景" : "自由观察")}   {game.EffectiveTimeScale:0}× 时间{(game.AutomaticFastForward ? "（自动快进）" : "")}   GDI+   {currentFps:0} FPS";
             DrawHudBanner(g, ref hudStatusBitmap, ref hudStatusText, ref hudStatusSize, statusText, message, Font,
                 Color.FromArgb(238, 221, 181), hudBgBrush, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
             var tip = new Rectangle(textLeft, textTop + px + Font.Height, Math.Max(1, Width - textLeft - px), Font.Height + px);
@@ -343,7 +337,7 @@ internal sealed partial class SeaCanvas : Control
         foreach (var vessel in game.State.Vessels)
         {
             if (vessel.Id == 0 || !vessel.Active || vessel.Health <= 0) continue;
-            double dx = vessel.Position.X - game.Player.Position.X, dy = vessel.Position.Y - game.Player.Position.Y;
+            double dx = game.Map.DeltaX(vessel.Position.X - game.Player.Position.X), dy = vessel.Position.Y - game.Player.Position.Y;
             if (dx * dx + dy * dy > range * range) continue;
             var point = Camera.WorldToScreen(vessel.Position);
             if (point.X >= -margin && point.X <= Width + margin && point.Y >= -margin && point.Y <= Height + margin &&
@@ -360,7 +354,8 @@ internal sealed partial class SeaCanvas : Control
         base.OnMouseDown(e); Focus();
         if (EditorMode && e.Button != MouseButtons.Middle) { EditorDown?.Invoke(e); return; }
         if (e.Button == MouseButtons.Middle) { dragging = true; middleMoved = false; middleOrigin = last = e.Location; Capture = true; return; }
-        var target = Camera.ScreenToWorld(new(e.X, e.Y));
+        var target = Camera.MapPoint(new(e.X, e.Y));
+        if (target.X < 0 || target.X >= game.Map.Width || target.Y < 0 || target.Y >= game.Map.Height) return;
         if (e.Button == MouseButtons.Left)
         {
             if (game.State.Realistic && game.State.AttackMode)
@@ -373,7 +368,7 @@ internal sealed partial class SeaCanvas : Control
         if (e.Button == MouseButtons.Right && game.State.Realistic) game.Execute(new(CommandKind.AttackMode));
         Invalidate(); Changed?.Invoke();
     }
-    private double MouseBearing(WorldPoint point) => Simulation.Normalize(Math.Atan2(point.Y - game.Player.Position.Y, point.X - game.Player.Position.X) * 180 / Math.PI);
+    private double MouseBearing(WorldPoint point) => Simulation.Normalize(Math.Atan2(point.Y - game.Player.Position.Y, game.Map.DeltaX(point.X - game.Player.Position.X)) * 180 / Math.PI);
     public void NavigateOrTurn(WorldPoint target)
     {
         if (game.State.Paused || game.NoticePaused) { CenterOn(target); return; }
@@ -393,7 +388,7 @@ internal sealed partial class SeaCanvas : Control
         {
             if (game.State.Realistic && game.State.AttackMode)
             {
-                var point = Camera.ScreenToWorld(new(e.X, e.Y));
+                var point = Camera.MapPoint(new(e.X, e.Y));
                 game.Execute(new(CommandKind.Aim, MouseBearing(point)));
                 // Mouse events can arrive at 1000 Hz. The frame timer paints
                 // the latest angle; do not refresh every native UI control
@@ -481,9 +476,7 @@ internal sealed partial class SeaCanvas : Control
     {
         base.OnMouseWheel(e);
         if ((ModifierKeys & Keys.Control) != 0) { ZoomInterface?.Invoke(e.Delta); return; }
-        var steps = Camera.ZoomLevels;
-        double next = e.Delta > 0 ? steps.FirstOrDefault(v => v > Camera.Zoom, steps[^1]) : steps.LastOrDefault(v => v < Camera.Zoom, steps[0]);
-        SetWorldZoom(next, e.Location);
+        SetWorldZoom(Camera.NextScale(game.Map, e.Delta > 0), e.Location);
     }
     protected override void Dispose(bool disposing)
     {

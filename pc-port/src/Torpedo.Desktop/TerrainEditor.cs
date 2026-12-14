@@ -5,10 +5,12 @@ namespace Torpedo.Desktop;
 
 internal sealed partial class TerrainEditor : Form
 {
+    private readonly CheckBox wrap = new() { Text = "东西循环", AutoSize = true, Margin = new(4, 15, 0, 0) };
     private readonly string root;
     private readonly string charts;
     private bool editPlaces;
     private readonly OriginalArt art;
+    private readonly EditorNavigation navigation;
     private readonly Camera camera = new();
     private readonly MapView view = new() { Dock = DockStyle.Fill };
     private readonly Label status = new() { Dock = DockStyle.Bottom, Height = 32 };
@@ -19,7 +21,7 @@ internal sealed partial class TerrainEditor : Form
     private readonly NumericUpDown brush = new() { Minimum = 1, Maximum = 9, Value = 1, Width = 52 };
     private readonly ListBox placesList = new() { BackColor = Color.FromArgb(22, 43, 50), ForeColor = Color.Wheat, IntegralHeight = false };
     private readonly List<Revision> undo = [], redo = [];
-    private sealed record Revision(byte[] Terrain, RegionalPlace[] Places);
+    private sealed record Revision(byte[] Terrain, RegionalPlace[] Places, bool WrapX);
     private LegacyMap map;
     private RegionalPlace[] places = [];
     private Revision baseline;
@@ -77,6 +79,16 @@ internal sealed partial class TerrainEditor : Form
         settings.Controls.Add(grid);
         terrain.Controls.Add(icons);
         terrain.Controls.Add(settings);
+
+        settings.Controls.Add(wrap);
+        wrap.CheckedChanged += (_, _) =>
+        {
+            if (wrap.Checked == map.WrapX) return;
+            var before = Snapshot();
+            map = new(before.Terrain, true, wrap.Checked);
+            Record(before);
+            view.Invalidate();
+        };
         tools.Controls.Add(terrain);
         grid.CheckedChanged += (_, _) => view.Invalidate();
         brush.ValueChanged += (_, _) => view.Invalidate();
@@ -108,8 +120,8 @@ internal sealed partial class TerrainEditor : Form
             EndPointer();
         };
         view.MouseCaptureChanged += (_, _) => { if (!view.Capture) { draggedDock = null; EndPointer(); } };
-        view.MouseWheel += (_, e) => ZoomView(e.Delta > 0, e.X, e.Y);
-        BindNavigationKeys();
+        navigation = new(this, () => (view, camera, map));
+        view.MouseWheel += (_, e) => navigation.ZoomView(e.Delta > 0, e.X, e.Y);
         KeyDown += (_, e) =>
         {
             if (e.KeyCode == Keys.Escape)
@@ -134,7 +146,7 @@ internal sealed partial class TerrainEditor : Form
         if (keyData == (Keys.Control | Keys.Z)) { Restore(undo, redo); return true; }
         if (keyData == (Keys.Control | Keys.Y) || keyData == (Keys.Control | Keys.Shift | Keys.Z))
         { Restore(redo, undo); return true; }
-        if (NavigationKey(keyData, Environment.TickCount64)) return true;
+        if (navigation.NavigationKey(keyData, Environment.TickCount64)) return true;
         return base.ProcessCmdKey(ref msg, keyData);
     }
 
@@ -147,8 +159,8 @@ internal sealed partial class TerrainEditor : Form
         view.Invalidate();
     }
 
-    private Revision Snapshot() => new(map.Crop(0, 0, map.Columns, map.Rows), places);
-    private bool Matches(Revision previous) => places.SequenceEqual(previous.Places) &&
+    private Revision Snapshot() => new(map.Crop(0, 0, map.Columns, map.Rows), places, map.WrapX);
+    private bool Matches(Revision previous) => map.WrapX == previous.WrapX && places.SequenceEqual(previous.Places) &&
         Snapshot().Terrain.AsSpan().SequenceEqual(previous.Terrain);
     private bool Discard() => Matches(baseline) || MessageBox.Show(this, "放弃尚未保存的修改？", Text,
         MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
@@ -167,7 +179,7 @@ internal sealed partial class TerrainEditor : Form
         var state = from[^1]; from.RemoveAt(from.Count - 1);
         CancelDockMove();
         placeTool = null; view.Cursor = Cursors.Default;
-        map = new(state.Terrain, true);
+        map = new(state.Terrain, true, state.WrapX);
         if (places != state.Places)
         {
             places = state.Places;
@@ -192,6 +204,7 @@ internal sealed partial class TerrainEditor : Form
     }
     private void UpdateStatus()
     {
+        wrap.Checked = map.WrapX;
         string name = "地图编辑器";
         Text = name + (file == null ? "" : " · " + Path.GetFileName(file)) + (Matches(baseline) ? "" : " *");
         status.Text = editPlaces ? $"港口和城市 · 中键平移，滚轮缩放 · 共 {places.Count(p => p.TileSprite == 0)} 个地点" :
@@ -202,11 +215,11 @@ internal sealed partial class TerrainEditor : Form
         graphics.Clear(Color.FromArgb(10, 26, 34));
         OriginalArt.Configure(graphics);
         camera.Width = view.Width; camera.Height = view.Height;
-        camera.ClampToWorld(map.Width, map.Height);
+        camera.Constrain(map);
         navigator.Invalidate();
         art.EnsureMap(map, places);
-        art.DrawMap(graphics, camera.WorldToScreen(default), camera.Zoom, view.ClientSize);
-        if (grid.Checked) DrawGrid(graphics);
+        art.DrawChart(graphics, camera, map, view.ClientSize);
+        if (grid.Checked && camera.Zoom >= .25) DrawGrid(graphics);
         if (editPlaces) PaintPlaces(graphics);
         else
         {
@@ -214,7 +227,7 @@ internal sealed partial class TerrainEditor : Form
             DrawBrushOutline(graphics);
         }
     }
-    private WorldPoint World(Point point) => camera.ScreenToWorld(new(point.X, point.Y));
+    private WorldPoint World(Point point) => camera.MapPoint(new(point.X, point.Y));
     private bool Inside(WorldPoint point) => point.X >= 0 && point.Y >= 0 && point.X < map.Width && point.Y < map.Height;
     private void PointerDown(object? sender, MouseEventArgs e)
     {
@@ -251,6 +264,7 @@ internal sealed partial class TerrainEditor : Form
     {
         var sample = DepthSample(point);
         Point start = lastSample ?? sample;
+        if (map.WrapX) start.X = sample.X + (int)(map.DeltaX((start.X - sample.X) * 12d) / 12);
         int steps = Math.Max(1, Math.Max(Math.Abs(start.X - sample.X), Math.Abs(start.Y - sample.Y)));
         var brushBounds = BrushSamples(sample);
         for (int step = 0; step <= steps; step++)
@@ -289,7 +303,7 @@ internal sealed partial class TerrainEditor : Form
         }
         if (!Discard()) return;
         var chart = RegionalChart.Load(dialog.FileName);
-        map = new(chart.Terrain, true);
+        map = new(chart.Terrain, true, chart.WrapX);
         places = chart.Places;
         ResetHistory(dialog.FileName);
     }
@@ -325,7 +339,7 @@ internal sealed partial class TerrainEditor : Form
             if (path.StartsWith(Path.GetFullPath(source) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
                 throw new ArgumentException("请把修改另存到自定义海图目录。");
         var state = Snapshot();
-        new RegionalChart(1, state.Terrain, state.Places).Save(path);
+        new RegionalChart(1, state.Terrain, state.Places, state.WrapX).Save(path);
         baseline = state; file = path; UpdateStatus();
     }
     protected override void Dispose(bool disposing)
@@ -333,7 +347,7 @@ internal sealed partial class TerrainEditor : Form
         base.Dispose(disposing);
         if (disposing)
         {
-            panTimer.Dispose();
+            navigation.Dispose();
             overview?.Dispose();
             terrainHints.Dispose();
             art.Dispose();

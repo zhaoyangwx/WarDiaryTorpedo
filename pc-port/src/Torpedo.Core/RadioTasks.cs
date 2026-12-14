@@ -49,7 +49,7 @@ public sealed partial class Simulation
             bool identifyFriendlyWreck = task.Kind >= 18 && ship is { Friendly: true, Health: <= 0 };
             bool recovery = task.ShipId < 0 && task.MineIds.Count == 0;
             double radius = recovery ? 10 : task.Kind >= 18 ? 88 : 30;
-            bool reached = task.MineIds.Count == 0 && task.Kind != 14 && task.Position.Distance(Player.Position) < radius &&
+            bool reached = task.MineIds.Count == 0 && task.Kind != 14 && Map.Distance(task.Position, Player.Position) < radius &&
                 (task.ShipId < 0 || ship is { Active: true, Health: > 0 } || identifyFriendlyWreck);
             // a.A(): only physical recovery has a state-5 (surfaced) gate.
             // Repair (kinds 11..13) is a radius-30 ship interaction without it.
@@ -83,7 +83,7 @@ public sealed partial class Simulation
         // a.C(): recycle a generated formation once its nearest surviving
         // member is farther than 624 and none remains in the reference view.
         // Scripted mission fleets are protected by the native briefing list.
-        if (formation.Length > 0 && formation.All(v => v.Dynamic && !InOriginalSceneRange(v.Position) && v.Position.Distance(Player.Position) > 624))
+        if (formation.Length > 0 && formation.All(v => v.Dynamic && !InOriginalSceneRange(v.Position) && Map.Distance(v.Position, Player.Position) > 624))
         {
             foreach (var member in formation) member.WaveReleased = true;
             State.ReinforcementClock = State.MissionIndex == 0 ? 5 : 10;

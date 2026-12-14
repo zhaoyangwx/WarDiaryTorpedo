@@ -11,7 +11,9 @@ internal sealed partial class MissionEditor : Form
     private readonly string root, directory;
     private readonly Simulation scene;
     private readonly OriginalArt art;
-    private readonly SeaCanvas sea;
+    private SeaCanvasBase sea;
+    private readonly EditorNavigation navigation;
+    private readonly ComboBox templates = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 300, Margin = new Padding(6, 16, 6, 6) };
     private readonly TreeView objects = new() { Dock = DockStyle.Fill, HideSelection = false };
     private readonly PropertyGrid properties = new() { Dock = DockStyle.Fill, HelpVisible = true, PropertySort = PropertySort.Categorized };
     private readonly Label status = new() { Dock = DockStyle.Bottom, Height = 48 };
@@ -24,11 +26,17 @@ internal sealed partial class MissionEditor : Form
     private readonly List<Revision> undo = [], redo = [];
     private string checkpoint = "", savedCheckpoint = "";
     private string[] checkpointSelection = [];
-    public MissionEditor(LegacyContent content, string root)
+    public MissionEditor(LegacyContent content, string root, RenderEngine engine)
     {
         this.content = content; this.root = root; directory = Path.Combine(root, "pc-port", "user-data", "关卡");
         Directory.CreateDirectory(directory);
-        scene = new(content); art = new(content); sea = new(scene, art) { Dock = DockStyle.Fill, EditorMode = true, Follow = false };
+        scene = new(content); art = new(content);
+        sea = engine == RenderEngine.Direct2D ? new Direct2DSeaCanvas(scene, art) : new SeaCanvas(scene, art);
+        if (sea is Direct2DSeaCanvas gpu) gpu.DeviceUnavailable += UseCompatibleRenderer;
+        navigation = new(this, () => (sea, sea.Camera, scene.Map));
+        properties.Enter += (_, _) => navigation.StopPan();
+        templates.DropDown += (_, _) => navigation.StopPan();
+        ConfigureEditorCanvas();
         Icon = GameIcon.Value; Text = "关卡编辑器 · 自定义初始场景";
         AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Microsoft YaHei UI", 11);
@@ -36,7 +44,6 @@ internal sealed partial class MissionEditor : Form
         BackColor = Color.FromArgb(17, 33, 39); ForeColor = Color.Wheat;
         var tools = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
             WrapContents = true, Padding = new Padding(6) };
-        var templates = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 300, Margin = new Padding(6, 16, 6, 6) };
         templates.Items.AddRange(MissionChoice.Ordered(content)); templates.SelectedIndex = 0; tools.Controls.Add(templates);
         void Button(string title, Action action)
         {
@@ -65,6 +72,7 @@ internal sealed partial class MissionEditor : Form
             int sidebar = (int)Math.Round(430 * DeviceDpi / 96f);
             body.SplitterDistance = Math.Max(1, body.Width - Math.Min(sidebar, body.Width / 2));
             side.SplitterDistance = Math.Max(1, side.Height / 3);
+            sea.Focus();
             status.Height = Math.Max(status.Height, Font.Height * 3);
         };
         objects.AfterSelect += (_, e) =>
@@ -78,8 +86,6 @@ internal sealed partial class MissionEditor : Form
             SelectObject(e.Node?.Tag, !add, add);
         };
         properties.PropertyValueChanged += (_, _) => { Commit(); Rebuild(); sea.Invalidate(); };
-        sea.EditorPaint = DrawHandles; sea.EditorDown = MouseDownOnMap; sea.EditorMove = MouseMoveOnMap;
-        sea.EditorUp = _ => { bool changed = moving || resizing; moving = resizing = false; sea.Capture = false; if (changed) { Commit(); Rebuild(); } properties.Refresh(); };
         KeyDown += (_, e) =>
         {
             if (properties.ContainsFocus) return;
@@ -95,6 +101,48 @@ internal sealed partial class MissionEditor : Form
         FormClosing += (_, e) => { if (!Discard()) e.Cancel = true; };
         NewScene(0);
     }
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (!properties.ContainsFocus && !templates.ContainsFocus &&
+            navigation.NavigationKey(keyData, Environment.TickCount64)) return true;
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    private void ConfigureEditorCanvas()
+    {
+        sea.Dock = DockStyle.Fill;
+        sea.EditorMode = true;
+        sea.Follow = false;
+        sea.EditorPaint = DrawHandles;
+        sea.EditorDown = MouseDownOnMap;
+        sea.EditorMove = MouseMoveOnMap;
+        sea.EditorUp = _ =>
+        {
+            bool changed = moving || resizing;
+            moving = resizing = false;
+            sea.Capture = false;
+            if (changed) { Commit(); Rebuild(); }
+            properties.Refresh();
+        };
+    }
+
+    private void UseCompatibleRenderer()
+    {
+        if (IsDisposed || Disposing || sea.Parent is not Control host) return;
+        var center = sea.Camera.Center;
+        var scale = sea.Camera.IsFit ? 0 : sea.Camera.Zoom;
+        sea.Dispose();
+        sea = new SeaCanvas(scene, art);
+        ConfigureEditorCanvas();
+        host.Controls.Add(sea);
+        sea.Camera.Width = sea.Width;
+        sea.Camera.Height = sea.Height;
+        sea.Camera.SelectScale(scene.Map, scale, default);
+        sea.CenterOn(center);
+        Rebuild();
+        status.Text = "Direct2D 初始化失败，已切换到 GDI+。";
+    }
+
     private void Safe(Action action)
     {
         try { action(); }
@@ -126,9 +174,9 @@ internal sealed partial class MissionEditor : Form
                     node.Nodes.Add(new TreeNode($"航点 {point} ({source.Value[route][point].X:0.#},{source.Value[route][point].Y:0.#})") { Tag = new RoutePoint(source.Key, route, point) });
             }
         ships.Expand(); events.Expand(); objects.EndUpdate();
-        status.Text = "左键选择／拖动，Ctrl+左键多选，Ctrl+C / Ctrl+V 按鼠标位置复制／粘贴。\n中键平移，滚轮缩放，F2 探测圈，F3 事件区；白色方块调整单个事件区域。";
+        status.Text = "左键选择／拖动，Ctrl+左键多选，Ctrl+C / Ctrl+V 按鼠标位置复制／粘贴。\n中键／WASD／方向键平移，滚轮或 +/- 缩放，F2 探测圈，F3 事件区；白色方块调整单个事件区域。";
         HighlightSelection();
-        Text = "关卡编辑器 · " + scene.State.CustomMissionName + (dirty ? " *" : "");
+        Text = "关卡编辑器 · " + (sea is Direct2DSeaCanvas ? "Direct2D" : "GDI+") + " · " + scene.State.CustomMissionName + (dirty ? " *" : "");
     }
     private WorldPoint Position(object item) => item switch
     {
@@ -186,13 +234,13 @@ internal sealed partial class MissionEditor : Form
         // large overlapping region interiors swallow ship/waypoint handles.
         hit ??= scene.State.Events.Where(ev => ev.Id >= 2).OrderBy(ev => ev.Definition.Width * (long)ev.Definition.Height).FirstOrDefault(ev =>
         {
-            var d = ev.Definition; var w = sea.Camera.ScreenToWorld(new(e.X, e.Y));
-            double dx = Math.Abs(w.X - d.Position.X), dy = Math.Abs(w.Y - d.Position.Y), tolerance = 8 / sea.Camera.Zoom;
-            return d.Shape == 0 ? Math.Abs(d.Position.Distance(w) - d.Width) < tolerance : d.Shape == 1 &&
+            var d = ev.Definition; var w = sea.Camera.MapPoint(new(e.X, e.Y));
+            double dx = Math.Abs(scene.Map.DeltaX(w.X - d.Position.X)), dy = Math.Abs(w.Y - d.Position.Y), tolerance = 8 / sea.Camera.Zoom;
+            return d.Shape == 0 ? Math.Abs(scene.Map.Distance(d.Position, w) - d.Width) < tolerance : d.Shape == 1 &&
                 (Math.Abs(dx - d.Width / 2d) < tolerance && dy <= d.Height / 2d + tolerance || Math.Abs(dy - d.Height / 2d) < tolerance && dx <= d.Width / 2d + tolerance);
         });
         if (toggle || hit == null) { SelectObject(hit, false, toggle); return; }
-        SelectObject(hit, false); var mouse = sea.Camera.ScreenToWorld(new(e.X, e.Y)); var position = Position(hit);
+        SelectObject(hit, false); var mouse = sea.Camera.MapPoint(new(e.X, e.Y)); var position = Position(hit);
         offset = new(position.X - mouse.X, position.Y - mouse.Y); moving = true; sea.Capture = true;
     }
     private void MouseMoveOnMap(MouseEventArgs e)
@@ -200,16 +248,16 @@ internal sealed partial class MissionEditor : Form
         if (sea.ClientRectangle.Contains(e.Location)) lastMapPointer = e.Location;
         if ((e.Button & MouseButtons.Left) == 0) { moving = resizing = false; return; }
         if ((!moving && !resizing) || selected == null) return;
-        var mouse = sea.Camera.ScreenToWorld(new(e.X, e.Y));
+        var mouse = sea.Camera.MapPoint(new(e.X, e.Y));
         if (resizing && selected is RuntimeEvent ev)
         {
             var d = ev.Definition;
-            ev.Definition = d with { Width = Math.Clamp((int)Math.Round(Math.Abs(mouse.X - d.Position.X) * (d.Shape == 0 ? 1 : 2)), 1, 10000),
+            ev.Definition = d with { Width = Math.Clamp((int)Math.Round(Math.Abs(scene.Map.DeltaX(mouse.X - d.Position.X)) * (d.Shape == 0 ? 1 : 2)), 1, 10000),
                 Height = d.Shape == 0 ? d.Height : Math.Clamp((int)Math.Round(Math.Abs(mouse.Y - d.Position.Y) * 2), 1, 10000) };
         }
         else
         {
-            var value = new WorldPoint(Math.Clamp(mouse.X + offset.X, 0, scene.Map.Width - 1), Math.Clamp(mouse.Y + offset.Y, 0, scene.Map.Height - 1));
+            var value = new WorldPoint(scene.Map.BoundX(mouse.X + offset.X), Math.Clamp(mouse.Y + offset.Y, 0, scene.Map.Height - 1));
             if (selected is Vessel ship) { ship.Position = value; if (ship.Id == 0) scene.State.ReferenceCenter = null; }
             else if (selected is RuntimeEvent item) item.Definition = item.Definition with { Position = value };
             else if (selected is RoutePoint p) scene.State.CustomRoutes[p.Source][p.Route][p.Index] = value;
@@ -406,7 +454,7 @@ internal sealed partial class MissionEditor : Form
             InitialDirectory = Directory.Exists(charts) ? charts : Path.Combine(AppContext.BaseDirectory, "regions") };
         if (file.ShowDialog(this) != DialogResult.OK) return;
         var chart = RegionalChart.Load(file.FileName);
-        var map = new LegacyMap(chart.Terrain, true);
+        var map = new LegacyMap(chart.Terrain, true, chart.WrapX);
         var places = chart.Places;
         string mapName = Path.GetFileNameWithoutExtension(file.FileName);
         if (file.FileName.EndsWith(".places.json", StringComparison.OrdinalIgnoreCase))
@@ -424,7 +472,8 @@ internal sealed partial class MissionEditor : Form
         picker.AcceptButton = create;
         if (picker.ShowDialog(this) != DialogResult.OK) return;
         Rectangle area = preview.TileSelection;
-        scene.StartRegion(map.Crop(area.Left, area.Top, area.Width + 1, area.Height + 1), mapName[..Math.Min(mapName.Length, 180)]);
+        scene.StartRegion(map.Crop(area.Left, area.Top, area.Width + 1, area.Height + 1), mapName[..Math.Min(mapName.Length, 180)],
+            map.WrapX && area.Width == map.Columns - 1);
         scene.State.RegionalPlaces = places.Select(p => p with
         {
             Position = new(p.Position.X - area.Left * 24, p.Position.Y - area.Top * 24)
@@ -550,6 +599,7 @@ internal sealed partial class MissionEditor : Form
     {
         if (!Save(false)) return;
         var voyage = new Simulation(content); voyage.Load(currentFile!); voyage.State.Paused = false; voyage.State.InBattle = true;
+        voyage.State.RenderEngine = sea is Direct2DSeaCanvas ? RenderEngine.Direct2D : RenderEngine.GdiPlus;
         if (!TransitionDialogs.Briefing(this, voyage, art)) return;
         string previewSave = Path.Combine(Path.GetTempPath(), "torpedo-editor-" + Guid.NewGuid().ToString("N") + ".json");
         using var battle = new MainForm(content, root, voyage, previewSave, currentFile, editorPreview: true);
@@ -562,7 +612,7 @@ internal sealed partial class MissionEditor : Form
             File.Delete(previewSave + ".tmp");
         }
     }
-    protected override void Dispose(bool disposing) { base.Dispose(disposing); if (disposing) art.Dispose(); }
+    protected override void Dispose(bool disposing) { base.Dispose(disposing); if (disposing) { navigation.Dispose(); art.Dispose(); } }
 
     private sealed class PropertyView(SceneProperties model, object item) : CustomTypeDescriptor(TypeDescriptor.GetProvider(model).GetTypeDescriptor(model))
     {

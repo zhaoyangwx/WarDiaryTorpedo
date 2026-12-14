@@ -14,7 +14,7 @@ internal sealed partial class MissionEditor
         var pointer = sea.PointToClient(Cursor.Position);
         if (sea.ClientRectangle.Contains(pointer)) lastMapPointer = pointer;
         return lastMapPointer is Point last && sea.ClientRectangle.Contains(last)
-            ? sea.Camera.ScreenToWorld(new(last.X, last.Y)) : sea.Camera.Center;
+            ? sea.Camera.MapPoint(new(last.X, last.Y)) : sea.Camera.Center;
     }
 
     private static T Clone<T>(T value) => JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(value))!;
@@ -121,7 +121,7 @@ internal sealed partial class MissionEditor
         status.Text = $"已粘贴 {pasted.Count} 个对象。Ctrl+Z 可撤销整组粘贴。";
     }
 
-    internal void SmokeClipboard(string path)
+    internal void SmokeClipboard(string? path)
     {
         var ship = scene.State.Vessels[1];
         var ev = scene.State.Events.First(item => item.Id == ship.EventId || item.Id == 2);
@@ -153,8 +153,41 @@ internal sealed partial class MissionEditor
         if (selection.Count != 3 || scene.State.Vessels.Count != ships + 1 || scene.State.Events.Count != events + 1 ||
             scene.State.CustomRoutes[0][0].Length != waypoints + 1)
             throw new InvalidOperationException("批量粘贴重做错误。");
+        sea.Focus();
+        var lens = sea.Camera;
+        var oldZoom = lens.IsFit ? 0 : lens.Zoom;
+        lens.SelectScale(scene.Map, 8, default);
+        sea.CenterOn(new(510, 690));
+        navigation.NavigationKey(Keys.D, 0);
+        navigation.NavigationKey(Keys.Up, 0);
+        navigation.AdvancePan(101);
+        navigation.StopPan();
+        if (lens.Center != new WorldPoint(558, 642) || navigation.NavigationKey(Keys.Control | Keys.S, 102))
+            throw new InvalidOperationException("关卡编辑器方向键、WASD 或保存快捷键冲突。");
+        navigation.NavigationKey(Keys.OemMinus | Keys.Shift, 110);
+        navigation.NavigationKey(Keys.A, 120);
+        navigation.StopPan();
+        if (lens.Zoom != 4 || lens.Center != new WorldPoint(510, 642))
+            throw new InvalidOperationException("关卡编辑器缩小或平移步长错误。");
+        navigation.NavigationKey(Keys.Add, 130);
+        if (lens.Zoom != 8 || selection.Count != 3) throw new InvalidOperationException("关卡编辑器放大或选择错误。");
+        lens.SelectScale(scene.Map, oldZoom, default);
         sea.CenterOn(new(510, 690));
         Application.DoEvents();
+        if (path == null)
+        {
+            dirty = false;
+            sea.Refresh();
+            if (sea is not Direct2DSeaCanvas { EditorFrameRendered: true })
+                throw new InvalidOperationException("Direct2D 关卡编辑器未绘制编辑层。");
+            var before = sea.Camera.Center;
+            UseCompatibleRenderer();
+            sea.Refresh();
+            if (sea is not SeaCanvas || !sea.EditorMode || sea.Camera.Center != before ||
+                selection.Count != 3 || !selection.OfType<RuntimeEvent>().Any())
+                throw new InvalidOperationException("编辑器兼容渲染回退未保留视野或选择。");
+            return;
+        }
         using var preview = new Bitmap(Width, Height);
         DrawToBitmap(preview, new Rectangle(Point.Empty, preview.Size));
         preview.Save(path);

@@ -21,7 +21,7 @@ internal sealed class MainMenu : Form
         game = new(content); art = new(content); animation = new(art) { Dock = DockStyle.Fill };
         game.InitializeBoatLibrary(Path.Combine(root, "pc-port", "user-data", "船型库.json"));
         preferencesPath = Path.Combine(root, "pc-port", "user-data", "设置.json"); game.LoadPreferences(preferencesPath);
-        Text = "鱼雷战纪 · PC 0.6.2"; BackColor = Color.Black; ForeColor = Color.FromArgb(237, 221, 172);
+        Text = $"鱼雷战纪 · PC {Program.Version}"; BackColor = Color.Black; ForeColor = Color.FromArgb(237, 221, 172);
         Font = new Font("Microsoft YaHei UI", 11); AutoScaleMode = AutoScaleMode.None;
         int Px(int value) => (int)Math.Round(value * DeviceDpi / 96f);
         ClientSize = new(Px(1160), Px(800)); StartPosition = FormStartPosition.CenterScreen;
@@ -87,7 +87,7 @@ internal sealed class MainMenu : Form
         Action("战地快报", () => { using var window = new CareerWindow(game, PlayMenuMusic, page: 2); window.ShowDialog(this); });
         Action("潜艇信息", ShowSubmarineInfo);
         Action("PC扩展", () => changeMenu(90));
-        Action("关卡编辑器", () => { using var editor = new MissionEditor(content, root); editor.ShowDialog(this); });
+        Action("关卡编辑器", () => { using var editor = new MissionEditor(content, root, game.State.RenderEngine); editor.ShowDialog(this); });
         Action("地图编辑器", () => { using var editor = new TerrainEditor(content, root); editor.ShowDialog(this); });
         Action("数据编辑器", () => { using var editor = new DataEditor(game, savePath); editor.ShowDialog(this); });
         Action("军旅档案 / 新闻", () =>
@@ -107,7 +107,7 @@ internal sealed class MainMenu : Form
             if (dialog.ShowDialog(this) == DialogResult.OK) game.ExportLegacyCareer(dialog.FileName);
         });
         Action("帮助", () => MessageBox.Show(this, content.Chinese[33] + "\n\nPC：手动瞄准时右键切换瞄准器，鼠标跟随、左键发射。目标操控点击自动航行。F1 海图，F5 保存，F9 读取。", content.Chinese[14]));
-        Action("关于", () => MessageBox.Show(this, content.Chinese[21].Replace("%1", "PC 0.6.2") + "\n\n" + content.Chinese[22], content.Chinese[15]));
+        Action("关于", () => MessageBox.Show(this, content.Chinese[21].Replace("%1", $"PC {Program.Version}") + "\n\n" + content.Chinese[22], content.Chinese[15]));
         Action("返回", () => changeMenu(currentMenu == 15 ? 9 : 0));
         Action("退出", Close);
         changeMenu = menu =>

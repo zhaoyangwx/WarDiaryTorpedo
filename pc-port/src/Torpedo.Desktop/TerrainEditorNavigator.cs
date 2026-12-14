@@ -95,7 +95,7 @@ internal sealed partial class TerrainEditor
         if (bounds.IsEmpty) return;
         camera.Center = new((point.X - offset.X - bounds.Left) / bounds.Width * map.Width,
             (point.Y - offset.Y - bounds.Top) / bounds.Height * map.Height);
-        camera.ClampToWorld(map.Width, map.Height);
+        camera.Constrain(map);
         view.Invalidate();
     }
 

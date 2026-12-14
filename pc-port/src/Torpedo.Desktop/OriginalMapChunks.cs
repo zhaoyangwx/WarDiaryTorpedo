@@ -75,15 +75,49 @@ internal sealed partial class OriginalArt
             }
     }
 
-    internal static Bitmap TerrainOverview(LegacyMap map, Size size)
+    internal static readonly int[] OverviewColors = [Color.FromArgb(0, 28, 29).ToArgb(), Color.FromArgb(0, 40, 43).ToArgb(),
+        Color.FromArgb(30, 70, 73).ToArgb(), Color.FromArgb(120, 146, 148).ToArgb()];
+
+    private int[]? chartColors;
+    internal int[] ChartColors => chartColors ??= Enumerable.Range(0, 4).Select(depth =>
     {
-        Color[] palette = [Color.FromArgb(0, 28, 29), Color.FromArgb(0, 40, 43),
-            Color.FromArgb(30, 70, 73), Color.FromArgb(120, 146, 148)];
+        // Sample a uniform original terrain tile with the normal sprite anchors and layers.
+        byte packed = (byte)(depth * 0x55);
+        var sample = new LegacyMap([2, 0, 2, packed, packed, packed, packed], true);
+        using var tile = new Bitmap(24, 18);
+        using (var g = Graphics.FromImage(tile))
+        {
+            Configure(g);
+            RenderMapTile(g, sample, [], 0, 0, 0, 0, null);
+        }
+        int r = 0, gSum = 0, b = 0, count = 0;
+        for (int y = 0; y < tile.Height; y++)
+            for (int x = 0; x < tile.Width; x++)
+            {
+                var c = tile.GetPixel(x, y);
+                if (c.A == 0) continue;
+                r += c.R; gSum += c.G; b += c.B; count++;
+            }
+        return Color.FromArgb(r / count, gSum / count, b / count).ToArgb();
+    }).ToArray();
+
+    internal static Bitmap TerrainOverview(LegacyMap map, Size size, int[]? palette = null)
+    {
+        palette ??= OverviewColors;
         var image = new Bitmap(size.Width, size.Height);
-        for (int y = 0; y < size.Height; y++)
-            for (int x = 0; x < size.Width; x++)
-                image.SetPixel(x, y, palette[map.DepthAt((x + .5) * map.Width / size.Width,
-                    (y + .5) * map.Height / size.Height)]);
+        var data = image.LockBits(new Rectangle(Point.Empty, size), System.Drawing.Imaging.ImageLockMode.WriteOnly, image.PixelFormat);
+        try
+        {
+            int[] row = new int[size.Width];
+            for (int y = 0; y < size.Height; y++)
+            {
+                for (int x = 0; x < size.Width; x++)
+                    row[x] = palette[map.DepthAt((x + .5) * map.Width / size.Width,
+                        (y + .5) * map.Height / size.Height)];
+                System.Runtime.InteropServices.Marshal.Copy(row, 0, data.Scan0 + y * data.Stride, size.Width);
+            }
+        }
+        finally { image.UnlockBits(data); }
         return image;
     }
 }

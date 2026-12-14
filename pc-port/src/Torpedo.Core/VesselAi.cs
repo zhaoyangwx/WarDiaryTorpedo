@@ -80,7 +80,7 @@ public sealed partial class Simulation
     {
         State.EnemyLastContact = target.Position;
         foreach (var ship in State.Vessels.Skip(1).Where(v => v.Active && v.Health > 0 && v.Type is >= 3 and <= 8 &&
-            (v.Position.Distance(Player.Position) < 176 || source.Formation != 0 && v.Formation != 0) && (v.Type <= 5 || v.Behavior != 1)))
+            (Map.Distance(v.Position, Player.Position) < 176 || source.Formation != 0 && v.Formation != 0) && (v.Type <= 5 || v.Behavior != 1)))
         {
             PushBehavior(ship, 11);
             if (ship.Type <= 4) OrderVesselMove(ship, target.Position);
@@ -93,13 +93,13 @@ public sealed partial class Simulation
         // not acquire enemies or launch the enemy combat state machine.
         if (ship.Type is < 3 or > 8 || ship.Behavior == 12) return;
         Vessel candidate = Player;
-        double distance = ship.Position.Distance(Player.Position), range = DetectionRange(ship, Player);
+        double distance = Map.Distance(ship.Position, Player.Position), range = DetectionRange(ship, Player);
         Vessel? nearest = null;
         double nearestSquared = double.PositiveInfinity;
         foreach (var friendly in friendlyContacts)
         {
             if (!friendly.Active || friendly.Health <= 0) continue;
-            double dx = friendly.Position.X - ship.Position.X;
+            double dx = Map.DeltaX(friendly.Position.X - ship.Position.X);
             if (dx > 190 || dx < -190) continue;
             double dy = friendly.Position.Y - ship.Position.Y;
             if (dy > 190 || dy < -190) continue;
@@ -202,9 +202,9 @@ public sealed partial class Simulation
             if (ship.Type is >= 3 and <= 8 && target != null)
             {
                 UpdateVesselWeapons(ship, target, dt);
-                double bearingError = Math.Abs(SignedAngle(Bearing(ship.Position, target.Position) - ship.Heading));
+                double bearingError = Math.Abs(SignedAngle(Bearing(ship.Position, Map.Nearest(ship.Position, target.Position)) - ship.Heading));
                 if (target.Id == 0 && ship.Type <= 5 && State.Depth != Depth.Surface && ship.Behavior == 9 &&
-                    ship.Position.Distance(target.Position) < 48 && bearingError < 30)
+                    Map.Distance(ship.Position, target.Position) < 48 && bearingError < 30)
                 {
                     PushBehavior(ship, 12); ship.BombingRunSeconds = 5; ship.BombCooldown = 1.5;
                     SteerVessel(ship, null, 4, dt, true); continue;
@@ -222,7 +222,7 @@ public sealed partial class Simulation
             {
                 var route = (State.CustomRoutes.TryGetValue(ship.RouteSource, out var customRoutes) ? customRoutes : Content.Missions[ship.RouteSource].Routes)[ship.Route]; ship.Waypoint %= route.Length;
                 goal = route[ship.Waypoint];
-                double distance = ship.Position.Distance(goal.Value);
+                double distance = Map.Distance(ship.Position, goal.Value);
                 bool passed = ship.PreviousGoalDistance >= 0 && distance < 10 && distance > ship.PreviousGoalDistance;
                 ship.PreviousGoalDistance = distance;
                 if (distance < 12 || passed)
@@ -242,20 +242,20 @@ public sealed partial class Simulation
                     var flank = Direction(leader.Heading + 180 + (lane == 2 ? -45 : 45));
                     goal = new(leader.Position.X + behind.X * rank * 35 + (lane == 1 ? 0 : flank.X * 35),
                         leader.Position.Y + behind.Y * rank * 35 + (lane == 1 ? 0 : flank.Y * 35));
-                    throttle = ship.Position.Distance(goal.Value) > Math.Sqrt(60) ? AiThrottle[11] : FormationSpeed() * 4 / OriginalTables.Speed[OriginalTables.TypeMap[ship.Type]];
+                    throttle = Map.Distance(ship.Position, goal.Value) > Math.Sqrt(60) ? AiThrottle[11] : FormationSpeed() * 4 / OriginalTables.Speed[OriginalTables.TypeMap[ship.Type]];
                 }
             }
             else if (ship.Behavior == 3 && goal == null) goal = ship.MoveTarget = NativeHarbour(ship);
             else if (ship.Behavior == 11 && goal == null && ship.Type <= 5) goal = ship.MoveTarget = State.EnemyLastContact;
             if (ship.Behavior == 10 && ship.RegionalCourse.Count > 0)
             {
-                while (ship.RegionalCourse.Count > 1 && ship.Position.Distance(ship.RegionalCourse[0]) < 18)
+                while (ship.RegionalCourse.Count > 1 && Map.Distance(ship.Position, ship.RegionalCourse[0]) < 18)
                     ship.RegionalCourse.RemoveAt(0);
                 goal = ship.MoveTarget = ship.RegionalCourse[0];
             }
             if (goal == null)
             { PopBehavior(ship); SteerVessel(ship, null, 0, dt); SenseTargets(ship); continue; }
-            if (ship.Behavior != 4 && ship.Position.Distance(goal.Value) < 12)
+            if (ship.Behavior != 4 && Map.Distance(ship.Position, goal.Value) < 12)
             {
                 bool leave = ship.LeaveAfterMove || ship.BehaviorStack.Count == 0 || ship.BehaviorStack[^1] == 13;
                 if (leave) { ParkPersistentShip(ship); continue; }
@@ -284,7 +284,7 @@ public sealed partial class Simulation
     }
     private void UpdateVesselWeapons(Vessel ship, Vessel target, double dt)
     {
-        double distance = ship.Position.Distance(target.Position);
+        double distance = Map.Distance(ship.Position, target.Position);
         if (ship.Type != 6 && (target.Id != 0 || State.Depth != Depth.Deep))
         {
             if (distance < GunRange(ship))
@@ -318,8 +318,8 @@ public sealed partial class Simulation
         {
             var other = State.Vessels.FirstOrDefault(v => v.Id != ship.Id && v.Active && v.Health > 0 && (v.Id != 0 || State.Depth == Depth.Surface) &&
                 ((int)v.Position.X / 24 == (int)ship.Position.X / 24 && (int)v.Position.Y / 24 == (int)ship.Position.Y / 24 ||
-                 (int)v.Position.X / 24 == (int)(ship.Position.X + forward.X * 24) / 24 && (int)v.Position.Y / 24 == (int)(ship.Position.Y + forward.Y * 24) / 24));
-            if (other != null) side = ship.Position.X < other.Position.X ? -1 : 1;
+                 (int)v.Position.X / 24 == (int)Map.NormalizeX(ship.Position.X + forward.X * 24) / 24 && (int)v.Position.Y / 24 == (int)(ship.Position.Y + forward.Y * 24) / 24));
+            if (other != null) side = Map.DeltaX(other.Position.X - ship.Position.X) > 0 ? -1 : 1;
         }
         for (int offset = 0; offset <= 180; offset += 15)
         {
@@ -349,9 +349,9 @@ public sealed partial class Simulation
         int kind = OriginalTables.TypeMap[ship.Type]; double maximum = OriginalTables.Speed[kind];
         double desired = maximum * Math.Clamp(throttle, 0, 4) / 4;
         bool damaged = ship.Health <= (OriginalTables.Health[kind] >> 1);
-        double error = destination is WorldPoint point ? Math.Clamp(SignedAngle(Bearing(ship.Position, point) - (int)ship.Heading), -127, 127) : 0;
+        double error = destination is WorldPoint point ? Math.Clamp(SignedAngle(Bearing(ship.Position, Map.Nearest(ship.Position, point)) - (int)ship.Heading), -127, 127) : 0;
         double navigationError = error;
-        double distance = destination is WorldPoint goal ? ship.Position.Distance(goal) : 0;
+        double distance = destination is WorldPoint goal ? Map.Distance(ship.Position, goal) : 0;
         int avoidance = !straight && destination != null ? NativeAvoidance(ship, distance * distance) : 0;
         if (avoidance != 0) error = avoidance;
         int turn = nativeAiMilliseconds * OriginalTables.TurnRate[kind] * 256 >> 10;

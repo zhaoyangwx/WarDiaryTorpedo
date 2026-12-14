@@ -4,6 +4,8 @@ namespace Torpedo.Desktop;
 
 internal static class Program
 {
+    internal static string Version => typeof(Program).Assembly.GetName().Version!.ToString(3);
+
     [STAThread]
     private static int Main(string[] args)
     {
@@ -145,7 +147,7 @@ internal static class Program
                 shoreCanvas.DrawToBitmap(shore, shoreCanvas.ClientRectangle);
                 shore.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "regional-dense-overlays.png"));
                 shoreWindow.Close();
-                using var missionEditor = new MissionEditor(content, root)
+                using var missionEditor = new MissionEditor(content, root, RenderEngine.GdiPlus)
                 {
                     StartPosition = FormStartPosition.CenterScreen, ClientSize = new(1440, 900), Opacity = 0,
                     ShowInTaskbar = false,
@@ -154,6 +156,14 @@ internal static class Program
                 Application.DoEvents();
                 missionEditor.SmokeClipboard(Path.Combine(root, "pc-port", "outputs", "smoke", "mission-editor-clipboard.png"));
                 missionEditor.Close();
+                using (var gpuEditor = new MissionEditor(content, root, RenderEngine.Direct2D)
+                    { ClientSize = new(1440, 900), Opacity = 0, ShowInTaskbar = false })
+                {
+                    gpuEditor.Show();
+                    Application.DoEvents();
+                    gpuEditor.SmokeClipboard(null);
+                    gpuEditor.Close();
+                }
                 foreach (bool editPlaces in new[] { false, true })
                 {
                     using var mapEditor = new TerrainEditor(content, root)

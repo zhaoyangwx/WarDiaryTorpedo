@@ -62,6 +62,7 @@ public sealed class Torpedo
 public readonly record struct Effect(WorldPoint Position, double Age = 0, int Animation = 1, double Duration = .8, int Repeats = 0);
 public sealed class GameState
 {
+    public bool WrapX { get; set; }
     public byte[]? CustomMap { get; set; }
     public RegionalPlace[] RegionalPlaces { get; set; } = [];
     public RegionalHuntSettings? RegionalHunt { get; set; }
@@ -193,9 +194,9 @@ public sealed partial class Simulation
             foreach (var target in State.Vessels)
             {
                 if (!target.Active || target.Health <= 0 || target.Friendly) continue;
-                double dx = target.Position.X - Player.Position.X, dy = target.Position.Y - Player.Position.Y, squared = dx * dx + dy * dy;
+                double dx = Map.DeltaX(target.Position.X - Player.Position.X), dy = target.Position.Y - Player.Position.Y, squared = dx * dx + dy * dy;
                 if (squared > limit || squared >= nearest) continue;
-                double angle = SignedAngle(PreciseBearing(Player.Position, target.Position) - Player.Heading);
+                double angle = SignedAngle(PreciseBearing(Player.Position, Map.Nearest(Player.Position, target.Position)) - Player.Heading);
                 if (State.Ammunition > 0 && Math.Abs(angle) <= State.Submarine.AutomaticAimAngle) best = (target, TubeBank.Front);
                 else if (State.RearAmmunition > 0 && Math.Abs(SignedAngle(angle - 180)) <= State.Submarine.AutomaticAimAngle) best = (target, TubeBank.Rear);
                 else continue;
@@ -210,7 +211,7 @@ public sealed partial class Simulation
         get
         {
             var hull = PreciseDirection(Player.Heading); double offset = OriginalTables.SegmentCounts[Player.Type] * 2 * (SelectedBank == TubeBank.Rear ? -1 : 1);
-            return new(Player.Position.X + hull.X * offset, Player.Position.Y + hull.Y * offset);
+            return new(Map.NormalizeX(Player.Position.X + hull.X * offset), Player.Position.Y + hull.Y * offset);
         }
     }
     public InterceptSolution? AutomaticIntercept
@@ -219,12 +220,12 @@ public sealed partial class Simulation
         {
             if (State.Realistic || AutoTarget is not Vessel target) return null;
             var d = Direction(target.Heading);
-            return Intercept.Solve(LaunchPosition, target.Position, new(d.X * target.Speed * LegacySpeedScale, d.Y * target.Speed * LegacySpeedScale),
+            return Intercept.Solve(LaunchPosition, Map.Nearest(LaunchPosition, target.Position), new(d.X * target.Speed * LegacySpeedScale, d.Y * target.Speed * LegacySpeedScale),
                 State.Submarine.AutomaticTorpedoSpeed * 1000 / 1024, State.Submarine.AutomaticTorpedoRange);
         }
     }
     public double AttackHeading => !State.Realistic && AutomaticIntercept is InterceptSolution { InRange: true } lead ? PreciseBearing(LaunchPosition, lead.Point)
-        : !State.Realistic && AutoTarget is Vessel target ? PreciseBearing(LaunchPosition, target.Position)
+        : !State.Realistic && AutoTarget is Vessel target ? PreciseBearing(LaunchPosition, Map.Nearest(LaunchPosition, target.Position))
         : Normalize(Player.Heading + (State.Realistic && State.AttackMode ? State.AimOffset : !State.Realistic && SelectedBank == TubeBank.Rear ? 180 : 0));
     public static int ContactSprite(int type) => type < 3 ? 208 : new[] { 209, 211, 208, 210 }[(type - 3) / 3];
     public TubeBank SelectedBank
@@ -427,7 +428,7 @@ public sealed partial class Simulation
         {
             torpedo.Previous = torpedo.Position;
             var dir = PreciseDirection(torpedo.Heading); double speed = torpedo.Speed;
-            torpedo.Position = new(torpedo.Position.X + dir.X * speed * dt, torpedo.Position.Y + dir.Y * speed * dt);
+            torpedo.Position = new(Map.NormalizeX(torpedo.Position.X + dir.X * speed * dt), torpedo.Position.Y + dir.Y * speed * dt);
             torpedo.Life -= dt;
             if (!FinitePoint(torpedo.Position)) { torpedo.Life = 0; continue; }
             torpedo.WakeClock -= dt;
@@ -438,7 +439,7 @@ public sealed partial class Simulation
                 if (!TorpedoHitsHull(torpedo, vessel)) continue;
                 double radius = HullHalfLength(vessel);
                 double radiusSquared = radius * radius;
-                double distance = vessel.Position.Distance(torpedo.Previous);
+                double distance = Map.Distance(vessel.Position, torpedo.Previous);
                 double factor = Math.Max(0, radiusSquared - distance * distance) / radiusSquared;
                 double damage = State.Realistic ? State.Submarine.ManualTorpedoDamage + Math.Floor(State.Submarine.ManualTorpedoBonusDamage * factor)
                     : State.Submarine.AutomaticTorpedoDamage + Math.Floor(State.Submarine.AutomaticTorpedoBonusDamage * factor);
@@ -454,7 +455,7 @@ public sealed partial class Simulation
             {
                 foreach (var mine in torpedoMines)
                 {
-                    if (!mine.Exists || !mine.Enabled || DistanceToSegment(mine.Definition.Position, torpedo.Previous, torpedo.Position) >= 8) continue;
+                    if (!mine.Exists || !mine.Enabled || DistanceToSegment(Map.Nearest(torpedo.Previous, mine.Definition.Position), torpedo.Previous, Map.Nearest(torpedo.Previous, torpedo.Position)) >= 8) continue;
                     eventBudget = 256; TriggerEvent(mine.Id);
                 }
             }
@@ -475,7 +476,7 @@ public sealed partial class Simulation
         for (int i = 1; i < State.Vessels.Count; i++)
         {
             var v = State.Vessels[i];
-            if (v.Active && v.Type == 14 && v.Health > 0 && v.Position.Distance(Player.Position) < 28) { supply = true; break; }
+            if (v.Active && v.Type == 14 && v.Health > 0 && Map.Distance(v.Position, Player.Position) < 28) { supply = true; break; }
         }
         if (supply && (State.Ammunition < FrontCapacity || State.RearAmmunition < RearCapacity)) { Refill(); Tell("靠近补给点，前后发射管装填完毕。"); }
         UpdateAirRaids(dt); ProcessMissionEvents(dt);
@@ -487,18 +488,18 @@ public sealed partial class Simulation
         var direction = vessel.Id == 0 ? PreciseDirection(vessel.Heading) : Direction(vessel.Heading);
         // a.i(byte): 8-bit speed * integer sine * milliseconds / 368640.
         // The previous /1.44 approximation slowed every boat and its lead.
-        var next = new WorldPoint(Math.Clamp(vessel.Position.X + direction.X * vessel.Speed * dt * LegacySpeedScale, 0, Map.Width - 1),
+        var next = new WorldPoint(Map.BoundX(vessel.Position.X + direction.X * vessel.Speed * dt * LegacySpeedScale),
             Math.Clamp(vessel.Position.Y + direction.Y * vessel.Speed * dt * LegacySpeedScale, 0, Map.Height - 1));
         if (vessel.Id != 0)
         {
             int speed = (int)(vessel.Speed * 256), heading = (int)vessel.Heading;
             long dx = (long)speed * LegacyMath.Sin(heading + 90) * nativeAiMilliseconds / 368640;
             long dy = (long)speed * LegacyMath.Sin(heading) * nativeAiMilliseconds / 368640;
-            next = new(Math.Clamp(((long)(vessel.Position.X * 256) + dx) / 256d, 0, Map.Width - 1),
+            next = new(Map.BoundX(((long)(vessel.Position.X * 256) + dx) / 256d),
                 Math.Clamp(((long)(vessel.Position.Y * 256) + dy) / 256d, 0, Map.Height - 1));
         }
         double bow = HullHalfLength(vessel);
-        if (vessel.Id != 0 && (next.X <= 0 || next.Y <= 0 || next.X >= Map.Width - 1 || next.Y >= Map.Height - 1))
+        if (vessel.Id != 0 && (!Map.WrapX && (next.X <= 0 || next.X >= Map.Width - 1) || next.Y <= 0 || next.Y >= Map.Height - 1))
         { vessel.Position = next; ParkPersistentShip(vessel); return; }
         int depth = Map.DepthAt(next.X + direction.X * bow, next.Y + direction.Y * bow);
         if (vessel.Id == 0 && !State.GodMode && depth < 3 && (State.Depth == Depth.Deep && depth > 0 || State.Depth == Depth.Periscope && depth > 1))
@@ -527,7 +528,7 @@ public sealed partial class Simulation
         }
     }
 
-    public bool Visible(Vessel vessel) => vessel.Active && (vessel.Id == 0 || vessel.Friendly || vessel.Position.Distance(Player.Position) < 176);
+    public bool Visible(Vessel vessel) => vessel.Active && (vessel.Id == 0 || vessel.Friendly || Map.Distance(vessel.Position, Player.Position) < 176);
     public string VesselName(int type) => type < 3 ? Content.Chinese[31 - type] : type == 14 ? Content.Chinese[122] : Content.Chinese[82 + (type - 3) % 6];
     public long CurrentScore
     {
@@ -597,7 +598,7 @@ public sealed partial class Simulation
         var next = JsonSerializer.Deserialize<GameState>(File.ReadAllText(path)) ?? throw new InvalidDataException("空存档。");
         if (next.CustomMap != null && (string.IsNullOrWhiteSpace(next.CustomMissionName) || next.MissionIndex != 0))
             throw new InvalidDataException("区域底图只能用于独立自定义关卡。");
-        var restoredMap = new LegacyMap(next.CustomMap ?? Content.ResourceBytes(31), next.CustomMap != null);
+        var restoredMap = new LegacyMap(next.CustomMap ?? Content.ResourceBytes(31), next.CustomMap != null, next.WrapX);
         bool InLoadedMap(WorldPoint point) => FinitePoint(point, restoredMap);
         if (next.RegionalPlaces == null || next.RegionalPlaces.Length > RegionalPlace.MaximumCount ||
             next.RegionalPlaces.Length > 0 && !restoredMap.IsCustom ||
@@ -776,7 +777,7 @@ public sealed class CheatKeys
     }
 }
 
-public sealed class Camera
+public sealed partial class Camera
 {
     public static IReadOnlyList<double> ZoomLevels { get; } = Array.AsReadOnly(new[] { .5, 1, 2, 4, 8 });
     public WorldPoint Center { get; set; }
@@ -785,15 +786,21 @@ public sealed class Camera
     public double Height { get; set; }
     public void ClampToWorld(double worldWidth, double worldHeight)
     {
+        if (IsFit) Zoom = FitZoom(worldWidth, worldHeight);
         double halfX = Width / Zoom / 2, halfY = Height / Zoom / .75 / 2;
-        Center = new(halfX * 2 >= worldWidth ? worldWidth / 2 : Math.Clamp(Center.X, halfX, worldWidth - halfX),
-            halfY * 2 >= worldHeight ? worldHeight / 2 : Math.Clamp(Center.Y, halfY, worldHeight - halfY));
+        // Full view is a scale, not a lock on the camera. Keep the focus on the chart.
+        double Limit(double value, double half, double length) =>
+            IsFit || half * 2 >= length ? Math.Clamp(value, 0, length) : Math.Clamp(value, half, length - half);
+        Center = new(Wrapping ? wrapMap!.NormalizeX(Center.X) : Limit(Center.X, halfX, worldWidth),
+            Limit(Center.Y, halfY, worldHeight));
     }
-    public WorldPoint WorldToScreen(WorldPoint point) => new(Width / 2 + (point.X - Center.X) * Zoom, Height / 2 + (point.Y - Center.Y) * Zoom * .75);
+    public WorldPoint WorldToScreen(WorldPoint point) => Project(Wrapping ? wrapMap!.Nearest(Center, point) : point);
+    public WorldPoint Project(WorldPoint point) => new(Width / 2 + (point.X - Center.X) * Zoom, Height / 2 + (point.Y - Center.Y) * Zoom * .75);
     public WorldPoint ScreenToWorld(WorldPoint point) => new(Center.X + (point.X - Width / 2) / Zoom, Center.Y + (point.Y - Height / 2) / (Zoom * .75));
     public void SetZoom(double zoom, WorldPoint anchor)
     {
-        if (!ZoomLevels.Contains(zoom)) throw new ArgumentOutOfRangeException(nameof(zoom));
+        if (!ScaleSteps.Contains(zoom)) throw new ArgumentOutOfRangeException(nameof(zoom));
+        IsFit = false;
         var before = ScreenToWorld(anchor); Zoom = zoom; var after = ScreenToWorld(anchor);
         Center = new(Center.X + before.X - after.X, Center.Y + before.Y - after.Y);
     }
@@ -801,9 +808,9 @@ public sealed class Camera
     {
         var player = game.Player.Position;
         var enemy = game.State.Vessels.Skip(1).Where(v => v.Health > 0 && !v.Friendly && game.InOriginalEncounterRange(v))
-            .OrderBy(v => v.Position.Distance(player)).FirstOrDefault();
+            .OrderBy(v => game.Map.Distance(v.Position, player)).FirstOrDefault();
         if (enemy == null) return player;
-        double x = (enemy.Position.X - player.X) / 2, y = (enemy.Position.Y - player.Y) / 2;
+        double x = game.Map.DeltaX(enemy.Position.X - player.X) / 2, y = (enemy.Position.Y - player.Y) / 2;
         // a.z(): choose the player/nearest-enemy midpoint only when its
         // projected offset fits the 44px camera budget. Adapt that budget to
         // the PC viewport rather than hard-coding the original 176px window.
@@ -813,12 +820,12 @@ public sealed class Camera
     public void UpdateFollow(Simulation game, double seconds, bool snap = false)
     {
         var target = FollowTarget(game);
-        double x = target.X - Center.X, y = (target.Y - Center.Y) * .75;
+        double x = game.Map.DeltaX(target.X - Center.X), y = (target.Y - Center.Y) * .75;
         double distance = Math.Sqrt(x * x + y * y);
         double step = Math.Min(distance, Math.Max(0, seconds) * game.State.Submarine.MaximumSpeed * 1000 / 512d);
         if (snap || distance < 2) Center = target;
         else if (distance > 0) Center = new(Center.X + x / distance * step, Center.Y + y / distance * step / .75);
-        ClampToWorld(game.Map.Width, game.Map.Height);
+        Constrain(game.Map);
     }
 }
 

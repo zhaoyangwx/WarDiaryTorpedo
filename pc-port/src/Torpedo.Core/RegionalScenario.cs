@@ -41,9 +41,9 @@ public sealed partial class Simulation
             item.Definition = item.Definition with { Position = Offset(item.Definition.Position) };
         State.ReferenceCenter = Offset(State.ReferenceCenter ?? Content.Missions[0].Start);
     }
-    public void StartRegion(byte[] terrain, string name)
+    public void StartRegion(byte[] terrain, string name, bool wrapX = false)
     {
-        var map = new LegacyMap(terrain, true);
+        var map = new LegacyMap(terrain, true, wrapX);
         var center = new WorldPoint(map.Width / 2d, map.Height / 2d);
         var start = Enumerable.Range(0, map.Columns - 1)
             .SelectMany(x => Enumerable.Range(0, map.Rows - 1).Select(y => new WorldPoint(x * 24 + 12, y * 24 + 12)))
@@ -52,6 +52,7 @@ public sealed partial class Simulation
             ?? throw new ArgumentException("所选战区没有可出航水域。");
         Start(0, false);
         Map = map;
+        State.WrapX = map.WrapX;
         State.CustomMissionName = name;
         State.CustomBriefing = name + " · 自定义战区。可在编辑器布置舰船、航线和事件。";
         State.CustomMap = terrain;

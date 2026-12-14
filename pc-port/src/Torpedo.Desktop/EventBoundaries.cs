@@ -7,7 +7,6 @@ internal sealed partial class SeaCanvas
 {
     private void QueueEventBoundaries()
     {
-        if (!game.State.ShowEventBoundaries) return;
         void Boundary(WorldPoint center, int shape, double width, double height, Color color, string text)
         {
             var p = Camera.WorldToScreen(center);
@@ -16,6 +15,15 @@ internal sealed partial class SeaCanvas
             if (QueueOverlayBoundary(p, rx, ry, shape == 0, OverlayPen(color)))
                 QueueOverlayLabel(text, p.X - rx, p.Y - ry, color);
         }
+        VisitEventBoundaries(game, Boundary);
+    }
+}
+
+internal abstract partial class SeaCanvasBase
+{
+    protected void VisitEventBoundaries(Simulation game, Action<WorldPoint, int, double, double, Color, string> Boundary)
+    {
+        if (!game.State.ShowEventBoundaries) return;
         foreach (var item in game.State.Events.Where(e => EditorMode || e.Exists && e.Enabled))
         {
             var e = item.Definition;
@@ -51,6 +59,10 @@ internal sealed partial class SeaCanvas
         }
     }
 
+}
+
+internal sealed partial class SeaCanvas
+{
     private void DrawEventLegend(Graphics g)
     {
         if (!game.State.ShowEventBoundaries) return;

@@ -85,18 +85,18 @@ internal sealed partial class TerrainEditor
 
     private void DrawGrid(Graphics graphics)
     {
-        var start = World(Point.Empty);
-        var end = World(new(view.Width, view.Height));
-        var low = camera.WorldToScreen(new(Math.Max(0, start.X), Math.Max(0, start.Y)));
-        var high = camera.WorldToScreen(new(Math.Min(map.Width, end.X), Math.Min(map.Height, end.Y)));
+        var start = camera.ScreenToWorld(default);
+        var end = camera.ScreenToWorld(new(view.Width, view.Height));
+        var low = camera.Project(new(camera.Wrapping ? start.X : Math.Max(0, start.X), Math.Max(0, start.Y)));
+        var high = camera.Project(new(camera.Wrapping ? end.X : Math.Min(map.Width, end.X), Math.Min(map.Height, end.Y)));
         using var major = new Pen(Color.FromArgb(108, 205, 233, 237));
         using var minor = new Pen(Color.FromArgb(46, 205, 233, 237));
         Lines(24, 0, major);
         if (camera.Zoom >= 2) Lines(12, 6, minor);
         void Lines(int spacing, int offset, Pen pen)
         {
-            for (int x = Math.Max(offset, (int)Math.Ceiling((start.X - offset) / spacing) * spacing + offset);
-                x <= Math.Min(map.Width, end.X); x += spacing)
+            for (int x = Math.Max(camera.Wrapping ? int.MinValue : offset, (int)Math.Ceiling((start.X - offset) / spacing) * spacing + offset);
+                x <= (camera.Wrapping ? end.X : Math.Min(map.Width, end.X)); x += spacing)
             {
                 float screen = (float)camera.WorldToScreen(new(x, 0)).X;
                 graphics.DrawLine(pen, screen, (float)low.Y, screen, (float)high.Y);
@@ -116,8 +116,8 @@ internal sealed partial class TerrainEditor
         var position = World(cursor);
         if (!Inside(position)) return;
         var samples = BrushSamples(DepthSample(position));
-        var top = camera.WorldToScreen(new(Math.Max(0, samples.Left * 12 - 6), Math.Max(0, samples.Top * 12 - 6)));
-        var bottom = camera.WorldToScreen(new(Math.Min(map.Width, samples.Right * 12 - 6), Math.Min(map.Height, samples.Bottom * 12 - 6)));
+        var top = camera.WorldToScreen(new(camera.Wrapping ? samples.Left * 12 - 6 : Math.Max(0, samples.Left * 12 - 6), Math.Max(0, samples.Top * 12 - 6)));
+        var bottom = camera.WorldToScreen(new(camera.Wrapping ? samples.Right * 12 - 6 : Math.Min(map.Width, samples.Right * 12 - 6), Math.Min(map.Height, samples.Bottom * 12 - 6)));
         var bounds = RectangleF.FromLTRB((float)top.X, (float)top.Y, (float)bottom.X, (float)bottom.Y);
         using var shadow = new Pen(Color.FromArgb(220, 0, 0, 0), 3);
         graphics.DrawRectangle(shadow, bounds.X, bounds.Y, bounds.Width, bounds.Height);
@@ -128,6 +128,7 @@ internal sealed partial class TerrainEditor
     {
         Point first = DepthSample(World(Point.Empty));
         Point last = DepthSample(World(new(view.Width, view.Height)));
+        if (camera.Wrapping && last.X < first.X) last.X += map.Width / 12;
         const TextFormatFlags flags = TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
             TextFormatFlags.SingleLine | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
         for (int y = first.Y; y <= last.Y; y++)
@@ -135,13 +136,13 @@ internal sealed partial class TerrainEditor
             for (int x = first.X; x <= last.X; x++)
             {
                 int worldX = x * 12, worldY = y * 12;
-                var top = camera.WorldToScreen(new(Math.Max(0, worldX - 6), Math.Max(0, worldY - 6)));
-                var bottom = camera.WorldToScreen(new(Math.Min(map.Width, worldX + 6), Math.Min(map.Height, worldY + 6)));
+                var top = camera.WorldToScreen(new(camera.Wrapping ? worldX - 6 : Math.Max(0, worldX - 6), Math.Max(0, worldY - 6)));
+                var bottom = camera.WorldToScreen(new(map.WrapX ? worldX + 6 : Math.Min(map.Width, worldX + 6), Math.Min(map.Height, worldY + 6)));
                 var bounds = Rectangle.FromLTRB((int)Math.Ceiling(top.X), (int)Math.Ceiling(top.Y),
                     (int)Math.Floor(bottom.X), (int)Math.Floor(bottom.Y));
                 bounds.Intersect(view.ClientRectangle);
                 if (bounds.Width < Font.Height * 2 || bounds.Height < Font.Height) continue;
-                int terrain = map.DepthAt(Math.Min(worldX, map.Width - 1), Math.Min(worldY, map.Height - 1));
+                int terrain = map.DepthAt(map.WrapX ? map.NormalizeX(worldX) : Math.Min(worldX, map.Width - 1), Math.Min(worldY, map.Height - 1));
                 TextRenderer.DrawText(graphics, DepthNames[terrain], Font, bounds, Color.WhiteSmoke, flags);
             }
         }

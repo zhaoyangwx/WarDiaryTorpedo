@@ -80,7 +80,7 @@ public sealed partial class Simulation
         // is independent of the PC camera, zoom, client size and UI layout.
         var p = OriginalReferenceCenter;
         double cx = p.X, cy = p.Y;
-        return Math.Abs(position.X - cx) <= 103 && Math.Abs(position.Y - cy) <= 119;
+        return Math.Abs(Map.DeltaX(position.X - cx)) <= 103 && Math.Abs(position.Y - cy) <= 119;
     }
     public bool Encounter => State.Vessels.Skip(1).Any(v => !v.Friendly && InOriginalEncounterRange(v));
     public bool AutomaticFastForward
@@ -88,7 +88,7 @@ public sealed partial class Simulation
         get
         {
             if (!State.AutoFastForward || State.MissionIndex is 1 or 2 || State.Throttle != 4 || State.Paused || NoticePaused || State.Completed || State.Failed ||
-                State.Vessels.Skip(1).Any(v => v.Active && v.Health > 0 && (InOriginalEncounterRange(v) || v.Position.Distance(Player.Position) < 176)) ||
+                State.Vessels.Skip(1).Any(v => v.Active && v.Health > 0 && (InOriginalEncounterRange(v) || Map.Distance(v.Position, Player.Position) < 176)) ||
                 State.AirRaids.Count != 0 || State.Bombs.Count != 0) return false;
             var direction = Direction(AttackHeading);
             for (int i = 8; i <= 104; i += 8)
@@ -266,10 +266,10 @@ public sealed partial class Simulation
                 Definition = new(new(0, 0), true, 0, id == 0 ? 12 : 17, 3, 0, 0, [[], [], []], []) });
     }
 
-    private static bool Inside(LegacyEvent e, WorldPoint p)
+    private bool Inside(LegacyEvent e, WorldPoint p)
     {
-        if (e.Shape == 0) return e.Position.Distance(p) < e.Width;
-        return e.Shape == 1 && Math.Abs(p.X - e.Position.X) <= e.Width / 2d && Math.Abs(p.Y - e.Position.Y) <= e.Height / 2d;
+        if (e.Shape == 0) return Map.Distance(e.Position, p) < e.Width;
+        return e.Shape == 1 && Math.Abs(Map.DeltaX(p.X - e.Position.X)) <= e.Width / 2d && Math.Abs(p.Y - e.Position.Y) <= e.Height / 2d;
     }
     // Standalone event updates have no preceding AI tick. Never reuse an index
     // from a previous scene or advance the simulation just to populate it.
@@ -293,7 +293,7 @@ public sealed partial class Simulation
             var e = State.Events[i];
             if (!e.Exists || !e.Enabled || e.Generated || e.Definition.Type != 4) continue;
             double limit = 208 + Math.Max(e.Definition.Width, e.Definition.Height) / 2d;
-            double dx = e.Definition.Position.X - Player.Position.X, dy = e.Definition.Position.Y - Player.Position.Y;
+            double dx = Map.DeltaX(e.Definition.Position.X - Player.Position.X), dy = e.Definition.Position.Y - Player.Position.Y;
             double dSq = dx * dx + dy * dy;
             if (dSq < limit * limit && dSq < minefieldDistSq) { minefield = e; minefieldDistSq = dSq; }
         }
@@ -552,7 +552,7 @@ public sealed partial class Simulation
     private void GenerateMinefield(RuntimeEvent item)
     {
         var e = item.Definition;
-        if (item.Generated || e.Position.Distance(Player.Position) > 208 + Math.Max(e.Width, e.Height) / 2d) return;
+        if (item.Generated || Map.Distance(e.Position, Player.Position) > 208 + Math.Max(e.Width, e.Height) / 2d) return;
         item.Generated = true;
         int count = Math.Min(15, e.Parameters.FirstOrDefault());
         for (int i = 0; i < count; i++)
@@ -560,7 +560,7 @@ public sealed partial class Simulation
             double x = e.Position.X, y = e.Position.Y;
             if (e.Shape == 0) { var d = Direction(RandomPositive() % 360); double r = RandomPositive() % Math.Max(1, e.Width); x += (int)(d.X * r); y += (int)(d.Y * r); }
             else { x += RandomRaw() % Math.Max(1, e.Width / 2); y += RandomRaw() % Math.Max(1, e.Height / 2); }
-            var pos = new WorldPoint(Math.Clamp(x, 0, Map.Width - 1), Math.Clamp(y, 0, Map.Height - 1));
+            var pos = new WorldPoint(Map.BoundX(x), Math.Clamp(y, 0, Map.Height - 1));
             int mineId = Math.Max(51, State.Events.Select(ev => ev.Id).DefaultIfEmpty(50).Max() + 1);
             State.Events.Add(new RuntimeEvent { Id = mineId, Enabled = true, SourceMinefieldId = item.Id,
                 Generated = true, Definition = new(pos, true, 1, 11, 0, 8, 8, [[], [], []], []) });
@@ -599,7 +599,7 @@ public sealed partial class Simulation
             plane.Position = new(plane.Position.X + velocity.X * dt, plane.Position.Y + velocity.Y * dt); plane.Remaining -= dt;
         }
         var reference = OriginalReferenceCenter;
-        State.AirRaids.RemoveAll(p => p.Remaining < 0 && (Math.Abs(p.Position.X - reference.X) > 140 || Math.Abs(p.Position.Y - reference.Y) > 130 / .75));
+        State.AirRaids.RemoveAll(p => p.Remaining < 0 && (Math.Abs(Map.DeltaX(p.Position.X - reference.X)) > 140 || Math.Abs(p.Position.Y - reference.Y) > 130 / .75));
         var pending = new List<PendingBomb>();
         foreach (var bomb in State.Bombs)
         {
@@ -611,7 +611,7 @@ public sealed partial class Simulation
             }
             State.Effects.Add(new(bomb.Position, 0, 3, .8)); State.Effects.Add(new(bomb.Position, 0, 16, .75)); State.Effects.Add(new(bomb.Position, 0, 17, .4));
             var victim = State.Vessels.FirstOrDefault(v => v.Id == bomb.TargetId && v.Active && v.Health > 0);
-            double distance = victim?.Position.Distance(bomb.Position) ?? double.MaxValue;
+            double distance = victim == null ? double.MaxValue : Map.Distance(victim.Position, bomb.Position);
             if (victim != null && distance <= 36) Damage(victim, distance <= 18 ? 2 : 1, false);
         }
         State.Bombs = pending;

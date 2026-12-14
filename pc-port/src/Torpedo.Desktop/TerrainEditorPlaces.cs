@@ -24,6 +24,17 @@ internal sealed partial class TerrainEditor
     private void PaintPlaces(Graphics graphics)
     {
         var selected = SelectedPlace;
+        if (camera.Zoom < .5)
+        {
+            foreach (var place in places)
+            {
+                if (place != selected && (!place.Port || place.TileSprite != 0)) continue;
+                var pos = camera.WorldToScreen(place.Position);
+                if (place == selected) graphics.DrawEllipse(Pens.White, (float)pos.X - 5, (float)pos.Y - 5, 10, 10);
+                graphics.FillRectangle(Brushes.Gold, (float)pos.X, (float)pos.Y, 2, 2);
+            }
+            return;
+        }
         if (selected is { TileSprite: > 0 })
         {
             var corner = camera.WorldToScreen(selected.Position);
@@ -66,7 +77,7 @@ internal sealed partial class TerrainEditor
             ClickDockTile(DockTileOrigin(point), names);
             return;
         }
-        var nearest = names.Select((place, index) => (index, Distance: place.Position.Distance(point)))
+        var nearest = names.Select((place, index) => (index, Distance: map.Distance(place.Position, point)))
             .Where(candidate => candidate.Distance < 12 / camera.Zoom).OrderBy(candidate => candidate.Distance).FirstOrDefault((-1, 0d));
         if (nearest.Item1 >= 0) placesList.SelectedIndex = nearest.Item1;
     }
@@ -141,9 +152,9 @@ internal sealed partial class TerrainEditor
         {
             camera.SetZoom(zoom, new(view.Width / 2d, view.Height / 2d));
             var center = camera.Center;
-            NavigationKey(Keys.Right, 0);
-            NavigationKey(Keys.W, 0);
-            StopPan();
+            navigation.NavigationKey(Keys.Right, 0);
+            navigation.NavigationKey(Keys.W, 0);
+            navigation.StopPan();
             var screen = camera.WorldToScreen(center);
             if (screen.X != view.Width / 2d - 192 || screen.Y != view.Height / 2d + 144)
                 throw new InvalidOperationException($"地图在 {zoom}× 下的键盘平移距离错误。");
@@ -248,18 +259,18 @@ internal sealed partial class TerrainEditor
             var bounds = NavigationBounds();
             var previous = Snapshot();
             var start = camera.Center;
-            NavigationKey(Keys.D, 0);
-            NavigationKey(Keys.D, 40);
-            AdvancePan(100);
+            navigation.NavigationKey(Keys.D, 0);
+            navigation.NavigationKey(Keys.D, 40);
+            navigation.AdvancePan(100);
             if (camera.Center.X != start.X + 24) throw new InvalidOperationException("地图点动或重复按键错误。");
-            AdvancePan(201);
-            NavigationKey(Keys.Up, 201);
-            StopPan();
+            navigation.AdvancePan(201);
+            navigation.NavigationKey(Keys.Up, 201);
+            navigation.StopPan();
             if (camera.Center != new WorldPoint(start.X + 72, start.Y - 24))
                 throw new InvalidOperationException("地图长按平移或向上取整错误。");
-            NavigationKey(Keys.OemMinus | Keys.Shift, 300);
+            navigation.NavigationKey(Keys.OemMinus | Keys.Shift, 300);
             if (camera.Zoom != 4) throw new InvalidOperationException("键盘缩小失败。");
-            NavigationKey(Keys.Add, 301);
+            navigation.NavigationKey(Keys.Add, 301);
             Navigate(new(bounds.Right, bounds.Bottom), PointF.Empty);
             var frame = ViewportBounds(bounds);
             if (bounds.IsEmpty || Math.Abs(frame.Right - bounds.Right) > .01 ||
@@ -270,6 +281,23 @@ internal sealed partial class TerrainEditor
         using var image = new Bitmap(Width, Height);
         DrawToBitmap(image, new Rectangle(Point.Empty, image.Size));
         image.Save(output);
+        var worldPath = Path.Combine(charts, "world.chart");
+        if (!testPlaces && File.Exists(worldPath))
+        {
+            var chart = RegionalChart.Load(worldPath);
+            map = new(chart.Terrain, true, chart.WrapX);
+            places = chart.Places;
+            ResetHistory(worldPath);
+            foreach (double scale in new[] { 0d, .5 })
+            {
+                camera.SelectScale(map, scale, default);
+                camera.Center = scale == 0 ? new(map.Width * .75, map.Height / 2) : new(0, map.Height * .135);
+                camera.Constrain(map);
+                view.Refresh();
+                DrawToBitmap(image, new Rectangle(Point.Empty, image.Size));
+                image.Save(Path.Combine(Path.GetDirectoryName(output)!, scale == 0 ? "world-fit.png" : "world-edge.png"));
+            }
+        }
         baseline = Snapshot();
     }
 }

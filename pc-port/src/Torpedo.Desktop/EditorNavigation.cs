@@ -1,15 +1,21 @@
+using Torpedo.Core;
+
 namespace Torpedo.Desktop;
 
-internal sealed partial class TerrainEditor
+internal sealed class EditorNavigation : IDisposable
 {
     private readonly System.Windows.Forms.Timer panTimer = new() { Interval = 15 };
     private readonly Dictionary<Keys, long> heldPanKeys = [];
     private readonly Dictionary<Keys, long> panSteps = [];
 
-    private void BindNavigationKeys()
+    // Resolve the live canvas and chart after a file load or renderer fallback.
+    private readonly Func<(Control View, Camera Camera, LegacyMap Map)> current;
+
+    public EditorNavigation(Form owner, Func<(Control, Camera, LegacyMap)> current)
     {
+        this.current = current;
         panTimer.Tick += (_, _) => AdvancePan(Environment.TickCount64);
-        KeyUp += (_, e) =>
+        owner.KeyUp += (_, e) =>
         {
             if (!heldPanKeys.ContainsKey(e.KeyCode)) return;
             AdvancePan(Environment.TickCount64);
@@ -18,10 +24,12 @@ internal sealed partial class TerrainEditor
             if (heldPanKeys.Count == 0) panTimer.Stop();
             e.Handled = true;
         };
-        Deactivate += (_, _) => StopPan();
+        owner.Deactivate += (_, _) => StopPan();
     }
 
-    private void StopPan()
+    public void Dispose() => panTimer.Dispose();
+
+    internal void StopPan()
     {
         panTimer.Stop();
         heldPanKeys.Clear();
@@ -37,12 +45,13 @@ internal sealed partial class TerrainEditor
         _ => Point.Empty
     };
 
-    private bool NavigationKey(Keys data, long now)
+    internal bool NavigationKey(Keys data, long now)
     {
         if ((data & (Keys.Control | Keys.Alt)) != 0) return false;
         var key = data & Keys.KeyCode;
         if (key is Keys.Oemplus or Keys.Add or Keys.OemMinus or Keys.Subtract)
         {
+            var view = current().View;
             ZoomView(key is Keys.Oemplus or Keys.Add, view.Width / 2d, view.Height / 2d);
             return true;
         }
@@ -56,7 +65,7 @@ internal sealed partial class TerrainEditor
         return true;
     }
 
-    private void AdvancePan(long now)
+    internal void AdvancePan(long now)
     {
         int x = 0, y = 0;
         foreach (var (key, start) in heldPanKeys)
@@ -71,18 +80,18 @@ internal sealed partial class TerrainEditor
         }
         if (x == 0 && y == 0) return;
         // One major grid cell at maximum zoom, constant screen travel at lower zooms.
-        double step = 24d * Torpedo.Core.Camera.ZoomLevels[^1] / camera.Zoom;
+        var (view, camera, map) = current();
+        double step = 24d * Camera.ZoomLevels[^1] / camera.Zoom;
         camera.Center = new(camera.Center.X + step * x, camera.Center.Y + step * y);
-        camera.ClampToWorld(map.Width, map.Height);
+        camera.Constrain(map);
         view.Invalidate();
     }
 
-    private void ZoomView(bool closer, double x, double y)
+    internal void ZoomView(bool closer, double x, double y)
     {
-        var levels = Torpedo.Core.Camera.ZoomLevels;
-        camera.SetZoom(closer ? levels.FirstOrDefault(v => v > camera.Zoom, levels[^1]) :
-            levels.LastOrDefault(v => v < camera.Zoom, levels[0]), new(x, y));
-        camera.ClampToWorld(map.Width, map.Height);
+        var (view, camera, map) = current();
+        camera.Width = view.Width; camera.Height = view.Height;
+        camera.SelectScale(map, camera.NextScale(map, closer), new(x, y));
         view.Invalidate();
     }
 }
