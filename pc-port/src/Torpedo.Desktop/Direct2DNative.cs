@@ -166,11 +166,21 @@ internal static unsafe class Direct2DNative
     {
         var props = new D2D1_STROKE_STYLE_PROPERTIES
         {
-            StartCap = 0, EndCap = 0, DashCap = 0, LineJoin = 0, MiterLimit = 10f,
-            DashStyle = dashStyle, DashOffset = 0f,
+            StartCap = 0, EndCap = 0, DashCap = 1, LineJoin = 0, MiterLimit = 10f,
+            DashStyle = dashStyle == 2 ? 5 : dashStyle, DashOffset = 0f,
         };
         var fn = (delegate* unmanaged[Stdcall]<IntPtr, D2D1_STROKE_STYLE_PROPERTIES*, float*, uint, out IntPtr, int>)VTableSlot(d2dFactory, 11);
-        int hr = fn(d2dFactory, &props, null, 0, out var style);
+        int hr;
+        IntPtr style;
+        if (dashStyle == 2)
+        {
+            float* dashes = stackalloc float[2] { 1f, 2f };
+            hr = fn(d2dFactory, &props, dashes, 2, out style);
+        }
+        else
+        {
+            hr = fn(d2dFactory, &props, null, 0, out style);
+        }
         if (hr < 0) Marshal.ThrowExceptionForHR(hr);
         return style;
     }

@@ -107,7 +107,7 @@ internal sealed class Direct2DSeaCanvas : SeaCanvasBase
         foreach (var img in images.Values) img.Dispose();
     }
 
-    public void Recenter() { Follow = true; Camera.Width = Width; Camera.Height = Height; Camera.UpdateFollow(game, 0, true); Invalidate(); Changed?.Invoke(); }
+    public override void Recenter() { Follow = true; Camera.Width = Width; Camera.Height = Height; Camera.UpdateFollow(game, 0, true); Invalidate(); Changed?.Invoke(); }
     public void AdvanceCamera(double seconds)
     {
         Simulation.AdvanceEffects(navigationRipples, seconds, 64);
@@ -973,7 +973,7 @@ internal sealed class Direct2DSeaCanvas : SeaCanvasBase
             overlayLabels.Add((text, new Rectangle(lx, ly, width, height), color));
         }
 
-        if (EditorMode && game.State.ShowEventBoundaries)
+        if (game.State.ShowEventBoundaries)
         {
             VisitEventBoundaries(game, (position, shape, width, height, color, label) =>
             {
@@ -983,24 +983,6 @@ internal sealed class Direct2DSeaCanvas : SeaCanvasBase
                 if (DrawBoundary(at, rx, ry, shape == 0, color, DashStyle.Dash))
                     AddLabel(label, at.X - rx, at.Y - ry, color);
             });
-        }
-        else if (game.State.ShowEventBoundaries)
-        {
-            foreach (var item in game.State.Events)
-            {
-                if (!item.Exists || !item.Enabled) continue;
-                var e = item.Definition;
-                if (((e.Flags & 7) == 0 && e.Type != 4) || ((e.Flags & 16) != 0 && e.Type != 4)) continue;
-                if (e.Shape is < 0 or > 2) continue;
-                var at = Camera.WorldToScreen(e.Position);
-                double reach = (e.Type == 4 && !item.Generated ? 208 + Math.Max(e.Width, e.Height) / 2d : Math.Max(e.Width, e.Height)) * Camera.Zoom;
-                if (at.X + reach < 0 || at.X - reach > Width || at.Y + reach * .75 < 0 || at.Y - reach * .75 > Height) continue;
-                Color c = e.Type switch { 0 or 1 => Color.Cyan, 3 or 11 => Color.OrangeRed, 4 => Color.Yellow, 16 => Color.HotPink, _ => Color.LightGreen };
-                float rx = (float)((e.Shape == 0 ? e.Width : e.Width / 2) * Camera.Zoom);
-                float ry = (float)((e.Shape == 0 ? e.Width : e.Height / 2) * Camera.Zoom * .75);
-                if (DrawBoundary(at, rx, ry, e.Shape == 0, c, DashStyle.Dash))
-                    AddLabel($"#{item.Id} 事件", at.X - rx, at.Y - ry, c);
-            }
         }
 
         if (game.State.ShowDetectionRanges)
@@ -1026,6 +1008,22 @@ internal sealed class Direct2DSeaCanvas : SeaCanvasBase
                 Ring(p, Simulation.OtherShipDetectionRange(ship), Color.WhiteSmoke, DashStyle.DashDot, id + "友舰发现", 3);
                 Ring(p, Simulation.GunRange(ship), Color.Orange, DashStyle.DashDotDot, id + "炮击", 4);
                 if (ship.Type <= 5) Ring(p, 48, Color.HotPink, DashStyle.Dot, id + "深弹接近", 5);
+            }
+            if (!game.State.ShowEventBoundaries)
+            {
+                foreach (var item in game.State.Events)
+                {
+                    if (!item.Exists || !item.Enabled || item.Definition.Type != 3) continue;
+                    var area = item.Definition;
+                    var p = Camera.WorldToScreen(area.Position);
+                    if (area.Shape == 0) Ring(p, area.Width, Color.OrangeRed, DashStyle.Dash, "水面空袭触发区", 0);
+                    else if (area.Shape == 1)
+                    {
+                        float rx = (float)(area.Width * Camera.Zoom / 2), ry = (float)(area.Height * Camera.Zoom * .375);
+                        if (DrawBoundary(p, rx, ry, false, Color.OrangeRed, DashStyle.Dash))
+                            AddLabel("水面空袭触发区", p.X - rx, p.Y - ry, Color.OrangeRed);
+                    }
+                }
             }
             double cx = game.OriginalReferenceCenter.X, cy = game.OriginalReferenceCenter.Y;
             DrawBoundary(Camera.WorldToScreen(new(cx, cy)), (float)(103 * Camera.Zoom), (float)(89.25 * Camera.Zoom), false, Color.Gold, DashStyle.Dash);
@@ -1164,7 +1162,7 @@ internal sealed class Direct2DSeaCanvas : SeaCanvasBase
         if (game.State.NavigationMode == NavigationMode.Target)
         {
             navigationRipples.Add(new(target, 0, 16, .75));
-            game.NavigateTo(target);
+            game.NavigateTo(target, background: true);
         }
         else game.Execute(new(CommandKind.Heading, MouseBearing(target)));
         Changed?.Invoke(); Invalidate();

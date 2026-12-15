@@ -21,6 +21,7 @@ tables = [
     (m, 'var_byte_arr_l', 'TurnRate', False),
     (m, 'var_byte_arr_m', 'Speed', False),
     (m, 'var_byte_arr_n', 'TypeMap', False),
+    (m, 'var_short_arr_g', 'VesselNameIds', False),
     (m, 'r', 'MissionResources', False),
     (m, 'var_short_arr_m', 'BriefingIds', False),
     (m, 'var_byte_arr_g', 'HarbourX', False),

@@ -50,6 +50,96 @@ Assert(worldCopy.Columns == 2401 && worldCopy.Rows == 1201 && worldCopy.DepthAt(
     Assert(lens.ExtraStrip == 1 && lens.WorldToScreen(new(4, 500)).X == 714, "东侧拼接");
     globe.PaintDepth(4800, 20, 3);
     Assert(globe.DepthAt(-1, 240) == 3 && globe.DepthAt(0, 240) == 3 && !worldMap.WrapX, "边界地形同步与普通地图隔离");
+    foreach (var size in new[] { (1400, 500), (500, 1400) })
+    {
+        var bounded = new Camera { Width = size.Item1, Height = size.Item2 };
+        bounded.SelectScale(content.Map, 0, default);
+        foreach (int edge in new[] { -1, 1 })
+        {
+            bounded.Center = new(edge * 50000, edge * 50000);
+            bounded.Constrain(content.Map);
+            var a = bounded.ScreenToWorld(default);
+            var b = bounded.ScreenToWorld(new(bounded.Width, bounded.Height));
+            Assert(!bounded.Wrapping && a.X >= -.001 && a.Y >= -.001 &&
+                b.X <= content.Map.Width + .001 && b.Y <= content.Map.Height + .001, "非循环地图边缘不得露出图外区域");
+        }
+    }
+    var traffic = new Simulation(content);
+    traffic.StartRegion(LegacyMap.CreateBlank(81, 61), "通航测试");
+    traffic.State.Events.Clear();
+    traffic.State.Depth = Depth.Surface;
+    traffic.State.NavigationMode = NavigationMode.Target;
+    traffic.Player.Position = new(300, 600);
+    traffic.Player.Heading = 0;
+    traffic.Execute(new(CommandKind.Reload));
+    var station = new Vessel { Id = 1, Type = 14, Active = true, Anchored = true, Health = 50,
+        Position = new(900, 600), Heading = 90 };
+    traffic.State.Vessels.Add(station);
+    var finish = new WorldPoint(1500, 600);
+    Assert(traffic.NavigateTo(finish) && traffic.State.NavigationPath.Count > 1, "满载时绕开会中断快进的补给区");
+    traffic.State.Ammunition--;
+    Assert(traffic.NavigateTo(finish) && traffic.State.NavigationPath.Count == 1, "缺弹时允许靠近补给区");
+    station.Type = 10;
+    for (int i = 0; i < 2400 && traffic.State.NavigationTarget != null; i++) traffic.Step(.05);
+    Assert(traffic.Player.Health > 0 && traffic.Player.Position == finish, "水面导航绕行停泊船只");
+    traffic.Player.Position = new(300, 600);
+    traffic.Player.Heading = 0;
+    traffic.Player.Speed = 15;
+    station.Position = new(338, 562);
+    station.Speed = 15;
+    Assert(traffic.NavigateTo(finish), "交叉航线设置");
+    traffic.Step(.01);
+    Assert(traffic.State.Throttle == 0, "交叉航线未减速让行");
+    station.Position = new(390, 600);
+    station.Heading = 180;
+    traffic.Step(.01);
+    Assert(traffic.State.NavigationPath.Count > 1, "迎面来船应提前侧向绕行");
+    // Two offset headlands force a pair of opposite bends with a short link.
+    var bends = new Simulation(content);
+    bends.StartRegion(LegacyMap.CreateBlank(81, 61), "连续弯道");
+    bends.State.Events.Clear();
+    bends.State.Depth = Depth.Surface;
+    bends.State.NavigationMode = NavigationMode.Target;
+    bends.Player.Position = new(300, 600);
+    for (int y = 0; y < 120; y++)
+    {
+        if (y <= 51) bends.Map.PaintDepth(42, y, 3);
+        if (y >= 49) bends.Map.PaintDepth(48, y, 3);
+    }
+    var destination = new WorldPoint(816, 600);
+    Assert(bends.NavigateTo(destination) && bends.State.NavigationPath.Count > 2, "连续弯道规划");
+    bends.Player.Heading = Simulation.PreciseBearing(bends.Player.Position, bends.State.NavigationPath[0]);
+    bends.Player.Speed = bends.State.Submarine.MaximumSpeed;
+    for (int i = 0; i < 4000 && bends.State.NavigationTarget != null; i++)
+    {
+        bends.Step(1d / 60);
+        if (bends.Player.Position.X < 720)
+            Assert(bends.State.Throttle == 4, "可全速通过的连续弯道不应反复换挡");
+    }
+    Assert(bends.Player.Position == destination, "连续过弯后到达目的地");
+    // A one-sample lip is traversable on-axis. Keep moving while aligning.
+    var channel = new Simulation(content);
+    channel.StartRegion(LegacyMap.CreateBlank(41, 41), "窄口进弯");
+    channel.State.Events.Clear();
+    channel.State.Depth = Depth.Surface;
+    channel.State.NavigationMode = NavigationMode.Target;
+    for (int x = 28; x <= 40; x++)
+    for (int y = 28; y <= 40; y++)
+        if (x <= 29 || x >= 39 || y >= 39 || y == 28 || y == 29 && x != 34)
+            channel.Map.PaintDepth(x, y, 3);
+    channel.Player.Position = new(456, 396);
+    channel.Player.Heading = 215;
+    var channelEnd = new WorldPoint(408, 180);
+    Assert(channel.NavigateTo(channelEnd), "窄口航线规划");
+    bool enteredChannel = false;
+    for (int i = 0; i < 3000 && channel.State.NavigationTarget != null; i++)
+    {
+        channel.Step(1d / 60);
+        if (channel.Player.Position.Distance(new(408, 348)) >= 24) continue;
+        enteredChannel = true;
+        Assert(channel.Player.Speed > 0, "窄口对正时不应强制停车");
+    }
+    Assert(enteredChannel && channel.Player.Position == channelEnd, $"窄口动态通过 {channel.Player.Position} {channel.State.NavigationPath.Count}");
     var voyage = new Simulation(content);
     voyage.StartRegion(LegacyMap.CreateBlank(81, 61), "环航", true);
     lens.SelectScale(voyage.Map, 0, default);
@@ -70,6 +160,48 @@ Assert(worldCopy.Columns == 2401 && worldCopy.Rows == 1201 && worldCopy.DepthAt(
         Assert(voyage.Map.WrapX, "存档保留东西循环");
     }
     finally { File.Delete(wrapSave); }
+
+    voyage.State.Events.Clear();
+    voyage.State.Depth = Depth.Surface;
+    voyage.Player.Position = new(120, 300);
+    voyage.Player.Speed = 0;
+    for (int y = 20; y <= 30; y++) voyage.Map.PaintDepth(0, y, 3);
+    var beyond = new WorldPoint(voyage.Map.Width - 120, 300);
+    Assert(voyage.NavigateTo(beyond, background: true) && voyage.PlanningCourse, "跨界绕岛异步规划");
+    Assert(voyage.NavigateTo(new(240, 300), background: true) && !voyage.PlanningCourse, "新目标取消旧规划");
+    Assert(voyage.NavigateTo(beyond, background: true), "重新规划绕岛航路");
+    for (int i = 0; i < 2000 && voyage.PlanningCourse; i++) { Thread.Sleep(1); voyage.Step(.01); }
+    Assert(voyage.State.NavigationPath.Count > 1 && voyage.RemainingCourseDistance is > 240 and < 400, "向西跨界绕岛航程");
+    for (int i = 0; i < 1500 && voyage.State.NavigationTarget != null; i++) voyage.Step(.05);
+    Assert(voyage.Player.Position == beyond && voyage.Player.Speed == 0, "绕岛后跨界到达");
+    voyage.Player.Position = new(300, 300);
+    voyage.Player.Heading = 90;
+    Assert(voyage.NavigateTo(new(700, 300)), "直角转向起航");
+    voyage.Step(1d / 60);
+    Assert(voyage.Player.Heading < 90 && voyage.Player.Speed > 0, "大角度转向时应并行起步");
+    voyage.Player.Speed = voyage.State.Submarine.MaximumSpeed;
+    double beforeTurn = voyage.Player.Heading;
+    voyage.Step(1d / 60);
+    Assert(voyage.Player.Heading < beforeTurn && voyage.Player.Speed < voyage.State.Submarine.MaximumSpeed,
+        "转弯时应同时减速");
+    // A small course correction must not disengage cruise or automatic fast-forward.
+    voyage.Player.Position = new(300, 300);
+    voyage.Player.Speed = voyage.State.Submarine.MaximumSpeed;
+    voyage.Player.Heading = 0;
+    voyage.State.NavigationTarget = new(620, 320);
+    voyage.State.NavigationPath = [new(350, 300), new(620, 320)];
+    for (int i = 0; i < 360 && voyage.Player.Position.X < 385; i++)
+    {
+        voyage.Step(1d / 60);
+        Assert(voyage.State.Throttle == 4, "缓弯航点不应自动降挡");
+    }
+    Assert(voyage.Player.Position.X >= 385 && voyage.State.NavigationPath.Count == 1, "保持巡航通过缓弯");
+    voyage.StartRegion(LegacyMap.CreateBlank(401, 401), "长航线检查", true);
+    voyage.State.Depth = Depth.Surface;
+    voyage.Player.Position = new(120, 4200);
+    for (int y = 0; y < 640; y++) voyage.Map.PaintDepth(0, y, 3);
+    Assert(voyage.NavigateTo(new(voyage.Map.Width - 120, 4200)) &&
+        voyage.RemainingCourseDistance is > 6900 and < 8000, "大范围绕行跨界不能被旧搜索上限截断");
 }
 Assert(content.Missions.Count == 16, "关卡数量");
 foreach (var mission in content.Missions) Console.WriteLine($"{mission.File}: {mission.Ships.Length} vessels, {mission.Events.Length} events, {mission.Routes.Length} routes");

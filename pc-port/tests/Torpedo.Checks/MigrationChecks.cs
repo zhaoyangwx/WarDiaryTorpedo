@@ -18,6 +18,41 @@ internal static class MigrationChecks
         {
             for (int i = 0; i < (int)(seconds * 60); i++) { game.AdvancePresentation(1d / 60); game.Step(1d / 60); }
         }
+        var guard = Isolated();
+        Check(guard.VesselName(7) == content.Chinese[86] && guard.VesselName(8) == content.Chinese[86] &&
+            guard.VesselName(13) == content.Chinese[86] && guard.VesselName(14) == content.Chinese[122],
+            "油轮和补给船名称必须使用原版索引，不能误用战斗机提示");
+        guard.Execute(new(CommandKind.SetAimMode, 0));
+        guard.Execute(new(CommandKind.FireProtection));
+        Check(!guard.AimGuideVisible && !guard.Execute(new(CommandKind.Fire)) && guard.State.ReloadSeconds == 0, "无准线保护");
+        guard.Execute(new(CommandKind.GodMode));
+        Check(!guard.Execute(new(CommandKind.Fire)), "无敌不能绕过无准线保护");
+        guard.Execute(new(CommandKind.GodMode));
+        guard.Execute(new(CommandKind.SetAimMode, 1));
+        guard.State.AttackMode = true;
+        guard.State.AimOffset = 0;
+        var ally = new Vessel { Id = 1, Type = 10, Position = new(water.X + 85, water.Y), Health = 10 };
+        guard.State.Vessels.Add(ally);
+        int stock = guard.State.Ammunition;
+        Check(!guard.Execute(new(CommandKind.Fire)) && guard.State.ReloadSeconds == 0 && guard.State.Ammunition == stock &&
+            guard.State.Torpedoes.Count == 0 && guard.State.FireAnimationSeconds == 0, "友船保护不能触发发射副作用");
+        var settingsPath = Path.Combine(root, "work", "checks", "fire-settings.json");
+        guard.SavePreferences(settingsPath);
+        var restoredGuard = Isolated();
+        restoredGuard.LoadPreferences(settingsPath);
+        Check(restoredGuard.State.FireProtection, "开火保护设置未恢复");
+        ally.Heading = 90;
+        ally.Speed = guard.State.Submarine.ManualTorpedoSpeed / 2;
+        ally.Position = new(water.X + 100, water.Y - (water.X + 100 - guard.LaunchPosition.X) / 2);
+        int messages = guard.State.Log.Count;
+        Check(!guard.RepeatFire() && guard.State.Log.Count == messages && guard.State.ReloadSeconds == 0, "连发未保护横穿友船");
+        ally.Heading = 270;
+        Check(guard.RepeatFire() && !guard.RepeatFire() && guard.State.Torpedoes.Count == 1, "友船驶离后未恢复连发或忽略冷却");
+        guard.State.ReloadSeconds = 0;
+        ally.Position = new(water.X + 85, water.Y);
+        ally.Speed = 0;
+        guard.Execute(new(CommandKind.GodMode));
+        Check(guard.Execute(new(CommandKind.Fire)), "无敌下友船不应阻挡");
         var game = Isolated();
         var firstGoal = new WorldPoint(water.X + 24, water.Y);
         var nextGoal = new WorldPoint(water.X + 48, water.Y);

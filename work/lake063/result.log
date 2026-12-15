@@ -1,0 +1,46 @@
+sea 1 7698534 6
+284 15 2 [ 8 ] [ 'Ocean Falls' ] { X: 8304, Y: 6024 }
+307 15 1 [ 8 ] [ 'Piraeus' ] { X: 32544, Y: 8208 }
+309 41 2 [ 8 ] [ 'Patras' ] { X: 32392, Y: 8280 }
+320 7 1 [ 8 ] [ '宁波' ] { X: 48252, Y: 9672 }
+360 8 1 [ 8 ] [ 'Auckland' ] { X: 56760, Y: 20316 }
+404 30 3 [ 8 ] [ 'Punta Arenas' ] { X: 17184, Y: 22812 }
+1606 { X: 8304, Y: 6024 } -1 -1 true true false
+1607 { X: 8316, Y: 6048 } -1 -1 true true false
+1838 { X: 32544, Y: 8208 } -1 -1 true true false
+1832 { X: 32392, Y: 8280 } -1 -1 true true false
+1833 { X: 32352, Y: 8256 } -1 -1 true true false
+1109 { X: 48252, Y: 9672 } -1 -1 true true false
+644 { X: 56760, Y: 20316 } -1 -1 true true false
+2487 { X: 17184, Y: 22812 } -1 -1 true true false
+2488 { X: 17208, Y: 22824 } -1 -1 true true false
+2489 { X: 17232, Y: 22812 } -1 -1 true true false
+refs 0 0
+nonsea route points [ [ '0', 0 ] ]
+inland events [
+  [ 221, 3 ],
+  [ 367, 3 ],
+  [ 368, 3 ],
+  [ 514, 3 ],
+  [ 552, 3 ],
+  [ 599, 3 ],
+  [ 743, 3 ]
+]
+inland ports [ 'Rio de Janeiro', 'Tromso', 'Narvik', 'Cordova' ]
+black sea [
+  [ 'Odessa', -1 ],
+  [ 'Batumi', 1 ],
+  [ 'Sevastopol', 1 ],
+  [ 'Novorossiysk', -1 ]
+]
+largest [
+  [ '1', 7698534 ],
+  [ '293', 7635 ],
+  [ '333', 175 ],
+  [ '176', 91 ],
+  [ '270', 68 ],
+  [ '407', 60 ],
+  [ '74', 52 ],
+  [ '97', 48 ]
+]
+remaining 3638 supplies 220

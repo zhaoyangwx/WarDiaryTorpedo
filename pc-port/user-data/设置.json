@@ -5,9 +5,10 @@
   "SystemMidi": true,
   "ManualAim": false,
   "GodMode": true,
+  "FireProtection": true,
   "NoticeMode": 0,
   "NavigationMode": 1,
-  "PreventSurface": false,
+  "PreventSurface": true,
   "AutoFast": true,
   "ShowHudOverlay": false,
   "RenderEngine": 1

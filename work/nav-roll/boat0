@@ -1,0 +1,10 @@
+fps=60 end=32604 min=1.40 residual=0.0 time=23.28
+fps=75 end=32604 min=1.24 residual=0.0 time=23.29
+fps=100 end=32604 min=1.20 residual=0.0 time=23.30
+fps=144 end=32604 min=1.08 residual=0.0 time=23.33
+fps=200 end=32604 min=1.11 residual=0.0 time=23.32
+fps=60 end=32568 min=8.60 residual=0.0 time=20.87
+fps=75 end=32568 min=8.60 residual=0.0 time=20.85
+fps=100 end=32568 min=8.46 residual=0.0 time=20.87
+fps=144 end=32568 min=8.50 residual=0.0 time=20.85
+fps=200 end=32568 min=8.49 residual=0.0 time=20.89

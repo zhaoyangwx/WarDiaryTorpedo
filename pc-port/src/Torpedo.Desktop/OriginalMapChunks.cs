@@ -60,6 +60,15 @@ internal sealed partial class OriginalArt
                 }
                 cached.LastFrame = frame;
                 mapChunks[(x, y)] = cached;
+                if (zoom * 2 != Math.Truncate(zoom * 2))
+                {
+                    // Adjacent chunks share rounded edges at fractional fit scales.
+                    int X(int pixel) => originX + (int)Math.Round((x * MapChunkSize * 24 + pixel) * zoom);
+                    int Y(int pixel) => originY + (int)Math.Round((y * MapChunkSize * 18 + pixel) * zoom);
+                    var dest = Rectangle.FromLTRB(X(0), Y(0), X(cached.Image.Width), Y(cached.Image.Height));
+                    graphics.DrawImage(cached.Image, dest, new Rectangle(Point.Empty, cached.Image.Size), GraphicsUnit.Pixel);
+                    continue;
+                }
                 DrawMapBitmap(graphics, zoom == .5 ? cached.HalfSize! : cached.Image,
                     originX + (int)(x * stepX), originY + (int)(y * stepY), zoom == .5 ? 1 : zoom, viewport);
             }
@@ -101,9 +110,10 @@ internal sealed partial class OriginalArt
         return Color.FromArgb(r / count, gSum / count, b / count).ToArgb();
     }).ToArray();
 
-    internal static Bitmap TerrainOverview(LegacyMap map, Size size, int[]? palette = null)
+    internal static Bitmap TerrainOverview(LegacyMap map, Size size, int[]? palette = null, RectangleF? area = null)
     {
         palette ??= OverviewColors;
+        var region = area ?? new RectangleF(0, 0, map.Width, map.Height);
         var image = new Bitmap(size.Width, size.Height);
         var data = image.LockBits(new Rectangle(Point.Empty, size), System.Drawing.Imaging.ImageLockMode.WriteOnly, image.PixelFormat);
         try
@@ -112,8 +122,8 @@ internal sealed partial class OriginalArt
             for (int y = 0; y < size.Height; y++)
             {
                 for (int x = 0; x < size.Width; x++)
-                    row[x] = palette[map.DepthAt((x + .5) * map.Width / size.Width,
-                        (y + .5) * map.Height / size.Height)];
+                    row[x] = palette[map.DepthAt(region.X + (x + .5) * region.Width / size.Width,
+                        region.Y + (y + .5) * region.Height / size.Height)];
                 System.Runtime.InteropServices.Marshal.Copy(row, 0, data.Scan0 + y * data.Stride, size.Width);
             }
         }

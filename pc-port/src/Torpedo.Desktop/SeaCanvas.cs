@@ -57,7 +57,7 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
             return p.X >= -128 && p.Y >= -128 && p.X <= Width + 128 && p.Y <= Height + 128;
         };
     }
-    public void Recenter() { Follow = true; Camera.Width = Width; Camera.Height = Height; Camera.UpdateFollow(game, 0, true); Invalidate(); Changed?.Invoke(); }
+    public override void Recenter() { Follow = true; Camera.Width = Width; Camera.Height = Height; Camera.UpdateFollow(game, 0, true); Invalidate(); Changed?.Invoke(); }
     public void AdvanceCamera(double seconds)
     {
         Simulation.AdvanceEffects(navigationRipples, seconds, 64);
@@ -375,7 +375,7 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
         if (game.State.NavigationMode == NavigationMode.Target)
         {
             navigationRipples.Add(new(target, 0, 16, .75));
-            game.NavigateTo(target);
+            game.NavigateTo(target, background: true);
         }
         else game.Execute(new(CommandKind.Heading, MouseBearing(target)));
         Changed?.Invoke(); Invalidate();

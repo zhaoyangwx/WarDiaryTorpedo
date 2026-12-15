@@ -1,0 +1,179 @@
+[
+  {
+    "Name": "wide",
+    "ClientWidth": 2880,
+    "ClientHeight": 1800,
+    "DeviceDpi": 192,
+    "InterfaceScale": 1,
+    "Compact": false,
+    "Scene": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 12,
+        "Y": 176
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 2204,
+        "Height": 1176
+      },
+      "X": 12,
+      "Y": 176,
+      "Width": 2204,
+      "Height": 1176,
+      "Left": 12,
+      "Top": 176,
+      "Right": 2216,
+      "Bottom": 1352,
+      "IsEmpty": false
+    },
+    "Dashboard": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 2228,
+        "Y": 176
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 640,
+        "Height": 1612
+      },
+      "X": 2228,
+      "Y": 176,
+      "Width": 640,
+      "Height": 1612,
+      "Left": 2228,
+      "Top": 176,
+      "Right": 2868,
+      "Bottom": 1788,
+      "IsEmpty": false
+    }
+  },
+  {
+    "Name": "compact",
+    "ClientWidth": 1920,
+    "ClientHeight": 1280,
+    "DeviceDpi": 192,
+    "InterfaceScale": 1,
+    "Compact": true,
+    "Scene": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 12,
+        "Y": 248
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 1896,
+        "Height": 246
+      },
+      "X": 12,
+      "Y": 248,
+      "Width": 1896,
+      "Height": 246,
+      "Left": 12,
+      "Top": 248,
+      "Right": 1908,
+      "Bottom": 494,
+      "IsEmpty": false
+    },
+    "Dashboard": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 12,
+        "Y": 648
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 1896,
+        "Height": 426
+      },
+      "X": 12,
+      "Y": 648,
+      "Width": 1896,
+      "Height": 426,
+      "Left": 12,
+      "Top": 648,
+      "Right": 1908,
+      "Bottom": 1074,
+      "IsEmpty": false
+    }
+  },
+  {
+    "Name": "large-ui",
+    "ClientWidth": 3840,
+    "ClientHeight": 2160,
+    "DeviceDpi": 192,
+    "InterfaceScale": 1.5,
+    "Compact": true,
+    "Scene": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 18,
+        "Y": 264
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 3804,
+        "Height": 661
+      },
+      "X": 18,
+      "Y": 264,
+      "Width": 3804,
+      "Height": 661,
+      "Left": 18,
+      "Top": 264,
+      "Right": 3822,
+      "Bottom": 925,
+      "IsEmpty": false
+    },
+    "Dashboard": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 18,
+        "Y": 1156
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 3804,
+        "Height": 660
+      },
+      "X": 18,
+      "Y": 1156,
+      "Width": 3804,
+      "Height": 660,
+      "Left": 18,
+      "Top": 1156,
+      "Right": 3822,
+      "Bottom": 1816,
+      "IsEmpty": false
+    }
+  },
+  {
+    "Name": "notice",
+    "Bounds": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 24,
+        "Y": 584
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 2180,
+        "Height": 520
+      },
+      "X": 24,
+      "Y": 584,
+      "Width": 2180,
+      "Height": 520,
+      "Left": 24,
+      "Top": 584,
+      "Right": 2204,
+      "Bottom": 1104,
+      "IsEmpty": false
+    },
+    "Visible": true,
+    "ZOrder": 0,
+    "Count": 1
+  }
+]

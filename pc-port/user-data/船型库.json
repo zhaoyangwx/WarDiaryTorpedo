@@ -118,7 +118,7 @@
       "Name": "\u9ED1\u9C7C\u53F7",
       "Hull": 2,
       "Parameters": {
-        "MaximumSpeed": 50,
+        "MaximumSpeed": 100,
         "TurnRate": 120,
         "MaximumHealth": 99,
         "Acceleration": 16,

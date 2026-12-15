@@ -1,0 +1,26 @@
+    var traffic = new Simulation(content);
+    traffic.StartRegion(LegacyMap.CreateBlank(81, 61), "通航测试");
+    traffic.State.Events.Clear();
+    traffic.State.Depth = Depth.Surface;
+    traffic.State.NavigationMode = NavigationMode.Target;
+    traffic.Player.Position = new(300, 600);
+    traffic.Player.Heading = 0;
+    traffic.Execute(new(CommandKind.Reload));
+    var station = new Vessel { Id = 1, Type = 14, Active = true, Anchored = true, Health = 50,
+        Position = new(900, 600), Heading = 90 };
+    traffic.State.Vessels.Add(station);
+    var finish = new WorldPoint(1500, 600);
+    Assert(traffic.NavigateTo(finish) && traffic.State.NavigationPath.Count > 1, "满载时绕开会中断快进的补给区");
+    traffic.State.Ammunition--;
+    Assert(traffic.NavigateTo(finish) && traffic.State.NavigationPath.Count == 1, "缺弹时允许靠近补给区");
+    station.Type = 10;
+    for (int i = 0; i < 2400 && traffic.State.NavigationTarget != null; i++) traffic.Step(.05);
+    Assert(traffic.Player.Health > 0 && traffic.Player.Position == finish, "水面导航绕行停泊船只");
+    traffic.Player.Position = new(300, 600);
+    traffic.Player.Heading = 0;
+    traffic.Player.Speed = 15;
+    station.Position = new(338, 562);
+    station.Speed = 15;
+    Assert(traffic.NavigateTo(finish), "交叉航线设置");
+    traffic.Step(.01);
+    Assert(traffic.State.Throttle == 0, "交叉航线未减速让行");

@@ -7,24 +7,29 @@ public sealed partial class Camera
     public bool IsFit { get; private set; }
     private LegacyMap? wrapMap;
     public bool Wrapping => wrapMap != null;
-    public string ZoomLabel => IsFit ? "全图" : $"{Zoom:0.#####}×";
+    public string ZoomLabel => IsFit ? (Wrapping ? "全图" : "适配") : $"{Zoom:0.#####}×";
 
-    private double FitZoom(double width, double height) =>
-        Width > 0 && Height > 0 ? Math.Min(Width / width, Height / (height * .75)) : Zoom;
+    // A looping world can show a complete revolution. A bounded map must cover the viewport.
+    private double FitZoom(double width, double height, bool loop)
+    {
+        if (Width <= 0 || Height <= 0) return Zoom;
+        double x = Width / width, y = Height / (height * .75);
+        return loop ? Math.Min(x, y) : Math.Max(x, y);
+    }
 
     public void Constrain(LegacyMap map)
     {
         wrapMap = map.WrapX ? map : null;
-        if (Width > 0 && Height > 0 && Zoom <= FitZoom(map.Width, map.Height)) IsFit = true;
+        if (Width > 0 && Height > 0 && Zoom <= FitZoom(map.Width, map.Height, map.WrapX)) IsFit = true;
         ClampToWorld(map.Width, map.Height);
     }
 
-    // Zero selects a live fit so a resize or a splitter drag preserves the whole chart.
+    // Zero selects a live fit so a resize or a splitter drag updates the minimum scale.
     public void SelectScale(LegacyMap map, double scale, WorldPoint anchor)
     {
-        if (scale == 0 || (scale <= FitZoom(map.Width, map.Height)))
+        if (scale == 0 || (scale <= FitZoom(map.Width, map.Height, map.WrapX)))
         {
-            if (!IsFit) Center = new(map.Width / 2d, map.Height / 2d);
+            if (!IsFit && map.WrapX) Center = new(map.Width / 2d, map.Height / 2d);
             IsFit = true;
         }
         else
@@ -34,7 +39,7 @@ public sealed partial class Camera
 
     public double NextScale(LegacyMap map, bool closer)
     {
-        double fit = FitZoom(map.Width, map.Height);
+        double fit = FitZoom(map.Width, map.Height, map.WrapX);
         if (closer) return ScaleSteps.FirstOrDefault(z => z > Zoom, IsFit ? 0 : Zoom);
         if (IsFit) return 0;
         return ScaleSteps.LastOrDefault(z => z < Zoom && z > fit);

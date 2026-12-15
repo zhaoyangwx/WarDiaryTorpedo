@@ -1,0 +1,71 @@
+Singapore: 3 tankers, 4 planned patrol ships, air zone 336
+Bangkok: 3 tankers, 3 planned patrol ships, air zone 324
+Visakhapatnam: 3 tankers, 3 planned patrol ships, air zone 324
+Colombo: 2 tankers, 3 planned patrol ships, air zone 324
+Pondicherry: 2 tankers, 1 planned patrol ships, air zone 276
+Trincomalee: 2 tankers, 3 planned patrol ships, air zone 324
+Bassein: 2 tankers, 1 planned patrol ships, air zone 276
+Malacca: 2 tankers, 2 planned patrol ships, air zone 300
+Songkhla: 2 tankers, 2 planned patrol ships, air zone 300
+Chennai: 2 tankers, 4 planned patrol ships, air zone 336
+Pulau Pinang: 2 tankers, 3 planned patrol ships, air zone 324
+Kakinada: 2 tankers, 2 planned patrol ships, air zone 300
+Galle: 2 tankers, 2 planned patrol ships, air zone 300
+Kemaman: 2 tankers, 1 planned patrol ships, air zone 276
+Convoy 18: (2860,1070) → (2664,1176) → (2556,1176) → (2448,1116) → (2412,816) → (2030,650) → (1740,510) → (1404,540) → (1080,750) → (840,1032) → (600,1464) → (540,1848) → (486,2268)
+Convoy 19: (3240,3024) → (3396,2988) → (3528,3096) → (3732,3216) → (3756,3240) → (3894,3348) → (3936,3384) → (4008,3384) → (4044,3372) → (4080,3408) → (4176,3408)
+Mission x: 15 vessels, 21 events, 4 routes
+tutorial_hard: 1 vessels, 29 events, 1 routes
+tutorial_easy: 1 vessels, 29 events, 1 routes
+Mission 2: 0 vessels, 8 events, 0 routes
+Mission 3: 5 vessels, 10 events, 1 routes
+Mission 5: 5 vessels, 14 events, 3 routes
+Mission 6: 7 vessels, 15 events, 1 routes
+Mission 4: 5 vessels, 13 events, 2 routes
+Mission 12: 3 vessels, 7 events, 1 routes
+Mission 8: 4 vessels, 12 events, 4 routes
+Mission 10: 0 vessels, 3 events, 0 routes
+Mission 11: 4 vessels, 3 events, 1 routes
+Mission 7: 4 vessels, 10 events, 1 routes
+Mission 14: 7 vessels, 13 events, 3 routes
+Mission 13: 5 vessels, 13 events, 1 routes
+Mission 15: 12 vessels, 9 events, 1 routes
+PASS: 原始文件一致；907 精灵；六语言；16 关卡；地图恢复。
+PASS: 4851 个海岸图块与 310464 个深度样本匹配原 Java 参考结果。
+PASS: 扩展底图、超出原图坐标读档、战区裁剪和原版底图隔离。
+PASS: 区域自由猎杀的原版坐标、原事件及航线、扩展港口和全图增援。
+PASS: 独立任务更新、完整模拟帧、跨关同编号船只、同帧激活与移动目标。
+PASS: 自由巡航（索引 00，资源 Mission x） 任务链、存读档和结算
+PASS: 任务 01（索引 01，资源 tutorial_hard） 任务链、存读档和结算
+PASS: 任务 01（索引 02，资源 tutorial_easy） 任务链、存读档和结算
+PASS: 任务 02（索引 03，资源 Mission 2） 任务链、存读档和结算
+PASS: 任务 03（索引 04，资源 Mission 3） 任务链、存读档和结算
+PASS: 任务 04（索引 05，资源 Mission 5） 任务链、存读档和结算
+PASS: 任务 05（索引 06，资源 Mission 6） 任务链、存读档和结算
+PASS: 任务 06（索引 07，资源 Mission 4） 任务链、存读档和结算
+PASS: 任务 07（索引 08，资源 Mission 12） 任务链、存读档和结算
+PASS: 任务 08（索引 09，资源 Mission 8） 任务链、存读档和结算
+PASS: 任务 09（索引 10，资源 Mission 10） 任务链、存读档和结算
+PASS: 任务 10（索引 11，资源 Mission 11） 任务链、存读档和结算
+PASS: 任务 11（索引 12，资源 Mission 7） 任务链、存读档和结算
+PASS: 任务 12（索引 13，资源 Mission 14） 任务链、存读档和结算
+PASS: 任务 13（索引 14，资源 Mission 13） 任务链、存读档和结算
+PASS: 任务 14（索引 15，资源 Mission 15） 任务链、存读档和结算
+PASS: 任务 04（索引 05，资源 Mission 5） 失败条件与同关重开
+PASS: 任务 06（索引 07，资源 Mission 4） 失败条件与同关重开
+PASS: 任务 08（索引 09，资源 Mission 8） 失败条件与同关重开
+PASS: 任务 14（索引 15，资源 Mission 15） 失败条件与同关重开
+PASS: 相机投影、锚点缩放、大屏视野、16 关初始化、深度、暂停、发射间隔、鱼雷击沉与作弊序列。
+PASS: 存档往返、无效状态拒绝和 ZIP 路径边界。
+PASS: 8× 视野外的舰船仍可被鱼雷命中。
+PASS: 0.2 瞄准/提前量/前后管/动画/自伤排除/自定义参数/目标操控/遇敌范围/快进/横幅/浅水/地形/水雷/空袭/教学链/16关存档。
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  Torpedo.Core -> C:\Users\Administrator\Source\Repos\WarDiaryTorpedo\pc-port\src\Torpedo.Core\bin\Release\net10.0\Torpedo.Core.dll
+  Torpedo.Desktop -> C:\Users\Administrator\Source\Repos\WarDiaryTorpedo\pc-port\src\Torpedo.Desktop\bin\Release\net10.0-windows\Torpedo.Desktop.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:03.25

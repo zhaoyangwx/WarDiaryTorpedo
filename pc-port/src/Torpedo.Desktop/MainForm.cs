@@ -49,10 +49,12 @@ internal sealed class MainForm : Form
     private readonly Button attack;
     private readonly Button god;
     private readonly Button terrain;
+    private readonly Button fireProtection;
     private readonly ToolTip tips = new();
     private readonly System.Windows.Forms.Timer timer = new() { Interval = 15 };
     private readonly Stopwatch watch = Stopwatch.StartNew();
     private readonly CheatKeys cheats = new();
+    private readonly HashSet<Keys> fireKeysDown = [];
     private readonly HashSet<Keys> pressed = [];
     private readonly string savePath;
     private readonly MidiPlayer music = new();
@@ -122,7 +124,7 @@ internal sealed class MainForm : Form
         boatBox.SelectedIndex = Math.Max(0, game.Boats.Profiles.FindIndex(p => p.Id == game.State.BoatId));
         boatBox.SelectedIndexChanged += (_, _) => { if (ready && boatBox.SelectedItem is BoatProfile profile && game.State.BoatId != profile.Id) { Send(CommandKind.SelectBoat, boatBox.SelectedIndex); RefreshBoatChoices(); } };
         timeBox.Items.AddRange(["时间 1×", "时间 2×", "时间 4×", "时间 8×"]); timeBox.SelectedIndex = 0;
-        zoomBox.Items.Add("全图");
+        zoomBox.Items.Add(game.Map.WrapX ? "全图" : "适配");
         zoomBox.Items.AddRange(Camera.ScaleSteps.Select(level => $"{level:0.#####}×").ToArray());
         zoomBox.SelectedIndex = 1 + Camera.ScaleSteps.TakeWhile(z => z < 2).Count();
         timeBox.SelectedIndexChanged += (_, _) => Send(CommandKind.TimeScale, 1 << timeBox.SelectedIndex);
@@ -175,6 +177,8 @@ internal sealed class MainForm : Form
         AddCommand("回到潜艇  Home", RecenterSea);
         god = AddCommand("无敌：关", () => Send(CommandKind.GodMode));
         terrain = AddCommand("地形破坏：关", () => Send(CommandKind.DestructibleTerrain));
+        fireProtection = AddCommand("开火保护：关", () => Send(CommandKind.FireProtection));
+        tips.SetToolTip(fireProtection, "预计会命中友船时禁止发射。自动模式还要求有瞄准线。");
         AddCommand("补满鱼雷", () => Send(CommandKind.Reload));
         AddCommand("作弊：任务成功", () => Send(CommandKind.Complete));
         AddCommand("作弊：任务失败", () => Send(CommandKind.Fail));
@@ -182,7 +186,7 @@ internal sealed class MainForm : Form
         AddCommand("结算 / 军旅档案", ShowCareer);
         tips.SetToolTip(god, "原版按键序列：226666668；鼠标可直接切换。");
         AddPage("航海日志", log); AddPage("任务简报", briefing); AddPage("操作说明", help);
-        help.Text = "航行：2/8 或 W/S 调速；4/6 或 A/D 持续转向。\r\n深度：1/7 或 Q/E 上浮、下潜。\r\n攻击：5/空格发射；手动模式下 9 / 右键开关瞄准器，鼠标跟随瞄准、左键发射。\r\n非瞄准状态：原版操控左键指定航向；目标操控左键选择目的地，自动转向和调速，到达停车。键盘操舵可接管。\r\n中键拖动视野；滚轮缩放世界；Ctrl+滚轮缩放界面；Home 恢复跟随。\r\nP 暂停；F5 保存；F9 读取；F1 独立海图；Esc 返回场景或取消返航。\r\n任务横幅可切换暂停确认或三秒消失。返航可用按钮或 Enter 确认。\r\n数据编辑器可修改管数、速度、转向、耐久、鱼雷速度和射程并保存。\r\n禁止自动上浮：默认关闭，开启后在需要被迫上浮的位置停止。\r\n\r\n原版作弊序列：\r\n226666668：无敌\r\n344488833NN：任务成功及跳关\r\n23338：任务失败\r\n2288777744：地形破坏\r\n\r\n完整迁移差异见 outputs/原版功能核对.md。";
+        help.Text = "航行：2/8 或 W/S 调速；4/6 或 A/D 持续转向。\r\n深度：1/7 或 Q/E 上浮、下潜。\r\n攻击：按住 5/空格/回车连续发射；手动模式下 9 / 右键开关瞄准器，鼠标跟随瞄准、左键发射。\r\n非瞄准状态：原版操控左键指定航向；目标操控左键选择目的地，自动转向和调速，到达停车。键盘操舵可接管。\r\n中键拖动视野；滚轮缩放世界；Ctrl+滚轮缩放界面；Home 恢复跟随。\r\nP 暂停；F5 保存；F9 读取；F1 独立海图；Esc 返回场景或取消返航。\r\n任务横幅可切换暂停确认或三秒消失。返航可用按钮或 Enter 确认。\r\n数据编辑器可修改管数、速度、转向、耐久、鱼雷速度和射程并保存。\r\n禁止自动上浮：默认关闭，开启后在需要被迫上浮的位置停止。\r\n\r\n原版作弊序列：\r\n226666668：无敌\r\n344488833NN：任务成功及跳关\r\n23338：任务失败\r\n2288777744：地形破坏\r\n\r\n完整迁移差异见 outputs/原版功能核对.md。";
         void OnSeaChanged()
         {
             int idx = SeaCamera.IsFit ? 0 : 1 + Camera.ScaleSteps.TakeWhile(level => level < SeaCamera.Zoom).Count();
@@ -203,8 +207,8 @@ internal sealed class MainForm : Form
         // native text control synchronously inside simulation callbacks.
         game.Message += _ => logDirty = true;
         DpiChanged += (_, _) => ApplyScale();
-        Deactivate += (_, _) => pressed.Clear();
-        KeyDown += HandleKeyDown; KeyUp += (_, e) => pressed.Remove(e.KeyCode);
+        Deactivate += (_, _) => { pressed.Clear(); fireKeysDown.Clear(); };
+        KeyDown += HandleKeyDown; KeyUp += (_, e) => { pressed.Remove(e.KeyCode); fireKeysDown.Remove(e.KeyCode); };
         timer.Tick += (_, _) =>
         {
             double now = watch.Elapsed.TotalSeconds, dt = Math.Min(.1, now - previous); previous = now;
@@ -214,6 +218,10 @@ internal sealed class MainForm : Form
                     - (pressed.Any(k => k is Keys.D4 or Keys.NumPad4 or Keys.A or Keys.Left) ? 1 : 0);
                 if (sign != 0) game.Execute(new(game.State.AttackMode ? CommandKind.AimStep : CommandKind.Turn, sign * game.State.Submarine.TurnRate * 1000 / 1024 * dt));
             }
+            if (game.State.Notices.Count > 0 || game.State.Paused || InputHasFocus())
+                pressed.RemoveWhere(IsFireKey);
+            else if (game.State.ReloadSeconds <= 0 && pressed.Any(IsFireKey))
+                game.RepeatFire();
             game.AdvancePresentation(dt); game.Step(dt);
             if (game.State.Completed || game.State.Failed && game.State.Notices.Count == 0)
             {
@@ -232,7 +240,7 @@ internal sealed class MainForm : Form
             {
                 previousUi = now; UpdateStatus(); UpdateMusic();
             }
-            if (now - previousMini >= .5)
+            if (now - previousMini >= (mini.IsMagnified ? .1 : .5))
             {
                 previousMini = now; mini.Invalidate();
             }
@@ -357,7 +365,7 @@ internal sealed class MainForm : Form
     private string? lastLogFirstLine;
     private void Send(CommandKind kind, double value = 0)
     {
-        if (game.Execute(new(kind, value)) && kind == CommandKind.GodMode && !editorPreview)
+        if (game.Execute(new(kind, value)) && (kind is CommandKind.GodMode or CommandKind.FireProtection) && !editorPreview)
             Guard(() => game.SavePreferences(Path.Combine(Path.GetDirectoryName(savePath)!, "设置.json")));
         UpdateStatus();
         if (kind != CommandKind.Fire || game.State.Paused || game.NoticePaused) sea.Invalidate();
@@ -367,7 +375,10 @@ internal sealed class MainForm : Form
     {
         var map = gdiSea != null ? new MiniMap(game, art, gdiSea) { Dock = DockStyle.Fill } : new MiniMap(game, art, d2dSea!) { Dock = DockStyle.Fill };
         var window = new Form { Icon = GameIcon.Value, Text = "海图", ClientSize = new Size(Px(352), Px(416)), StartPosition = FormStartPosition.CenterParent, BackColor = PanelColor };
-        window.Controls.Add(map); window.Show(this);
+        var refresh = new System.Windows.Forms.Timer { Interval = 100 };
+        refresh.Tick += (_, _) => map.Invalidate();
+        window.Disposed += (_, _) => refresh.Dispose();
+        window.Controls.Add(map); window.Show(this); refresh.Start();
     }
     private void ShowEditor()
     {
@@ -465,6 +476,8 @@ internal sealed class MainForm : Form
         if (god.Text != nextGod) god.Text = nextGod;
         string nextTerrain = s.DestructibleTerrain ? "地形破坏：开" : "地形破坏：关";
         if (terrain.Text != nextTerrain) terrain.Text = nextTerrain;
+        string nextProtection = game.State.FireProtection ? "开火保护：开" : "开火保护：关";
+        if (fireProtection.Text != nextProtection) fireProtection.Text = nextProtection;
         UpdateEventStatus();
         RefreshLog();
     }
@@ -498,7 +511,7 @@ internal sealed class MainForm : Form
     {
         var s = game.State; var lines = new List<string> { "事件状态", game.Encounter ? "遇敌 · 自动快进停止" : "未遇敌",
             s.ObjectiveComplete ? "主目标已达成，等待返航确认" : s.CustomObjectiveText.Length > 0 ? s.CustomObjectiveText : s.ObjectiveText >= 0 ? content.Chinese[s.ObjectiveText] : "按关卡条件推进" };
-        if (s.NavigationTarget is WorldPoint target) lines.Add($"自动航行：距目标 {game.Player.Position.Distance(target):0.0}，剩余航点 {s.NavigationPath.Count}");
+        if (s.NavigationTarget != null) lines.Add(game.PlanningCourse ? "正在规划航路…" : $"自动航行：剩余航程 {game.RemainingCourseDistance:0.0}，剩余航点 {s.NavigationPath.Count}");
         if (s.CustomFleetWaves is { Enabled: true } waves)
         {
             int active = s.Vessels.Count(v => v.Id != 0 && !v.Friendly && v.Active && v.Health > 0);
@@ -532,6 +545,7 @@ internal sealed class MainForm : Form
         string text = string.Join("\r\n", lines);
         if (events.Text != text) events.Text = text;
     }
+    private static bool IsFireKey(Keys key) => key is Keys.Space or Keys.Enter or Keys.D5 or Keys.NumPad5;
     private bool InputHasFocus() => missionBox.ContainsFocus || modeBox.ContainsFocus || boatBox.ContainsFocus || navigationBox.ContainsFocus || noticeBox.ContainsFocus || timeBox.ContainsFocus || zoomBox.ContainsFocus || information.ContainsFocus || events.ContainsFocus;
     private void ToggleFullscreen()
     {
@@ -582,8 +596,11 @@ internal sealed class MainForm : Form
                 Send(e.KeyCode == Keys.F1 ? CommandKind.HudOverlay : e.KeyCode == Keys.F2 ? CommandKind.DetectionOverlay : CommandKind.EventOverlay);
             e.SuppressKeyPress = true; return;
         }
+        // Ignore OS auto-repeat, including across a notice or pause.
+        if (IsFireKey(e.KeyCode) && fireKeysDown.Contains(e.KeyCode)) { e.SuppressKeyPress = true; return; }
         if (game.State.Notices.Count > 0 && e.KeyCode is Keys.Enter or Keys.Space or Keys.D5 or Keys.NumPad5 or Keys.Escape)
         {
+            if (IsFireKey(e.KeyCode)) fireKeysDown.Add(e.KeyCode);
             Send(CommandKind.ConfirmNotice, e.KeyCode == Keys.Escape ? 0 : 1); notice.Synchronize(); e.SuppressKeyPress = true; return;
         }
         if (e.KeyCode == Keys.Escape)
@@ -592,6 +609,7 @@ internal sealed class MainForm : Form
             sea.Focus(); pressed.Clear(); e.SuppressKeyPress = true; return;
         }
         if (InputHasFocus()) return;
+        if (IsFireKey(e.KeyCode)) fireKeysDown.Add(e.KeyCode);
         bool first = pressed.Add(e.KeyCode);
         int digit = e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9 ? e.KeyCode - Keys.D0 : e.KeyCode >= Keys.NumPad0 && e.KeyCode <= Keys.NumPad9 ? e.KeyCode - Keys.NumPad0 : -1;
         if (first && digit >= 0 && cheats.Push(digit) is GameCommand cheat) Send(cheat.Kind, cheat.Value);

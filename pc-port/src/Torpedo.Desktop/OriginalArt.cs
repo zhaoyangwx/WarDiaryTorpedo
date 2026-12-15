@@ -292,6 +292,9 @@ internal sealed partial class OriginalArt : IDisposable
                     (float)(large.Width * zoom), (float)(large.Height * .75 * zoom)));
             }
             else if (renderedMap is LegacyMap map && UsesMapChunks(map)) DrawMapChunks(graphics, map, x, y, zoom, viewport);
+            else if (zoom * 2 != Math.Truncate(zoom * 2))
+                graphics.DrawImage(Map, new RectangleF((float)origin.X, (float)origin.Y,
+                    (float)(Map.Width * zoom), (float)(Map.Height * zoom)), new Rectangle(Point.Empty, Map.Size), GraphicsUnit.Pixel);
             else DrawMapBitmap(graphics, Map, x, y, zoom, viewport);
         }
         finally { graphics.CompositingMode = previousMode; }

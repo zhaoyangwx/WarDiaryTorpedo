@@ -1,0 +1,18 @@
+32496,8184 => 32472,8184
+32496,8184 => 32496,8160
+WorldPoint { X = 32568, Y = 8220 } -> WorldPoint { X = 32604, Y = 8040 } True 15ms 268 wp=5
+residual=183.2 pos=WorldPoint { X = 32568.417830211707, Y = 8219.705730763766 } dips=0 steps=37 wp=0
+WorldPoint { X = 32436, Y = 8292 } -> WorldPoint { X = 32604, Y = 8040 } False 0ms 0 wp=0
+residual=302.9 pos=WorldPoint { X = 32436, Y = 8292 } dips=0 steps=0 wp=0
+WorldPoint { X = 33324, Y = 7872 } -> WorldPoint { X = 33516, Y = 7728 } True 1ms 255 wp=3
+residual=0.0 pos=WorldPoint { X = 33516, Y = 7728 } dips=0 steps=1166 wp=0
+WorldPoint { X = 33360, Y = 7860 } -> WorldPoint { X = 33468, Y = 7764 } True 1ms 157 wp=3
+residual=0.0 pos=WorldPoint { X = 33468, Y = 7764 } dips=0 steps=763 wp=0
+WorldPoint { X = 32604, Y = 8040 } -> WorldPoint { X = 32568, Y = 8220 } True 1ms 271 wp=6
+residual=93.6 pos=WorldPoint { X = 32495.87853665618, Y = 8160.284727108026 } dips=1 steps=778 wp=0
+WorldPoint { X = 32604, Y = 8040 } -> WorldPoint { X = 32436, Y = 8292 } False 1ms 0 wp=0
+residual=302.9 pos=WorldPoint { X = 32604, Y = 8040 } dips=0 steps=0 wp=0
+WorldPoint { X = 33516, Y = 7728 } -> WorldPoint { X = 33324, Y = 7872 } True 9ms 255 wp=3
+residual=0.0 pos=WorldPoint { X = 33324, Y = 7872 } dips=0 steps=1174 wp=0
+WorldPoint { X = 33468, Y = 7764 } -> WorldPoint { X = 33360, Y = 7860 } True 1ms 157 wp=3
+residual=0.0 pos=WorldPoint { X = 33360, Y = 7860 } dips=0 steps=773 wp=0

@@ -1,4 +1,5 @@
 {
+  "WrapX": false,
   "CustomMap": null,
   "RegionalPlaces": [],
   "RegionalHunt": null,
@@ -3022,6 +3023,7 @@
   "AttackMode": false,
   "Paused": false,
   "GodMode": false,
+  "FireProtection": false,
   "DestructibleTerrain": false,
   "BoatId": "original-0",
   "BoatName": "",

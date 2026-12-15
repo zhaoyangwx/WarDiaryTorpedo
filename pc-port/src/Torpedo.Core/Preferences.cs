@@ -12,6 +12,7 @@ public sealed class Preferences
     public bool SystemMidi { get; set; } = true;
     public bool ManualAim { get; set; }
     public bool GodMode { get; set; }
+    public bool FireProtection { get; set; }
     public NoticeMode NoticeMode { get; set; }
     public NavigationMode NavigationMode { get; set; }
     public bool PreventSurface { get; set; }
@@ -32,12 +33,12 @@ public sealed partial class Simulation
         State.PreventAutomaticSurface = p.PreventSurface; State.AutoFastForward = p.AutoFast;
         State.ShowHudOverlay = p.ShowHudOverlay;
         State.RenderEngine = p.RenderEngine;
-        State.GodMode = p.GodMode; MaintainInfiniteAmmunition();
+        State.GodMode = p.GodMode; State.FireProtection = p.FireProtection; MaintainInfiniteAmmunition();
     }
     public void SavePreferences(string path)
     {
         var p = new Preferences { Language = Content.Language, Music = State.MusicEnabled, Volume = State.MusicVolume, SystemMidi = State.SystemMidi,
-            ManualAim = State.Realistic, GodMode = State.GodMode, NoticeMode = State.NoticeMode, NavigationMode = State.NavigationMode,
+            ManualAim = State.Realistic, GodMode = State.GodMode, FireProtection = State.FireProtection, NoticeMode = State.NoticeMode, NavigationMode = State.NavigationMode,
             PreventSurface = State.PreventAutomaticSurface, AutoFast = State.AutoFastForward, ShowHudOverlay = State.ShowHudOverlay, RenderEngine = State.RenderEngine };
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         File.WriteAllText(path + ".tmp", JsonSerializer.Serialize(p, new JsonSerializerOptions { WriteIndented = true })); File.Move(path + ".tmp", path, true);

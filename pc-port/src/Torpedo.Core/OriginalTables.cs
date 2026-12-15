@@ -14,6 +14,7 @@ public static class OriginalTables
     public static readonly int[] TurnRate = {120, 72, 51, 72, 45, 30, 45, 30, 23};
     public static readonly int[] Speed = {15, 18, 21, 18, 18, 18, 12, 12, 12};
     public static readonly int[] TypeMap = {0, 1, 2, 3, 4, 5, 6, 7, 8, 3, 4, 5, 6, 7, 8};
+    public static readonly int[] VesselNameIds = {82, 83, 84, 85, 86, 86};
     public static readonly int[] MissionResources = {32, 33, 34, 35, 36, 38, 39, 37, 44, 41, 42, 43, 40, 46, 45, 47};
     public static readonly int[] BriefingIds = {67, 68, 69, 71, 72, 70, 77, 74, 75, 76, 73, 79, 78, 80, -1};
     public static readonly int[] HarbourX = {33, 34, 33, 34, 47, 48, 47, 48, 31, 32};

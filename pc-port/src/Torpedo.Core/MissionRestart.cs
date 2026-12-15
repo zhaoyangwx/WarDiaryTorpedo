@@ -25,7 +25,7 @@ public sealed partial class Simulation
         State.CustomMissionSourcePath = Path.GetFullPath(source); State.Career = previous.Career;
         State.Submarine = previous.Submarine; State.AutomaticTubes = previous.AutomaticTubes; State.ManualTubes = previous.ManualTubes;
         State.BoatId = previous.BoatId; State.BoatName = previous.BoatName; Player.Type = hull; Player.Health = State.Submarine.MaximumHealth;
-        State.Realistic = previous.Realistic; State.GodMode = previous.GodMode; State.NoticeMode = previous.NoticeMode;
+        State.Realistic = previous.Realistic; State.GodMode = previous.GodMode; State.FireProtection = previous.FireProtection; State.NoticeMode = previous.NoticeMode;
         State.DestructibleTerrain = previous.DestructibleTerrain;
         State.NavigationMode = previous.NavigationMode; State.PreventAutomaticSurface = previous.PreventAutomaticSurface;
         State.AutoFastForward = previous.AutoFastForward; State.ShowDetectionRanges = previous.ShowDetectionRanges; State.ShowEventBoundaries = previous.ShowEventBoundaries; State.ShowHudOverlay = previous.ShowHudOverlay;

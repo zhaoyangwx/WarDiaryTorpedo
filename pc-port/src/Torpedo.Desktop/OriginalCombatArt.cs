@@ -255,6 +255,7 @@ internal sealed partial class OriginalArt
     private RegionalPlace[]? strategicPlaces;
     private int strategicRevision;
     private bool strategicFrame;
+    private RectangleF strategicArea;
 
     internal static (Size Size, Rectangle Chart) StrategicLayout(LegacyMap map, bool frame)
     {
@@ -280,10 +281,14 @@ internal sealed partial class OriginalArt
         return image;
     }
 
-    internal void PaintStrategicMap(Graphics g, Simulation game, bool frame)
+    internal void PaintStrategicMap(Graphics g, Simulation game, bool frame, RectangleF? viewport = null)
     {
         var (size, chart) = StrategicLayout(game.Map, frame);
-        if (strategicBackdrop == null || strategicTerrain != game.Map || strategicRevision != game.Map.Revision ||
+        var full = new RectangleF(0, 0, game.Map.IsCustom ? game.Map.Width : 1200, game.Map.IsCustom ? game.Map.Height : 2400);
+        var area = viewport ?? full;
+        int X(double x) => chart.X + (int)Math.Floor((x - area.X) * chart.Width / area.Width);
+        int Y(double y) => chart.Y + (int)Math.Floor((y - area.Y) * chart.Height / area.Height);
+        if (strategicArea != area || strategicBackdrop == null || strategicTerrain != game.Map || strategicRevision != game.Map.Revision ||
             strategicFrame != frame || !ReferenceEquals(strategicPlaces, game.State.RegionalPlaces))
         {
             strategicBackdrop?.Dispose();
@@ -292,19 +297,13 @@ internal sealed partial class OriginalArt
             strategicPlaces = game.State.RegionalPlaces;
             strategicRevision = game.Map.Revision;
             strategicFrame = frame;
+            strategicArea = area;
             using var background = Graphics.FromImage(strategicBackdrop);
             Configure(background);
             background.Clear(game.Map.IsCustom ? Color.FromArgb(0, 28, 29) : Color.FromArgb(0, 40, 40));
-            if (game.Map.IsCustom)
+            if (game.Map.IsCustom || area != full)
             {
-                // The four opaque colours sampled from the original chart, sprite 829.
-                Color[] palette = [Color.FromArgb(0, 28, 29), Color.FromArgb(0, 40, 43),
-                    Color.FromArgb(30, 70, 73), Color.FromArgb(120, 146, 148)];
-                using var relief = new Bitmap(chart.Width, chart.Height);
-                for (int y = 0; y < relief.Height; y++)
-                    for (int x = 0; x < relief.Width; x++)
-                        relief.SetPixel(x, y, palette[game.Map.DepthAt(
-                            (x + .5) * game.Map.Width / relief.Width, (y + .5) * game.Map.Height / relief.Height)]);
+                using var relief = TerrainOverview(game.Map, chart.Size, area: area);
                 background.DrawImageUnscaled(relief, chart.Location);
             }
             else Draw(background, 829, chart.X + 66, chart.Y, 1);
@@ -313,18 +312,19 @@ internal sealed partial class OriginalArt
             {
                 background.SetClip(chart);
                 foreach (var place in strategicPlaces)
-                    if (place.Port && place.TileSprite == 0) Draw(background, 864,
-                        chart.X + (int)(place.Position.X * chart.Width / game.Map.Width),
-                        chart.Y + (int)(place.Position.Y * chart.Height / game.Map.Height), 1);
+                    if (place.Port && place.TileSprite == 0) Draw(background, 864, X(place.Position.X), Y(place.Position.Y), 1);
             }
         }
         Configure(g);
         g.DrawImageUnscaled(strategicBackdrop, 0, 0);
-        void Marker(WorldPoint position, int sprite) => Draw(g, sprite,
-            chart.X + (game.Map.IsCustom ? (int)(position.X * chart.Width / game.Map.Width) : (int)position.X * 133 / 100 / 12),
-            chart.Y + (game.Map.IsCustom ? (int)(position.Y * chart.Height / game.Map.Height) : (int)position.Y / 12), 1);
+        void Marker(WorldPoint position, int sprite)
+        {
+            if (area == full && !game.Map.IsCustom)
+                Draw(g, sprite, chart.X + (int)position.X * 133 / 100 / 12, chart.Y + (int)position.Y / 12, 1);
+            else Draw(g, sprite, X(position.X), Y(position.Y), 1);
+        }
         var saved = g.Save();
-        if (game.Map.IsCustom) g.SetClip(chart);
+        if (game.Map.IsCustom || area != full) g.SetClip(chart);
         for (int i = 0; !game.Map.IsCustom && i < 3; i++)
             Marker(new((OriginalTables.HarbourX[new[] { 1, 4, 9 }[i]] - (i == 1 ? 2 : 0)) * 24,
                 (OriginalTables.HarbourY[new[] { 1, 5, 9 }[i]] + new[] { 3, 1, -2 }[i]) * 24), 864);

@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace Torpedo.Core;
 
 public enum Depth { Surface, Periscope, Deep }
-public enum CommandKind { Throttle, Turn, Heading, Aim, AimStep, Fire, Rise, Dive, Pause, AttackMode, TimeScale, GodMode, Reload, Complete, Fail, DestructibleTerrain, SetAimMode, NextMission, SelectBoat, NoticeMode, ConfirmNotice, NavigationMode, DetectionOverlay, EventOverlay, HudOverlay }
+public enum CommandKind { Throttle, Turn, Heading, Aim, AimStep, Fire, Rise, Dive, Pause, AttackMode, TimeScale, GodMode, Reload, Complete, Fail, DestructibleTerrain, SetAimMode, NextMission, SelectBoat, NoticeMode, ConfirmNotice, NavigationMode, DetectionOverlay, EventOverlay, HudOverlay, FireProtection }
 public enum TubeBank { Front, Rear, Unavailable }
 public readonly record struct GameCommand(CommandKind Kind, double Value = 0);
 public sealed class Vessel
@@ -135,6 +135,7 @@ public sealed class GameState
     public bool AttackMode { get; set; }
     public bool Paused { get; set; }
     public bool GodMode { get; set; }
+    public bool FireProtection { get; set; }
     public bool DestructibleTerrain { get; set; }
     public string BoatId { get; set; } = "original-0";
     public string BoatName { get; set; } = "";
@@ -185,6 +186,125 @@ public sealed partial class Simulation
     public bool AimGuideVisible => (State.Depth != Depth.Deep || State.GodMode) && State.Ammunition + State.RearAmmunition > 0 &&
         (State.Realistic ? State.AttackMode : AutoTarget != null);
     public double AimRange => State.Realistic ? State.Submarine.ManualAimRange : State.Submarine.AutomaticAimRange;
+    private bool HasTerrainBetween(WorldPoint from, WorldPoint to)
+    {
+        double dx = Map.DeltaX(to.X - from.X), dy = to.Y - from.Y;
+        double distance = Math.Sqrt(dx * dx + dy * dy);
+        if (distance <= 0) return Map.DepthAt(to.X, to.Y) == 3;
+        int steps = Math.Max(1, (int)Math.Ceiling(distance / 6d));
+        for (int i = 0; i <= steps; i++)
+        {
+            double t = (double)i / steps;
+            if (Map.DepthAt(Map.NormalizeX(from.X + dx * t), from.Y + dy * t) == 3) return true;
+        }
+        return false;
+    }
+
+    private WorldPoint LaunchPositionFor(TubeBank bank)
+    {
+        var hull = PreciseDirection(Player.Heading);
+        double offset = OriginalTables.SegmentCounts[Player.Type] * 2 * (bank == TubeBank.Rear ? -1 : 1);
+        return new(Map.NormalizeX(Player.Position.X + hull.X * offset), Player.Position.Y + hull.Y * offset);
+    }
+
+    // Preview only the first sprite contact at current game velocities. No simulation side effects.
+    private bool FirstContactFriendly(Torpedo preview)
+    {
+        if (State.GodMode) return false;
+        var d = PreciseDirection(preview.Heading);
+        double vx = d.X * preview.Speed, vy = d.Y * preview.Speed;
+        double first = preview.Life;
+        Vessel? contact = null;
+        foreach (var v in State.Vessels)
+        {
+            if (v.Id == preview.ShooterId || !v.Active || v.Health <= 0) continue;
+            var axis = Direction(v.Heading);
+            double speed = v.Speed * LegacySpeedScale;
+            double rx = Map.DeltaX(preview.Position.X - v.Position.X), ry = preview.Position.Y - v.Position.Y;
+            double dx = vx - axis.X * speed, dy = vy - axis.Y * speed;
+            double half = HullHalfLength(v), beam = Content.Sprites[4].Height;
+            if (Math.Abs(ry) > Math.Abs(dy) * first + half + beam) continue;
+            int copies = Map.WrapX ? (int)Math.Floor((Math.Abs(rx) + Math.Abs(dx) * first + half + beam) / Map.Width) : 0;
+            for (int i = -copies; i <= copies; i++)
+            {
+                if (!SpriteOverlapTime(rx + i * Map.Width, ry, dx, dy, axis, Direction(v.Heading + 90),
+                    half, beam, first, out double time) || contact != null && time >= first) continue;
+                first = time;
+                contact = v;
+            }
+        }
+        if (contact?.Friendly != true) return false;
+        int steps = Math.Max(1, (int)Math.Ceiling(preview.Speed * first / 6));
+        for (int i = 1; i < steps; i++)
+        {
+            double t = first * i / steps;
+            var point = new WorldPoint(Map.NormalizeX(preview.Position.X + vx * t), preview.Position.Y + vy * t);
+            if (!FinitePoint(point) || Map.DepthAt(point.X, point.Y) == 3) return false;
+        }
+        return true;
+    }
+
+    private bool WillTorpedoesSink(Vessel target)
+    {
+        if (State.Torpedoes.Count == 0) return false;
+        var td = Direction(target.Heading);
+        double tvx = td.X * target.Speed * LegacySpeedScale, tvy = td.Y * target.Speed * LegacySpeedScale;
+        var normal = Direction(target.Heading + 90);
+        double half = HullHalfLength(target), beam = Content.Sprites[4].Height;
+        double radiusSq = half * half;
+        double expectedDamage = 0;
+
+        for (int i = 0; i < State.Torpedoes.Count; i++)
+        {
+            var torpedo = State.Torpedoes[i];
+            if (torpedo.Life <= 0 || torpedo.ShooterId == target.Id) continue;
+            if (State.GodMode && torpedo.ShooterId == 0 && target.Friendly) continue;
+            var pd = PreciseDirection(torpedo.Heading);
+            double pvx = pd.X * torpedo.Speed, pvy = pd.Y * torpedo.Speed;
+            double rx = Map.DeltaX(torpedo.Position.X - target.Position.X);
+            double ry = torpedo.Position.Y - target.Position.Y;
+            double rvx = pvx - tvx, rvy = pvy - tvy;
+
+            if (!SpriteOverlapTime(rx, ry, rvx, rvy, td, normal, half, beam, torpedo.Life, out double uMin)) continue;
+
+            var hitPos = new WorldPoint(Map.NormalizeX(torpedo.Position.X + pvx * uMin), torpedo.Position.Y + pvy * uMin);
+            if (!State.DestructibleTerrain && HasTerrainBetween(torpedo.Position, hitPos)) continue;
+
+            double hitDx = rx + rvx * uMin, hitDy = ry + rvy * uMin;
+            double factor = Math.Max(0, radiusSq - (hitDx * hitDx + hitDy * hitDy)) / radiusSq;
+            double dmg = State.Realistic
+                ? State.Submarine.ManualTorpedoDamage + Math.Floor(State.Submarine.ManualTorpedoBonusDamage * factor)
+                : State.Submarine.AutomaticTorpedoDamage + Math.Floor(State.Submarine.AutomaticTorpedoBonusDamage * factor);
+            expectedDamage += dmg;
+            if (expectedDamage >= target.Health) return true;
+        }
+        return false;
+
+    }
+
+    private static bool SpriteOverlapTime(double rx, double ry, double rvx, double rvy, WorldPoint td,
+        WorldPoint normal, double half, double beam, double life, out double uMin)
+    {
+        double a0 = rx * td.X + ry * td.Y, va = rvx * td.X + rvy * td.Y;
+        double b0 = rx * normal.X + ry * normal.Y, vb = rvx * normal.X + rvy * normal.Y;
+        uMin = 0; double uMax = life;
+        if (!ClipSlab(a0, va, -half, half, ref uMin, ref uMax)) return false;
+        if (!ClipSlab(b0, vb, -beam, beam, ref uMin, ref uMax)) return false;
+
+        return true;
+
+        static bool ClipSlab(double p0, double v, double min, double max, ref double t0, ref double t1)
+        {
+            if (Math.Abs(v) < 1e-9) return p0 >= min && p0 <= max;
+            double inv = 1d / v;
+            double enter = (min - p0) * inv, exit = (max - p0) * inv;
+            if (enter > exit) (enter, exit) = (exit, enter);
+            t0 = Math.Max(t0, enter);
+            t1 = Math.Min(t1, exit);
+            return t0 <= t1;
+        }
+    }
+
     private (Vessel Target, TubeBank Bank)? AutomaticChoice
     {
         get
@@ -197,23 +317,29 @@ public sealed partial class Simulation
                 double dx = Map.DeltaX(target.Position.X - Player.Position.X), dy = target.Position.Y - Player.Position.Y, squared = dx * dx + dy * dy;
                 if (squared > limit || squared >= nearest) continue;
                 double angle = SignedAngle(PreciseBearing(Player.Position, Map.Nearest(Player.Position, target.Position)) - Player.Heading);
-                if (State.Ammunition > 0 && Math.Abs(angle) <= State.Submarine.AutomaticAimAngle) best = (target, TubeBank.Front);
-                else if (State.RearAmmunition > 0 && Math.Abs(SignedAngle(angle - 180)) <= State.Submarine.AutomaticAimAngle) best = (target, TubeBank.Rear);
+                TubeBank bank;
+                if (State.Ammunition > 0 && Math.Abs(angle) <= State.Submarine.AutomaticAimAngle) bank = TubeBank.Front;
+                else if (State.RearAmmunition > 0 && Math.Abs(SignedAngle(angle - 180)) <= State.Submarine.AutomaticAimAngle) bank = TubeBank.Rear;
                 else continue;
+                if (!State.DestructibleTerrain)
+                {
+                    var launch = LaunchPositionFor(bank);
+                    var d = Direction(target.Heading);
+                    var targetPos = Map.Nearest(launch, target.Position);
+                    var lead = Intercept.Solve(launch, targetPos, new(d.X * target.Speed * LegacySpeedScale, d.Y * target.Speed * LegacySpeedScale),
+                        State.Submarine.AutomaticTorpedoSpeed * 1000 / 1024, State.Submarine.AutomaticTorpedoRange);
+                    var aimPoint = lead is { InRange: true } sol ? sol.Point : targetPos;
+                    if (HasTerrainBetween(launch, aimPoint)) continue;
+                }
+                if (WillTorpedoesSink(target)) continue;
+                best = (target, bank);
                 nearest = squared;
             }
             return best;
         }
     }
     public Vessel? AutoTarget => AutomaticChoice?.Target;
-    public WorldPoint LaunchPosition
-    {
-        get
-        {
-            var hull = PreciseDirection(Player.Heading); double offset = OriginalTables.SegmentCounts[Player.Type] * 2 * (SelectedBank == TubeBank.Rear ? -1 : 1);
-            return new(Map.NormalizeX(Player.Position.X + hull.X * offset), Player.Position.Y + hull.Y * offset);
-        }
-    }
+    public WorldPoint LaunchPosition => LaunchPositionFor(SelectedBank);
     public InterceptSolution? AutomaticIntercept
     {
         get
@@ -244,9 +370,10 @@ public sealed partial class Simulation
     public void Start(int missionIndex, bool realistic)
     {
         if (missionIndex < 0 || missionIndex >= Content.Missions.Count) throw new ArgumentOutOfRangeException(nameof(missionIndex));
+        StopPlanning();
         var prior = State; int boatType = prior.Vessels.FirstOrDefault()?.Type ?? 0;
         State = new GameState { MissionIndex = missionIndex, Realistic = realistic, Career = prior.Career, NoticeMode = prior.NoticeMode,
-            NavigationMode = prior.NavigationMode, GodMode = prior.GodMode, Submarine = prior.Submarine, AutomaticTubes = prior.AutomaticTubes, ManualTubes = prior.ManualTubes, BoatId = prior.BoatId, BoatName = prior.BoatName,
+            NavigationMode = prior.NavigationMode, GodMode = prior.GodMode, FireProtection = prior.FireProtection, Submarine = prior.Submarine, AutomaticTubes = prior.AutomaticTubes, ManualTubes = prior.ManualTubes, BoatId = prior.BoatId, BoatName = prior.BoatName,
             PreventAutomaticSurface = prior.PreventAutomaticSurface, AutoFastForward = prior.AutoFastForward, ShowDetectionRanges = prior.ShowDetectionRanges,
             ShowEventBoundaries = prior.ShowEventBoundaries, ShowHudOverlay = prior.ShowHudOverlay, MusicEnabled = prior.MusicEnabled, MusicVolume = prior.MusicVolume, SystemMidi = prior.SystemMidi, RenderEngine = prior.RenderEngine };
         Map = new(Content.ResourceBytes(31));
@@ -257,7 +384,10 @@ public sealed partial class Simulation
         Tell("已出航。非瞄准时左键操舵；手动模式右键开关瞄准器，鼠标跟随，左键或空格发射。");
     }
 
-    public bool Execute(GameCommand command)
+    public bool Execute(GameCommand command) => Execute(command, false);
+    public bool RepeatFire() => State.ReloadSeconds <= 0 && State.Notices.Count == 0 && Execute(new(CommandKind.Fire), true);
+
+    private bool Execute(GameCommand command, bool repeating)
     {
         if (!double.IsFinite(command.Value)) return false;
         MaintainInfiniteAmmunition();
@@ -287,6 +417,9 @@ public sealed partial class Simulation
             case CommandKind.TimeScale:
                 if (command.Value is not (1 or 2 or 4 or 8)) return false;
                 State.TimeScale = command.Value; return true;
+            case CommandKind.FireProtection:
+                State.FireProtection = !State.FireProtection;
+                Tell("开火保护：" + (State.FireProtection ? "开" : "关")); return true;
             case CommandKind.GodMode:
                 State.GodMode = !State.GodMode;
                 if (State.GodMode) { Player.Health = State.Submarine.MaximumHealth; MaintainInfiniteAmmunition(); }
@@ -344,23 +477,27 @@ public sealed partial class Simulation
             case CommandKind.Dive:
                 return BeginDepthChange((Depth)Math.Min(2, (int)State.Depth + 1));
             case CommandKind.Fire:
-                if (State.Depth == Depth.Deep && !State.GodMode) { Tell(Content.Chinese[125]); return false; }
+                bool Block(string reason) { if (!repeating) Tell(reason); return false; }
+                if (State.Depth == Depth.Deep && !State.GodMode) return Block(Content.Chinese[125]);
                 if (State.ReloadSeconds > 0) return false;
-                if (State.Torpedoes.Count >= MaximumTorpedoes) { Tell("在航鱼雷已达上限，请等待现有鱼雷结束航行。"); return false; }
+                if (State.Torpedoes.Count >= MaximumTorpedoes) return Block("在航鱼雷已达上限，请等待现有鱼雷结束航行。");
+                if (State.FireProtection && !State.Realistic && !AimGuideVisible) return Block("开火保护：没有自动瞄准线。");
                 if (!State.Realistic && AutoTarget != null && (AutomaticIntercept == null || AutomaticIntercept.Value.InRange == false))
-                { Tell("当前速度或射程无法形成鱼雷交会解。"); return false; }
-                if (State.Realistic && !State.AttackMode) { Tell("请先打开手动瞄准器。"); return false; }
-                if (SelectedBank == TubeBank.Unavailable) { Tell("瞄准方向超出前后发射管射界。"); return false; }
-                if (SelectedBank == TubeBank.Front ? State.Ammunition < 1 : State.RearAmmunition < 1) { Tell("当前发射管已空，请换向或补给。"); return false; }
+                    return Block("当前速度或射程无法形成鱼雷交会解。");
+                if (State.Realistic && !State.AttackMode) return Block("请先打开手动瞄准器。");
+                if (SelectedBank == TubeBank.Unavailable) return Block("瞄准方向超出前后发射管射界。");
+                if (SelectedBank == TubeBank.Front ? State.Ammunition < 1 : State.RearAmmunition < 1) return Block("当前发射管已空，请换向或补给。");
                 bool rear = SelectedBank == TubeBank.Rear;
                 double heading = AttackHeading; var pos = LaunchPosition;
+                double projectileSpeed = (State.Realistic ? State.Submarine.ManualTorpedoSpeed : State.Submarine.AutomaticTorpedoSpeed) * 1000 / 1024;
+                double projectileRange = State.Realistic ? State.Submarine.ManualTorpedoRange : State.Submarine.AutomaticTorpedoRange;
+                var preview = new Torpedo { Position = pos, Previous = pos, Heading = heading, Life = projectileRange / projectileSpeed, Speed = projectileSpeed };
+                if (State.FireProtection && FirstContactFriendly(preview)) return Block("开火保护：可能命中友船。");
                 if (!State.GodMode) { if (rear) State.RearAmmunition--; else State.Ammunition--; }
                 State.ReloadSeconds = State.Submarine.LaunchInterval;
                 State.FireAnimationSeconds = State.Ammunition + State.RearAmmunition > 0 ? 1.65 : 0;
                 State.DepthAnimationSeconds = 0;
-                double projectileSpeed = (State.Realistic ? State.Submarine.ManualTorpedoSpeed : State.Submarine.AutomaticTorpedoSpeed) * 1000 / 1024;
-                double projectileRange = State.Realistic ? State.Submarine.ManualTorpedoRange : State.Submarine.AutomaticTorpedoRange;
-                State.Torpedoes.Add(new Torpedo { Position = pos, Previous = pos, Heading = heading, Life = projectileRange / projectileSpeed, Speed = projectileSpeed });
+                State.Torpedoes.Add(preview);
                 Tell(rear ? "尾部鱼雷发射。" : "前部鱼雷发射。"); return true;
             default: return false;
         }
@@ -415,7 +552,7 @@ public sealed partial class Simulation
         double maxSpeed = State.Submarine.MaximumSpeed * State.Throttle / 4d * (State.Depth == Depth.Surface ? 1 : State.Submarine.SubmergedSpeedFactor);
         Player.Speed += Math.Clamp(maxSpeed - Player.Speed, -dt * State.Submarine.Acceleration, dt * State.Submarine.Acceleration);
         Player.OrderedSpeed = maxSpeed;
-        Move(Player, dt);
+        if (Player.Speed > 0 || State.NavigationTarget == null) Move(Player, dt);
         BuildVesselIndex();
         UpdateVesselAi(dt);
         UpdateVesselCollisions();
@@ -529,7 +666,12 @@ public sealed partial class Simulation
     }
 
     public bool Visible(Vessel vessel) => vessel.Active && (vessel.Id == 0 || vessel.Friendly || Map.Distance(vessel.Position, Player.Position) < 176);
-    public string VesselName(int type) => type < 3 ? Content.Chinese[31 - type] : type == 14 ? Content.Chinese[122] : Content.Chinese[82 + (type - 3) % 6];
+    public string VesselName(int type) => Content.Chinese[type switch
+    {
+        < 3 => 31 - type,
+        14 => 122,
+        _ => OriginalTables.VesselNameIds[OriginalTables.TypeMap[type] - 3]
+    }];
     public long CurrentScore
     {
         get
@@ -685,6 +827,7 @@ public sealed partial class Simulation
             var controller = next.Events.LastOrDefault(e => e.Exists && e.Definition.Type == 10 && e.Definition.Parameters.FirstOrDefault() == next.ReinforcementChance);
             if (controller != null) controller.Enabled = true;
         }
+        StopPlanning();
         next.Version = 4; Map = restoredMap;
         if (next.Career.Medals.All(n => n >= 3)) next.Career.MedalLimitUnlocked = true;
         next.RenderEngine = State.RenderEngine;
@@ -786,11 +929,12 @@ public sealed partial class Camera
     public double Height { get; set; }
     public void ClampToWorld(double worldWidth, double worldHeight)
     {
-        if (IsFit) Zoom = FitZoom(worldWidth, worldHeight);
+        if (IsFit) Zoom = FitZoom(worldWidth, worldHeight, Wrapping);
         double halfX = Width / Zoom / 2, halfY = Height / Zoom / .75 / 2;
         // Full view is a scale, not a lock on the camera. Keep the focus on the chart.
         double Limit(double value, double half, double length) =>
-            IsFit || half * 2 >= length ? Math.Clamp(value, 0, length) : Math.Clamp(value, half, length - half);
+            Wrapping && (IsFit || half * 2 >= length) ? Math.Clamp(value, 0, length) :
+            half * 2 >= length ? length / 2 : Math.Clamp(value, half, length - half);
         Center = new(Wrapping ? wrapMap!.NormalizeX(Center.X) : Limit(Center.X, halfX, worldWidth),
             Limit(Center.Y, halfY, worldHeight));
     }

@@ -1,0 +1,110 @@
+WorldPoint { X = 44887.125, Y = 12768.666666666668 } -> WorldPoint { X = 15720, Y = 2544 } True 238ms 31810 wp=18
+residual=0.0 pos=WorldPoint { X = 15720, Y = 2544 } dips=0 steps=93176 wp=0
+WorldPoint { X = 13680, Y = 10200 } -> WorldPoint { X = 40584, Y = 12024 } True 248ms 29033 wp=24
+residual=0.0 pos=WorldPoint { X = 40584, Y = 12024 } dips=0 steps=85048 wp=0
+WorldPoint { X = 46790.25, Y = 13874.166666666668 } -> WorldPoint { X = 10800, Y = 10560 } True 26ms 22583 wp=12
+residual=0.0 pos=WorldPoint { X = 10800, Y = 10560 } dips=0 steps=66179 wp=0
+WorldPoint { X = 28536, Y = 4656 } -> WorldPoint { X = 14904, Y = 12912 } True 53ms 16902 wp=19
+residual=0.0 pos=WorldPoint { X = 14904, Y = 12912 } dips=0 steps=49668 wp=0
+WorldPoint { X = 56496, Y = 3144 } -> WorldPoint { X = 46920, Y = 18720 } True 85ms 22659 wp=27
+residual=0.0 pos=WorldPoint { X = 46920, Y = 18720 } dips=1 steps=66502 wp=0
+WorldPoint { X = 5256, Y = 17448 } -> WorldPoint { X = 34248, Y = 18816 } True 95ms 29777 wp=10
+residual=0.0 pos=WorldPoint { X = 34248, Y = 18816 } dips=0 steps=87359 wp=0
+WorldPoint { X = 47835.25, Y = 12858.16666666667 } -> WorldPoint { X = 35280, Y = 15792 } True 24ms 13225 wp=13
+residual=0.0 pos=WorldPoint { X = 35280, Y = 15792 } dips=0 steps=38894 wp=0
+WorldPoint { X = 1896, Y = 3960 } -> WorldPoint { X = 34896, Y = 3888 } True 39ms 25578 wp=22
+residual=0.0 pos=WorldPoint { X = 34896, Y = 3888 } dips=0 steps=75040 wp=0
+WorldPoint { X = 39168, Y = 10416 } -> WorldPoint { X = 18336, Y = 23064 } True 105ms 26350 wp=8
+residual=0.0 pos=WorldPoint { X = 18336, Y = 23064 } dips=0 steps=77266 wp=0
+WorldPoint { X = 51120, Y = 20400 } -> WorldPoint { X = 30696, Y = 16104 } True 566ms 23408 wp=10
+residual=0.0 pos=WorldPoint { X = 30696, Y = 16104 } dips=0 steps=68731 wp=0
+WorldPoint { X = 17280, Y = 2088 } -> WorldPoint { X = 29976, Y = 8352 } True 77ms 14604 wp=6
+residual=0.0 pos=WorldPoint { X = 29976, Y = 8352 } dips=0 steps=42836 wp=0
+WorldPoint { X = 14088, Y = 9768 } -> WorldPoint { X = 50496, Y = 9216 } True 52ms 27748 wp=25
+residual=0.0 pos=WorldPoint { X = 50496, Y = 9216 } dips=0 steps=81292 wp=0
+WorldPoint { X = 55680, Y = 16776 } -> WorldPoint { X = 16032, Y = 11640 } True 158ms 19901 wp=12
+residual=0.0 pos=WorldPoint { X = 16032, Y = 11640 } dips=1 steps=58382 wp=0
+WorldPoint { X = 29064, Y = 5472 } -> WorldPoint { X = 48029.25, Y = 11682.833333333336 } True 362ms 28062 wp=56
+residual=0.0 pos=WorldPoint { X = 48029.25, Y = 11682.833333333336 } dips=0 steps=82228 wp=0
+WorldPoint { X = 27984, Y = 7032 } -> WorldPoint { X = 7944, Y = 3096 } True 39ms 21120 wp=16
+residual=0.0 pos=WorldPoint { X = 7944, Y = 3096 } dips=0 steps=62016 wp=0
+WorldPoint { X = 39168, Y = 10416 } -> WorldPoint { X = 54624, Y = 5736 } True 88ms 20357 wp=19
+residual=0.0 pos=WorldPoint { X = 54624, Y = 5736 } dips=0 steps=59665 wp=0
+WorldPoint { X = 48503.25, Y = 12088.16666666667 } -> WorldPoint { X = 21720, Y = 18384 } True 205ms 30073 wp=42
+residual=0.0 pos=WorldPoint { X = 21720, Y = 18384 } dips=1 steps=88183 wp=0
+WorldPoint { X = 36432, Y = 13824 } -> WorldPoint { X = 33792, Y = 8664 } True 39ms 6987 wp=21
+residual=0.0 pos=WorldPoint { X = 33792, Y = 8664 } dips=0 steps=20550 wp=0
+WorldPoint { X = 48313.25, Y = 14507.500000000004 } -> WorldPoint { X = 29808, Y = 5472 } True 811ms 29659 wp=70
+residual=0.0 pos=WorldPoint { X = 29808, Y = 5472 } dips=1 steps=86924 wp=0
+WorldPoint { X = 48063.75, Y = 13562.166666666668 } -> WorldPoint { X = 43908, Y = 11856 } True 57ms 6034 wp=17
+residual=0.0 pos=WorldPoint { X = 43908, Y = 11856 } dips=0 steps=17843 wp=0
+WorldPoint { X = 29064, Y = 5472 } -> WorldPoint { X = 18792, Y = 21024 } True 108ms 19954 wp=21
+residual=0.0 pos=WorldPoint { X = 18792, Y = 21024 } dips=0 steps=58514 wp=0
+WorldPoint { X = 52248, Y = 14808 } -> WorldPoint { X = 44731.375, Y = 14069.5 } True 27ms 8202 wp=21
+residual=0.0 pos=WorldPoint { X = 44731.375, Y = 14069.5 } dips=0 steps=24222 wp=0
+WorldPoint { X = 13200, Y = 11904 } -> WorldPoint { X = 32352, Y = 9048 } True 43ms 20782 wp=27
+residual=0.0 pos=WorldPoint { X = 32352, Y = 9048 } dips=0 steps=60910 wp=0
+WorldPoint { X = 29448, Y = 4128 } -> WorldPoint { X = 45785.5, Y = 11350.166666666668 } True 595ms 28831 wp=65
+residual=0.0 pos=WorldPoint { X = 45785.5, Y = 11350.166666666668 } dips=0 steps=84498 wp=0
+WorldPoint { X = 48576, Y = 8448 } -> WorldPoint { X = 36120, Y = 16440 } True 65ms 16918 wp=19
+residual=0.0 pos=WorldPoint { X = 36120, Y = 16440 } dips=0 steps=49647 wp=0
+WorldPoint { X = 51120, Y = 20400 } -> WorldPoint { X = 41016, Y = 13176 } True 29ms 13096 wp=6
+residual=0.0 pos=WorldPoint { X = 41016, Y = 13176 } dips=0 steps=38554 wp=0
+WorldPoint { X = 49739.25, Y = 16155.500000000005 } -> WorldPoint { X = 47304, Y = 20088 } True 27ms 5488 wp=13
+residual=0.0 pos=WorldPoint { X = 47304, Y = 20088 } dips=0 steps=16281 wp=0
+WorldPoint { X = 43484.125, Y = 10897 } -> WorldPoint { X = 55704, Y = 22008 } True 103ms 17780 wp=24
+residual=0.0 pos=WorldPoint { X = 55704, Y = 22008 } dips=0 steps=52130 wp=0
+WorldPoint { X = 17352, Y = 19152 } -> WorldPoint { X = 48190, Y = 10838.833333333336 } True 0ms 28023 wp=1
+residual=0.0 pos=WorldPoint { X = 48190, Y = 10838.833333333336 } dips=0 steps=82216 wp=0
+WorldPoint { X = 38208, Y = 3264 } -> WorldPoint { X = 18984, Y = 7488 } True 35ms 20925 wp=17
+residual=0.0 pos=WorldPoint { X = 18984, Y = 7488 } dips=0 steps=61462 wp=0
+WorldPoint { X = 47325.5, Y = 10764.166666666668 } -> WorldPoint { X = 40128, Y = 11232 } True 58ms 10607 wp=16
+residual=0.0 pos=WorldPoint { X = 40128, Y = 11232 } dips=0 steps=31206 wp=0
+WorldPoint { X = 30624, Y = 8928 } -> WorldPoint { X = 43908, Y = 11856 } True 58ms 15508 wp=27
+residual=0.0 pos=WorldPoint { X = 43908, Y = 11856 } dips=0 steps=45476 wp=0
+WorldPoint { X = 44731.375, Y = 14069.5 } -> WorldPoint { X = 46167.375, Y = 14921.5 } True 5ms 1811 wp=18
+residual=0.0 pos=WorldPoint { X = 46167.375, Y = 14921.5 } dips=0 steps=5405 wp=0
+WorldPoint { X = 52584, Y = 17088 } -> WorldPoint { X = 25512, Y = 11568 } True 605ms 32556 wp=60
+residual=0.0 pos=WorldPoint { X = 25512, Y = 11568 } dips=0 steps=95438 wp=0
+WorldPoint { X = 52248, Y = 14808 } -> WorldPoint { X = 16344, Y = 13416 } True 0ms 21741 wp=1
+residual=0.0 pos=WorldPoint { X = 16344, Y = 13416 } dips=0 steps=63715 wp=0
+WorldPoint { X = 8856, Y = 8208 } -> WorldPoint { X = 15624, Y = 10296 } True 125ms 12234 wp=35
+residual=0.0 pos=WorldPoint { X = 15624, Y = 10296 } dips=1 steps=35972 wp=0
+WorldPoint { X = 35304, Y = 11352 } -> WorldPoint { X = 20016, Y = 3048 } True 71ms 18717 wp=26
+residual=0.0 pos=WorldPoint { X = 20016, Y = 3048 } dips=0 steps=54945 wp=0
+WorldPoint { X = 29784, Y = 7824 } -> WorldPoint { X = 41577.625, Y = 13935.666666666668 } True 20ms 14524 wp=28
+residual=0.0 pos=WorldPoint { X = 41577.625, Y = 13935.666666666668 } dips=0 steps=42601 wp=0
+WorldPoint { X = 13200, Y = 11904 } -> WorldPoint { X = 51000, Y = 7560 } True 50ms 20364 wp=12
+residual=0.0 pos=WorldPoint { X = 51000, Y = 7560 } dips=0 steps=59813 wp=0
+WorldPoint { X = 46920, Y = 18720 } -> WorldPoint { X = 16344, Y = 13416 } True 56ms 29343 wp=23
+residual=0.0 pos=WorldPoint { X = 16344, Y = 13416 } dips=0 steps=85981 wp=0
+WorldPoint { X = 50520, Y = 7440 } -> WorldPoint { X = 34080, Y = 7608 } True 298ms 25054 wp=52
+residual=0.0 pos=WorldPoint { X = 34080, Y = 7608 } dips=0 steps=73482 wp=0
+WorldPoint { X = 23016, Y = 15000 } -> WorldPoint { X = 48576, Y = 8448 } True 863ms 32285 wp=15
+residual=0.0 pos=WorldPoint { X = 48576, Y = 8448 } dips=0 steps=94566 wp=0
+WorldPoint { X = 29064, Y = 5472 } -> WorldPoint { X = 35832, Y = 17112 } True 237ms 20342 wp=50
+residual=0.0 pos=WorldPoint { X = 35832, Y = 17112 } dips=0 steps=59647 wp=0
+WorldPoint { X = 17064, Y = 23112 } -> WorldPoint { X = 10800, Y = 10560 } True 38ms 14646 wp=4
+residual=0.0 pos=WorldPoint { X = 10800, Y = 10560 } dips=0 steps=43032 wp=0
+WorldPoint { X = 35280, Y = 15792 } -> WorldPoint { X = 34080, Y = 7608 } True 121ms 11545 wp=45
+residual=0.0 pos=WorldPoint { X = 34080, Y = 7608 } dips=0 steps=33885 wp=0
+WorldPoint { X = 30768, Y = 3480 } -> WorldPoint { X = 46635.5, Y = 14916.166666666668 } True 354ms 28496 wp=57
+residual=0.0 pos=WorldPoint { X = 46635.5, Y = 14916.166666666668 } dips=0 steps=83567 wp=0
+WorldPoint { X = 17784, Y = 7752 } -> WorldPoint { X = 11904, Y = 11448 } True 110ms 10280 wp=17
+residual=0.0 pos=WorldPoint { X = 11904, Y = 11448 } dips=0 steps=30231 wp=0
+WorldPoint { X = 1008, Y = 16440 } -> WorldPoint { X = 24888, Y = 11664 } True 63ms 24687 wp=16
+residual=0.0 pos=WorldPoint { X = 24888, Y = 11664 } dips=0 steps=72335 wp=0
+WorldPoint { X = 50184, Y = 19944 } -> WorldPoint { X = 14904, Y = 12912 } True 44ms 23900 wp=6
+residual=0.0 pos=WorldPoint { X = 14904, Y = 12912 } dips=0 steps=70031 wp=0
+WorldPoint { X = 44088, Y = 14016 } -> WorldPoint { X = 47304, Y = 20088 } True 0ms 6871 wp=1
+residual=0.0 pos=WorldPoint { X = 47304, Y = 20088 } dips=0 steps=20213 wp=0
+WorldPoint { X = 7944, Y = 3096 } -> WorldPoint { X = 49315.75, Y = 14370.833333333338 } True 80ms 21022 wp=9
+residual=0.0 pos=WorldPoint { X = 49315.75, Y = 14370.833333333338 } dips=0 steps=61749 wp=0
+WorldPoint { X = 15672, Y = 12216 } -> WorldPoint { X = 13920, Y = 12024 } True 35ms 3665 wp=22
+residual=0.0 pos=WorldPoint { X = 13920, Y = 12024 } dips=0 steps=10830 wp=0
+WorldPoint { X = 47452.75, Y = 14887.500000000002 } -> WorldPoint { X = 47986.75, Y = 14283.500000000002 } True 0ms 806 wp=1
+residual=0.0 pos=WorldPoint { X = 47986.75, Y = 14283.500000000002 } dips=0 steps=2466 wp=0
+WorldPoint { X = 33792, Y = 8664 } -> WorldPoint { X = 29448, Y = 4128 } True 56ms 11847 wp=29
+residual=0.0 pos=WorldPoint { X = 29448, Y = 4128 } dips=0 steps=34907 wp=0
+WorldPoint { X = 51408, Y = 16800 } -> WorldPoint { X = 17208, Y = 12360 } True 59ms 25120 wp=33
+residual=0.0 pos=WorldPoint { X = 17208, Y = 12360 } dips=0 steps=73622 wp=0

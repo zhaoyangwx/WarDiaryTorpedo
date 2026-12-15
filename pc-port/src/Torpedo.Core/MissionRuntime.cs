@@ -83,12 +83,13 @@ public sealed partial class Simulation
         return Math.Abs(Map.DeltaX(position.X - cx)) <= 103 && Math.Abs(position.Y - cy) <= 119;
     }
     public bool Encounter => State.Vessels.Skip(1).Any(v => !v.Friendly && InOriginalEncounterRange(v));
+    private const double FastForwardContactRadius = 176;
     public bool AutomaticFastForward
     {
         get
         {
             if (!State.AutoFastForward || State.MissionIndex is 1 or 2 || State.Throttle != 4 || State.Paused || NoticePaused || State.Completed || State.Failed ||
-                State.Vessels.Skip(1).Any(v => v.Active && v.Health > 0 && (InOriginalEncounterRange(v) || Map.Distance(v.Position, Player.Position) < 176)) ||
+                State.Vessels.Skip(1).Any(v => v.Active && v.Health > 0 && (InOriginalEncounterRange(v) || Map.Distance(v.Position, Player.Position) < FastForwardContactRadius)) ||
                 State.AirRaids.Count != 0 || State.Bombs.Count != 0) return false;
             var direction = Direction(AttackHeading);
             for (int i = 8; i <= 104; i += 8)

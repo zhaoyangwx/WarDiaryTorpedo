@@ -46,6 +46,13 @@ internal static class Program
                 region.State.RegionalPlaces = System.Text.Json.JsonSerializer.Deserialize<RegionalPlace[]>(File.ReadAllText(
                     Path.Combine(AppContext.BaseDirectory, "regions", "bay-andaman-malacca.places.json"))) ?? [];
                 using var regionArt = new OriginalArt(content);
+                using (var testSea = new SeaCanvas(region, regionArt))
+                using (var testMini = new MiniMap(region, regionArt, testSea))
+                    testMini.SmokeNavigation(Path.Combine(root, "pc-port", "outputs", "smoke", "mini-region.png"));
+                var originalGame = new Simulation(content);
+                using (var testSea = new SeaCanvas(originalGame, regionArt))
+                using (var testMini = new MiniMap(originalGame, regionArt, testSea))
+                    testMini.SmokeNavigation(Path.Combine(root, "pc-port", "outputs", "smoke", "mini-original.png"));
                 using var regionPreview = regionArt.StrategicMap(region, true);
                 regionPreview.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "regional-map.png"));
                 foreach (var (name, placeName) in new[] { ("original-harbour", "墨吉港"), ("expanded-harbour", "Chennai"),
@@ -111,6 +118,9 @@ internal static class Program
                 {
                     var expanded = new Simulation(content);
                     expanded.Load(globalHunt);
+                    using var testSea = new Direct2DSeaCanvas(expanded, regionArt);
+                    using var testMini = new MiniMap(expanded, regionArt, testSea);
+                    testMini.SmokeNavigation(Path.Combine(root, "pc-port", "outputs", "smoke", "mini-world.png"));
                     using var chart = regionArt.StrategicMap(expanded, true);
                     chart.Save(Path.Combine(root, "pc-port", "outputs", "smoke", "world-chart.png"));
                 }
