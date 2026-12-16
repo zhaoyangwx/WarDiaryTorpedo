@@ -31,6 +31,10 @@ public sealed class CareerProgress
     public bool Finished { get; set; }
     public int Stage { get; set; }
     public List<int> News { get; set; } = [];
+    // m.s and m.int_a select the most recent issue by completed campaign stage.
+    private static readonly int[] NewsStages = [0, 1, 8, 13, 14];
+    public int CurrentIssue() => Array.FindLastIndex(NewsStages, stage => stage <= (Finished ? 14 : Stage));
+    public bool IsNewsStage() => Array.IndexOf(NewsStages, Stage) >= 0;
 }
 public sealed class AirRaid
 {
@@ -506,14 +510,26 @@ public sealed partial class Simulation
         State.InBattle = false;
         State.Career.TotalScore += State.MissionScore;
         int nextCareer = State.MissionIndex == 0 ? 0 : State.NextMissionIndex - 2;
-        if (nextCareer >= 1) State.Career.Rank = Math.Max(State.Career.Rank, 1);
-        if (nextCareer >= 4) State.Career.Rank = Math.Max(State.Career.Rank, 2);
-        if (nextCareer >= 10) State.Career.Rank = Math.Max(State.Career.Rank, 3);
+        // Original menu 12 combines the newly granted command with any medal.
+        int rank = nextCareer switch { >= 10 => 3, >= 4 => 2, >= 1 => 1, _ => 0 };
+        if (rank > State.Career.Rank && State.CustomMissionName.Length == 0)
+        {
+            State.Career.Rank = rank;
+            State.PendingPromotion = rank;
+        }
         State.Career.UnlockedBoat = Math.Max(0, State.Career.Rank - 1);
-        if (State.MissionIndex == Content.Missions.Count - 1) State.Career.Finished = true;
-        if (State.MissionIndex > 0) State.Career.Stage = State.Career.Finished ? 14 : Math.Max(1, State.NextMissionIndex - 2);
-        int newsLevel = State.Career.Finished ? 14 : nextCareer;
-        if (new[] { 0, 1, 8, 13, 14 }.Contains(newsLevel) && !State.Career.News.Contains(newsLevel)) State.Career.News.Add(newsLevel);
+        if (State.MissionIndex > 0 && State.CustomMissionName.Length == 0 && !State.Career.Finished)
+        {
+            var career = State.Career;
+            int previousStage = career.Stage;
+            career.Finished = State.MissionIndex == Content.Missions.Count - 1;
+            career.Stage = career.Finished ? 14 : Math.Max(previousStage, nextCareer);
+            if (career.Stage > previousStage && career.IsNewsStage())
+            {
+                State.PendingNews = career.CurrentIssue();
+                if (!career.News.Contains(career.Stage)) career.News.Add(career.Stage);
+            }
+        }
         PresentNotice(Content.Chinese[88].Replace("%1", "") + $"\n击沉 {State.ShipsSunk} 艘，吨位 {State.TonnageSunk}\n本次评分 {State.MissionScore}，累计 {State.Career.TotalScore}" +
             (award >= 0 ? "\n" + Content.Chinese[34].Replace("%1", Content.Chinese[35 + award]) : ""));
     }

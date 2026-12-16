@@ -71,6 +71,8 @@ internal sealed class MiniMap : Control
         Invalidate();
     }
     protected override void OnMouseDoubleClick(MouseEventArgs e) { base.OnMouseDoubleClick(e); sea.Recenter(); Invalidate(); }
+    internal void ReplayClick(int x,int y) => OnMouseDown(new MouseEventArgs(MouseButtons.Left, 1, x, y, 0));
+    internal void ReplayZoom(int delta) => OnMouseWheel(new MouseEventArgs(MouseButtons.None, 0, 0, 0, delta));
     internal void SmokeNavigation(string path)
     {
         var (size, chart) = OriginalArt.StrategicLayout(game.Map, true);

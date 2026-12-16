@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Torpedo.Core;
 
 namespace Torpedo.Desktop;
@@ -12,31 +13,50 @@ internal sealed class MainMenu : Form
     private readonly MenuAnimation animation;
     private readonly MidiPlayer music = new();
     private readonly string preferencesPath;
+    private int currentMenu;
+    private bool OperationsRoom => currentMenu is 9 or 15;
+    private int MenuTrack => OperationsRoom ? 27 : 23;
     private Action<bool> changeLayer = _ => { };
     private Action<int> changeMenu = _ => { };
     public MainMenu(LegacyContent content, string root)
     {
         Icon = GameIcon.Value;
         this.content = content; this.root = root; savePath = Path.Combine(root, "pc-port", "user-data", "航行存档.json");
-        game = new(content); art = new(content); animation = new(art) { Dock = DockStyle.Fill };
+        game = new(content); art = new(content); animation = new(art, content.Sprites[890].Width) { Dock = DockStyle.Fill };
         game.InitializeBoatLibrary(Path.Combine(root, "pc-port", "user-data", "船型库.json"));
         preferencesPath = Path.Combine(root, "pc-port", "user-data", "设置.json"); game.LoadPreferences(preferencesPath);
         Text = $"鱼雷战纪 · PC {Program.Version}"; BackColor = Color.Black; ForeColor = Color.FromArgb(237, 221, 172);
         Font = new Font("Microsoft YaHei UI", 11); AutoScaleMode = AutoScaleMode.None;
-        int Px(int value) => (int)Math.Round(value * DeviceDpi / 96f);
-        ClientSize = new(Px(1160), Px(800)); StartPosition = FormStartPosition.CenterScreen;
-        var panel = new FlowLayoutPanel { Dock = DockStyle.Right, Width = Px(320), FlowDirection = FlowDirection.TopDown, WrapContents = false,
-            AutoScroll = true, Padding = new Padding(Px(16)), BackColor = Color.FromArgb(17, 33, 39) };
-        panel.Controls.Add(new Label { Text = "鱼雷战纪", AutoSize = false, Size = new Size(Px(270), Px(56)), TextAlign = ContentAlignment.MiddleCenter });
-        Controls.Add(animation); Controls.Add(panel);
-        var layers = new List<(Control Control, string Label)>();
-        int currentMenu = 0;
+        MinimumSize = SizeFromClientSize(new Size(176, 208));
+        ClientSize = InitialMenuSize(Screen.FromPoint(Cursor.Position).WorkingArea);
+        StartPosition = FormStartPosition.CenterScreen;
+        Load += (_, _) =>
+        {
+            // The window now has the DPI of its actual startup monitor.
+            var area = Screen.FromControl(this).WorkingArea;
+            ClientSize = InitialMenuSize(area);
+            if (StartPosition == FormStartPosition.CenterScreen)
+                Location = new Point(area.Left + (area.Width - Width) / 2, area.Top + (area.Height - Height) / 2);
+        };
+        LocationChanged += (_, _) => UpdateMaximizedBounds();
+        Shown += (_, _) => UpdateMaximizedBounds();
+        DpiChanged += (_, _) => BeginInvoke(() =>
+        {
+            MinimumSize = SizeFromClientSize(new Size(176, 208));
+            if (WindowState == FormWindowState.Normal)
+                ClientSize = MenuSize(ClientSize.Width / 11d);
+            UpdateMaximizedBounds();
+        });
+        Controls.Add(animation);
+        var actions = new Dictionary<string, Action>();
         void Action(string label, Action action)
         {
-            var button = new OriginalButton(art) { Text = label, Size = new Size(Px(270), Px(46)), Margin = new Padding(Px(4), Px(6), Px(4), Px(6)) };
-            button.Click += (_, _) => { try { action(); } catch (Exception ex) when (ex is IOException or System.Text.Json.JsonException or ArgumentException) { MessageBox.Show(this, ex.Message, "操作未完成"); } };
-            panel.Controls.Add(button);
-            layers.Add((button, label));
+            actions.Add(label, () =>
+            {
+                try { action(); }
+                catch (Exception ex) when (ex is IOException or System.Text.Json.JsonException or ArgumentException)
+                { MessageBox.Show(this, ex.Message, "操作未完成"); }
+            });
         }
         void ContinueSaved()
         {
@@ -51,16 +71,19 @@ internal sealed class MainMenu : Form
             if (game.State.InBattle || game.State.Seconds > 0) OpenBattle();
             else changeLayer(true);
         }
-        Action("开始", () =>
+        Action("新游戏", () => changeMenu(5));
+        Action("自动射击", () => StartCareer(false));
+        Action("手动射击", () => StartCareer(true));
+        void StartCareer(bool manual)
         {
             if (File.Exists(savePath) && MessageBox.Show(this, "开始新的生涯并替换当前航行？", "新游戏", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-            bool? manual = TransitionDialogs.ShootingMode(this, art);
-            if (manual == null) return;
-            game.State.Career = new(); game.Start(manual.Value ? 1 : 2, manual.Value); game.SelectBoatProfile("original-0");
+            game.State.Career = new(); game.Start(manual ? 1 : 2, manual); game.SelectBoatProfile("original-0");
             game.Save(savePath); game.SavePreferences(preferencesPath);
-            using (var background = new CareerWindow(game, PlayMenuMusic, page: 2) { Text = "背景介绍" }) background.ShowDialog(this);
+            using (var background = new CareerWindow(game, PlayMenuMusic, page: 2, issue: 0))
+                if (background.ShowDialog(this) != DialogResult.OK) { changeLayer(false); return; }
             changeLayer(true);
-        });
+            OpenBattle();
+        }
         Action("军旅生涯", () =>
         {
             if (!ShowAward()) return;
@@ -84,9 +107,19 @@ internal sealed class MainMenu : Form
         Action("设置", ShowSettings);
         Action("出航作战", () => changeMenu(15));
         Action("生涯纪录", () => { using var window = new CareerWindow(game, PlayMenuMusic, page: 1); window.ShowDialog(this); });
-        Action("战地快报", () => { using var window = new CareerWindow(game, PlayMenuMusic, page: 2); window.ShowDialog(this); });
+        Action("战地快报", () => { using var window = new CareerWindow(game, PlayMenuMusic, page: 2); window.ShowDialog(this); UpdateMusic(); });
         Action("潜艇信息", ShowSubmarineInfo);
         Action("PC扩展", () => changeMenu(90));
+        Action("游戏回放", () =>
+        {
+            music.Stop();
+            try
+            {
+                using var library = new ReplayLibrary(Path.Combine(root, "pc-port", "user-data", "录像"), game.ReplayNoticeSeconds);
+                library.ShowDialog(this);
+            }
+            finally { UpdateMusic(); }
+        });
         Action("关卡编辑器", () => { using var editor = new MissionEditor(content, root, game.State.RenderEngine); editor.ShowDialog(this); });
         Action("地图编辑器", () => { using var editor = new TerrainEditor(content, root); editor.ShowDialog(this); });
         Action("数据编辑器", () => { using var editor = new DataEditor(game, savePath); editor.ShowDialog(this); });
@@ -107,41 +140,93 @@ internal sealed class MainMenu : Form
             if (dialog.ShowDialog(this) == DialogResult.OK) game.ExportLegacyCareer(dialog.FileName);
         });
         Action("帮助", () => MessageBox.Show(this, content.Chinese[33] + "\n\nPC：手动瞄准时右键切换瞄准器，鼠标跟随、左键发射。目标操控点击自动航行。F1 海图，F5 保存，F9 读取。", content.Chinese[14]));
-        Action("关于", () => MessageBox.Show(this, content.Chinese[21].Replace("%1", $"PC {Program.Version}") + "\n\n" + content.Chinese[22], content.Chinese[15]));
+        Action("关于", () => CareerWindow.ShowCredits(this, content));
         Action("返回", () => changeMenu(currentMenu == 15 ? 9 : 0));
         Action("退出", Close);
         changeMenu = menu =>
         {
             currentMenu = menu;
+            animation.SetOperationsRoom(OperationsRoom);
+            if (Visible && IsHandleCreated) UpdateMusic();
             string[] order = menu switch
             {
+                5 => ["自动射击", "手动射击", "返回"],
                 9 => ["出航作战", "生涯纪录", "战地快报", "潜艇信息", "返回"],
                 15 => ["军旅生涯", "自由猎杀", "打开自定义关卡…", "返回"],
-                90 => ["保存游戏", "读取存档…", "数据编辑器", "关卡编辑器", "地图编辑器", "导入原版存档…", "导出原版存档…", "返回"],
-                _ => ["继续游戏", "开始", "设置", "PC扩展", "帮助", "关于", "退出"]
+                90 => ["保存游戏", "读取存档…", "数据编辑器", "关卡编辑器", "地图编辑器", "游戏回放", "导入原版存档…", "导出原版存档…", "返回"],
+                _ => ["继续游戏", "新游戏", "设置", "PC扩展", "帮助", "关于", "退出"]
             };
-            panel.SuspendLayout();
-            foreach (var item in layers) item.Control.Visible = order.Contains(item.Label);
-            int index = 1;
-            foreach (string name in order) panel.Controls.SetChildIndex(layers.First(item => item.Label == name).Control, index++);
-            ((Label)panel.Controls[0]).Text = menu switch { 9 => "作战室", 15 => "出航作战", 90 => "PC扩展", _ => "鱼雷战纪" };
-            panel.ResumeLayout();
+            string title = menu switch { 5 => "选择射击模式", 9 => "作战室", 15 => "出航作战", 90 => "PC扩展", _ => "鱼雷战纪" };
+            animation.SetMenu(title, order, actions, menu == 0 ? "退出" : "返回", content);
         };
         changeLayer = inner => changeMenu(inner ? 9 : 0);
         changeLayer(false);
-        DpiChanged += (_, _) =>
-        {
-            panel.Width = Px(320); panel.Padding = new Padding(Px(16));
-            foreach (Control child in panel.Controls)
-            {
-                child.Size = new Size(Px(270), Px(child is Label ? 56 : 46));
-                child.Margin = new Padding(Px(4), Px(6), Px(4), Px(6));
-            }
-            animation.Invalidate();
-        };
-        Shown += (_, _) => UpdateMusic();
+        Shown += (_, _) => { animation.Focus(); UpdateMusic(); };
         VisibleChanged += (_, _) => { if (Visible && IsHandleCreated) UpdateMusic(); else music.Stop(); };
     }
+    private Size InitialMenuSize(Rectangle area)
+    {
+        var frame = SizeFromClientSize(Size.Empty);
+        int limit = Math.Min((area.Width - frame.Width) / 11, (area.Height - frame.Height) / 13);
+        // One native 176×208 frame is 16 units of 11×13.
+        return MenuSize(Math.Min(16 * 2 * DeviceDpi / 96d, limit));
+    }
+
+    // The frame and caption are outside the original 176:208 canvas.
+    private static Size MenuSize(double units)
+    {
+        int n = Math.Max(16, (int)Math.Round(units));
+        return new Size(11 * n, 13 * n);
+    }
+
+    private void UpdateMaximizedBounds()
+    {
+        if (!IsHandleCreated || WindowState != FormWindowState.Normal) return;
+        var screen = Screen.FromControl(this);
+        var area = screen.WorkingArea;
+        var frame = SizeFromClientSize(Size.Empty);
+        var client = MenuSize(Math.Min((area.Width - frame.Width) / 11, (area.Height - frame.Height) / 13));
+        var size = SizeFromClientSize(client);
+        // Windows interprets the maximized position relative to the current monitor.
+        var rect = new Rectangle(area.X - screen.Bounds.X + (area.Width - size.Width) / 2,
+            area.Y - screen.Bounds.Y + (area.Height - size.Height) / 2, size.Width, size.Height);
+        if (MaximizedBounds != rect) MaximizedBounds = rect;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct SizingRect { public int Left, Top, Right, Bottom; }
+
+    private void ConstrainSizing(ref SizingRect rect, int edge)
+    {
+        var frame = SizeFromClientSize(Size.Empty);
+        int w = rect.Right - rect.Left - frame.Width, h = rect.Bottom - rect.Top - frame.Height;
+        double units = edge switch
+        {
+            1 or 2 => w / 11d,
+            3 or 6 => h / 13d,
+            _ => (11d * w + 13d * h) / (11 * 11 + 13 * 13)
+        };
+        var outer = SizeFromClientSize(MenuSize(units));
+        if (edge is 1 or 4 or 7) rect.Left = rect.Right - outer.Width;
+        else rect.Right = rect.Left + outer.Width;
+        if (edge is 3 or 4 or 5) rect.Top = rect.Bottom - outer.Height;
+        else rect.Bottom = rect.Top + outer.Height;
+    }
+
+    protected override void WndProc(ref Message m)
+    {
+        const int WM_SIZING = 0x0214;
+        if (m.Msg == WM_SIZING && m.LParam != IntPtr.Zero)
+        {
+            var rect = Marshal.PtrToStructure<SizingRect>(m.LParam);
+            ConstrainSizing(ref rect, (int)m.WParam);
+            Marshal.StructureToPtr(rect, m.LParam, false);
+            m.Result = 1;
+            return;
+        }
+        base.WndProc(ref m);
+    }
+
     private void PlayMenuMusic(int id)
     {
         if (game.State.MusicEnabled) music.Play(content.AssetPath(content.Resources[id].File), id is 23 or 27, game.State.MusicVolume);
@@ -172,11 +257,21 @@ internal sealed class MainMenu : Form
     }
     private bool ShowAward()
     {
-        try { return TransitionDialogs.Award(this, game, art, PlayMenuMusic); }
+        try
+        {
+            if (game.State.PendingNews == 0) return TransitionDialogs.Award(this, game, art, PlayMenuMusic);
+            using var result = new CareerWindow(game, PlayMenuMusic);
+            result.ShowDialog(this);
+            game.Save(savePath);
+            if (result.ReturnToTitle) { changeLayer(false); return false; }
+            if (result.ContinueRequested && game.Execute(new(CommandKind.NextMission))) { OpenBattle(); return false; }
+            changeLayer(true);
+            return false;
+        }
         finally { UpdateMusic(); }
     }
     private void UpdateMusic()
-    { MidiPlayer.UseWindowsSoundFont = game.State.SystemMidi; if (game.State.MusicEnabled) music.Play(content.AssetPath(content.Resources[23].File), true, game.State.MusicVolume); else music.Stop(); }
+    { MidiPlayer.UseWindowsSoundFont = game.State.SystemMidi; if (game.State.MusicEnabled) music.Play(content.AssetPath(content.Resources[MenuTrack].File), true, game.State.MusicVolume); else music.Stop(); }
     private void OpenCustomMission()
     {
         string directory = Path.Combine(root, "pc-port", "user-data", "关卡"); Directory.CreateDirectory(directory);
@@ -203,12 +298,13 @@ internal sealed class MainMenu : Form
             if (!game.Execute(new(CommandKind.NextMission)))
             {
                 using var archive = new CareerWindow(game, PlayMenuMusic);
-                archive.ShowDialog(this); return;
+                archive.ShowDialog(this); UpdateMusic(); return;
             }
             game.Save(savePath);
         }
         if (!game.State.InBattle && !TransitionDialogs.Briefing(this, game, art)) { game.Save(savePath); return; }
         game.State.InBattle = true; game.Save(savePath);
+        bool returnToTitle = false;
         Hide();
         try
         {
@@ -225,12 +321,13 @@ internal sealed class MainMenu : Form
                 Show(); Activate();
                 using var result = new CareerWindow(game, id => { if (game.State.MusicEnabled) music.Play(content.AssetPath(content.Resources[id].File), id == 27, game.State.MusicVolume); });
                 result.ShowDialog(this); game.Save(savePath);
+                returnToTitle = result.ReturnToTitle;
                 if (!result.ContinueRequested || !game.Execute(new(CommandKind.NextMission))) break;
                 if (!TransitionDialogs.Briefing(this, game, art)) { game.Save(savePath); break; }
                 game.State.InBattle = true; game.Save(savePath); Hide();
             }
         }
-        finally { Show(); changeLayer(true); Activate(); UpdateMusic(); }
+        finally { changeLayer(!returnToTitle); Show(); Activate(); }
     }
     private void ShowSubmarineInfo()
     {
@@ -251,38 +348,90 @@ internal sealed class MainMenu : Form
     }
     private void ShowSettings()
     {
-        using var settings = new Form { Icon = GameIcon.Value, Text = "设置", ClientSize = new Size(620, 720), StartPosition = FormStartPosition.CenterParent, AutoScaleMode = AutoScaleMode.Dpi };
-        var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, Padding = new Padding(20) }; settings.Controls.Add(panel);
+        using var settings = CreateSettings();
+        settings.ShowDialog(this);
+    }
+    private Form CreateSettings()
+    {
+        int Px(int value) => (int)Math.Round(value * DeviceDpi / 96d);
+        var settings = new Form { Icon = GameIcon.Value, Text = "设置", StartPosition = FormStartPosition.CenterParent, AutoScaleMode = AutoScaleMode.None };
+        var panel = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill, ColumnCount = 1, GrowStyle = TableLayoutPanelGrowStyle.AddRows,
+            AutoScroll = true, Padding = new Padding(Px(12))
+        };
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        panel.SuspendLayout();
+        settings.Controls.Add(panel);
         var manual = new CheckBox { Text = "手动瞄准（关闭为自动瞄准）", Checked = game.State.Realistic, AutoSize = true };
         var target = new CheckBox { Text = "目标操控（关闭为原版操控）", Checked = game.State.NavigationMode == NavigationMode.Target, AutoSize = true };
         var timed = new CheckBox { Text = "任务横幅 3 秒消失（关闭为暂停确认）", Checked = game.State.NoticeMode == NoticeMode.Timed, AutoSize = true };
         var prevent = new CheckBox { Text = "禁止自动上浮", Checked = game.State.PreventAutomaticSurface, AutoSize = true };
         var fast = new CheckBox { Text = "启用原版自动快进", Checked = game.State.AutoFastForward, AutoSize = true };
+        var record = new CheckBox { Text = "启用录制（战斗中 Ctrl+R）", Checked = game.RecordingEnabled, AutoSize = true };
+        settings.KeyPreview = true;
+        settings.KeyDown += (_,e) =>
+        {
+            if (e.KeyData == (Keys.Control | Keys.R)) { record.Checked = !record.Checked; e.SuppressKeyPress = true; }
+        };
+        var duration = new NumericUpDown { DecimalPlaces = 1, Increment = .1m, Maximum = 30, Value = (decimal)game.ReplayNoticeSeconds };
         var sound = new CheckBox { Text = "音乐", Checked = game.State.MusicEnabled, AutoSize = true };
         var volume = new NumericUpDown { Minimum = 0, Maximum = 100, Value = game.State.MusicVolume, Width = 150 };
-        var soundfont = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 540 };
+        var soundfont = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
         soundfont.Items.AddRange(["内置 TimGM6mb（MeltySynth，低延迟）", "Windows GM（本机 gm.dls 转 SF2，低延迟）"]);
         soundfont.SelectedIndex = game.State.SystemMidi ? 1 : 0;
-        var language = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 260 };
+        var language = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
         language.Items.AddRange(content.Languages.Keys.Cast<object>().ToArray()); language.SelectedItem = content.Language;
-        var engine = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 540 };
+        var engine = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
         engine.Items.AddRange(["GDI+（原版兼容渲染）", "Direct2D（GPU 硬件加速渲染，独立海图引擎）"]);
         engine.SelectedIndex = game.State.RenderEngine == RenderEngine.Direct2D ? 1 : 0;
-        panel.Controls.AddRange([manual, target, timed, prevent, fast, sound, new Label { Text = "音乐音色 / 播放方式", AutoSize = true }, soundfont,
+        panel.Controls.AddRange([manual, target, timed, prevent, fast, record, new Label { Text = "回放提示秒数（0 跳过）", AutoSize = true }, duration, sound, new Label { Text = "音乐音色 / 播放方式", AutoSize = true }, soundfont,
             new Label { Text = "两种音色均由 MeltySynth 播放，不调用系统 MIDI 设备。", AutoSize = true }, new Label { Text = "音乐音量", AutoSize = true }, volume,
             new Label { Text = "原版文本语言", AutoSize = true }, language,
             new Label { Text = "海图渲染引擎（重开战斗生效）", AutoSize = true }, engine]);
-        var apply = new Button { Text = "确认并保存设置", AutoSize = true };
+        int contentWidth = 0, contentHeight = panel.Padding.Vertical;
+        foreach (Control item in panel.Controls)
+        {
+            panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            item.Margin = new Padding(Px(3));
+            item.Anchor = AnchorStyles.Left;
+            int width;
+            if (item is ComboBox combo)
+            {
+                combo.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+                width = combo.Items.Cast<object>().Max(option =>
+                    TextRenderer.MeasureText(combo.GetItemText(option), combo.Font).Width) + Px(26);
+                combo.DropDownWidth = width;
+            }
+            else
+            {
+                if (!item.AutoSize) item.Width = Px(item.Width);
+                width = item.AutoSize ? item.GetPreferredSize(Size.Empty).Width : item.Width;
+            }
+            contentWidth = Math.Max(contentWidth, width + item.Margin.Horizontal);
+            contentHeight += item.GetPreferredSize(Size.Empty).Height + item.Margin.Vertical;
+        }
+        panel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        panel.RowCount = panel.Controls.Count + 1;
+        var apply = new Button { Text = "确认并保存设置", Dock = DockStyle.Bottom, Height = Px(42) };
         apply.Click += (_, _) =>
         {
             game.Execute(new(CommandKind.SetAimMode, manual.Checked ? 1 : 0)); game.Execute(new(CommandKind.NavigationMode, target.Checked ? 1 : 0));
             game.Execute(new(CommandKind.NoticeMode, timed.Checked ? 1 : 0)); game.State.PreventAutomaticSurface = prevent.Checked; game.State.AutoFastForward = fast.Checked;
+            game.RecordingEnabled = record.Checked; game.ReplayNoticeSeconds = (double)duration.Value;
             game.State.MusicEnabled = sound.Checked; game.State.MusicVolume = (int)volume.Value;
             game.State.SystemMidi = soundfont.SelectedIndex == 1;
             game.State.RenderEngine = engine.SelectedIndex == 1 ? RenderEngine.Direct2D : RenderEngine.GdiPlus;
             content.SelectLanguage((string)language.SelectedItem!); game.SavePreferences(preferencesPath); UpdateMusic(); settings.Close();
         };
-        panel.Controls.Add(apply); settings.ShowDialog(this);
+        settings.Controls.Add(apply);
+        var area = Screen.FromControl(this).WorkingArea;
+        int height = contentHeight + apply.Height;
+        int scrollbar = height > area.Height * 9 / 10 ? SystemInformation.VerticalScrollBarWidth : 0;
+        settings.ClientSize = new(Math.Min(area.Width * 9 / 10, contentWidth + panel.Padding.Horizontal + scrollbar),
+            Math.Min(area.Height * 9 / 10, height));
+        panel.ResumeLayout(true);
+        return settings;
     }
     public void RenderSmoke(string directory)
     {
@@ -290,10 +439,105 @@ internal sealed class MainMenu : Form
         using var first = animation.NativeFrame(); first.Save(Path.Combine(directory, "menu-frame-1.png"));
         animation.Advance(250); using var second = animation.NativeFrame(); second.Save(Path.Combine(directory, "menu-frame-2.png"));
         using var screen = new Bitmap(Width, Height); DrawToBitmap(screen, new Rectangle(0, 0, Width, Height)); screen.Save(Path.Combine(directory, "main-menu.png"));
+        var sample = new Simulation(content);
+        sample.State.PendingPromotion = 2;
+        foreach (int medal in new[] { 1, -1 })
+        {
+            sample.State.PendingMedal = medal;
+            using var award = TransitionDialogs.AwardWindow(sample, art);
+            using var snapshot = new Bitmap(award.Width, award.Height);
+            award.StartPosition = FormStartPosition.Manual;
+            award.Location = new(-20000, -20000);
+            award.ShowInTaskbar = false;
+            award.Opacity = 0;
+            award.Show();
+            award.DrawToBitmap(snapshot, new Rectangle(Point.Empty, snapshot.Size));
+            snapshot.Save(Path.Combine(directory, medal < 0 ? "promotion-only.png" : "promotion.png"));
+        }
+        sample.State.PendingPromotion = 0;
+        sample.State.PendingMedal = -1;
+        sample.State.Completed = true;
+        sample.State.Career.Stage = 8;
+        sample.State.PendingNews = 2;
+        int track = 0;
+        using (var wizard = new CareerWindow(sample, id => track = id))
+        {
+            wizard.StartPosition = FormStartPosition.Manual;
+            wizard.Location = new(-20000, -20000);
+            wizard.ShowInTaskbar = false;
+            wizard.Opacity = 0;
+            wizard.Show();
+            wizard.AcceptButton!.PerformClick();
+            if (track != 24 || wizard.Text != "战地快报") throw new InvalidOperationException("结算快报未切换");
+            using var snapshot = new Bitmap(wizard.Width, wizard.Height);
+            wizard.DrawToBitmap(snapshot, new Rectangle(Point.Empty, snapshot.Size));
+            snapshot.Save(Path.Combine(directory, "career-news.png"));
+            wizard.AcceptButton.PerformClick();
+            if (sample.State.PendingNews != 0) throw new InvalidOperationException("快报未确认");
+        }
+        using (var settings = CreateSettings())
+        {
+            settings.StartPosition = FormStartPosition.Manual;
+            settings.Location = new(-20000, -20000);
+            settings.ShowInTaskbar = false;
+            settings.Opacity = 0;
+            settings.Show();
+            using var snapshot = new Bitmap(settings.Width, settings.Height);
+            settings.DrawToBitmap(snapshot, new Rectangle(Point.Empty, snapshot.Size));
+            snapshot.Save(Path.Combine(directory, "settings.png"));
+            var combos = settings.Controls.OfType<TableLayoutPanel>().Single().Controls.OfType<ComboBox>().ToArray();
+            int initialWidth = combos.First().Width;
+            settings.Width += 120;
+            if (combos.Length != 3 || combos.Any(combo => combo.Width != initialWidth + 120))
+                throw new InvalidOperationException("设置下拉框未随窗口伸缩");
+            settings.Width -= 120;
+            if (combos.Any(combo => combo.Width != initialWidth))
+                throw new InvalidOperationException("设置下拉框缩窄后宽度错误");
+        }
+        using var source = new Bitmap(content.AssetPath(content.Sprites[869].File));
+        using var expected = new Bitmap(source.Width, source.Height);
+        using (var g = Graphics.FromImage(expected)) { g.Clear(Color.Black); g.DrawImageUnscaled(source, 0, 0); }
+        foreach (int layer in new[] { 9, 15 })
+        {
+            changeMenu(layer);
+            DrawToBitmap(screen, new Rectangle(0, 0, Width, Height));
+            screen.Save(Path.Combine(directory, $"menu-{layer}.png"));
+            using var frame = animation.NativeFrame();
+            if (MenuTrack != 27 || frame.Size != expected.Size) throw new InvalidOperationException("作战室资源错误");
+            for (int y = 0; y < frame.Height; y++)
+                for (int x = 0; x < frame.Width; x++)
+                    if (frame.GetPixel(x, y).ToArgb() != expected.GetPixel(x, y).ToArgb())
+                        throw new InvalidOperationException("作战室背景不一致");
+            frame.Save(Path.Combine(directory, layer == 9 ? "operations-room.png" : "sortie.png"));
+        }
+        changeMenu(0);
+        if (MenuTrack != 23) throw new InvalidOperationException("主菜单音乐未恢复");
+        changeMenu(5);
+        DrawToBitmap(screen, new Rectangle(0, 0, Width, Height));
+        screen.Save(Path.Combine(directory, "new-game-menu.png"));
         changeMenu(90);
         DrawToBitmap(screen, new Rectangle(0, 0, Width, Height));
         screen.Save(Path.Combine(directory, "pc-extensions-menu.png"));
-        changeMenu(0);
+        for (int edge = 1; edge <= 8; edge++)
+        {
+            var proposed = new SizingRect { Left = 20, Top = 40, Right = 632, Bottom = 861 };
+            ConstrainSizing(ref proposed, edge);
+            var frame = SizeFromClientSize(Size.Empty);
+            if ((proposed.Right - proposed.Left - frame.Width) * 13 != (proposed.Bottom - proposed.Top - frame.Height) * 11)
+                throw new InvalidOperationException("菜单窗口比例错误");
+        }
+        ClientSize = MenuSize(47);
+        animation.SmokeScroll();
+        using var resized = new Bitmap(Width, Height);
+        DrawToBitmap(resized, new Rectangle(Point.Empty, resized.Size));
+        resized.Save(Path.Combine(directory, "pc-extensions-end.png"));
+        animation.SmokeNavigation();
+        Opacity = 0;
+        WindowState = FormWindowState.Maximized;
+        Application.DoEvents();
+        if (ClientSize.Width * 13 != ClientSize.Height * 11 || animation.Size != ClientSize)
+            throw new InvalidOperationException($"菜单最大化比例错误 {ClientSize} / {MaximizedBounds}");
+        WindowState = FormWindowState.Normal;
     }
     protected override void Dispose(bool disposing) { base.Dispose(disposing); if (disposing) { music.Dispose(); art.Dispose(); Font.Dispose(); } }
 }

@@ -48,6 +48,7 @@ internal sealed partial class TerrainEditor : Form
         map = new(content.ResourceBytes(31), true);
         baseline = Snapshot();
         Icon = GameIcon.Value; ClientSize = new(1280, 800); MinimumSize = new(700, 470);
+        WindowState = FormWindowState.Maximized;
         StartPosition = FormStartPosition.CenterParent; AutoScaleMode = AutoScaleMode.Dpi; KeyPreview = true;
         Font = new Font("Microsoft YaHei UI", 10);
         ForeColor = Color.Wheat; BackColor = Color.FromArgb(17, 33, 39);

@@ -21,7 +21,7 @@ internal sealed class Direct2DSeaCanvas : SeaCanvasBase
     private readonly OriginalArt art;
     private readonly int[] sine = new int[360];
     private readonly Dictionary<int, Bitmap> gdiSprites = [];
-    private readonly List<Effect> navigationRipples = [];
+    internal readonly List<Effect> navigationRipples = [];
     private readonly List<(Vessel Vessel, WorldPoint Screen, Depth Depth)> hullCandidates = [];
     private readonly List<(Vessel Vessel, WorldPoint Screen, Depth Depth)> visibleVessels = [];
     private bool[] visibleHulls = [];

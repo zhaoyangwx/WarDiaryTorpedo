@@ -10,7 +10,7 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
     private bool middleMoved;
     private Point middleOrigin;
     private Point last;
-    private List<Effect> navigationRipples = [];
+    internal readonly List<Effect> navigationRipples = [];
     private readonly List<(Vessel Vessel, WorldPoint Screen, Depth Depth)> hullCandidates = [];
     private readonly List<(Vessel Vessel, WorldPoint Screen, Depth Depth)> visibleVessels = [];
     private bool[] visibleHulls = [];
@@ -42,6 +42,8 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
     internal TubePanel? TubeOverlay;
     internal double InterfacePixelScale = 1;
     internal bool ShowCockpitOverlay;
+    internal bool ReplayMode;
+    internal bool NativeContactMarkers;
     private Bitmap? cockpitOverlayBitmap;
     public event Action? Changed;
     public Action<int>? ZoomInterface;
@@ -102,10 +104,11 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
         if (Follow && (Camera.IsFit || zoom > oldZoom)) Camera.UpdateFollow(game, 0, true);
         Invalidate(); Changed?.Invoke();
     }
+    internal void RenderReplay(Graphics graphics) => OnPaint(new PaintEventArgs(graphics, ClientRectangle));
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e); var g = e.Graphics; OriginalArt.Configure(g);
-        TubeOverlay?.LayoutOverlay(Width, InterfacePixelScale);
+        TubeOverlay?.LayoutOverlay(Width, InterfacePixelScale, NativeContactMarkers);
         Camera.Width = Width; Camera.Height = Height;
         Camera.Constrain(game.Map);
         art.EnsureMap(game.Map, game.State.RegionalPlaces);
@@ -259,11 +262,13 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
             var message = new Rectangle(textLeft, textTop, Math.Max(1, Width - textLeft - px), Font.Height + px);
             string status = state.Completed ? "任务完成" : state.Failed ? "任务失败" : state.Paused ? "已暂停" : "航行中";
             string statusText = $"{status}   {Camera.ZoomLabel}   {(Follow ? "自动取景" : "自由观察")}   {game.EffectiveTimeScale:0}× 时间{(game.AutomaticFastForward ? "（自动快进）" : "")}   GDI+   {currentFps:0} FPS";
+            if (ReplayMode) statusText = $"回放   {Camera.ZoomLabel}    {game.PlayerName}    航速 {game.Player.Speed:F1}    耐久 {game.Player.Health:F0}";
             DrawHudBanner(g, ref hudStatusBitmap, ref hudStatusText, ref hudStatusSize, statusText, message, Font,
                 Color.FromArgb(238, 221, 181), hudBgBrush, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
             var tip = new Rectangle(textLeft, textTop + px + Font.Height, Math.Max(1, Width - textLeft - px), Font.Height + px);
             string controls = state.Paused || game.NoticePaused ? "暂停查看 · 中键移动视野 · 滚轮缩放 · 小地图定位" : state.Realistic && state.AttackMode ? "鼠标跟随瞄准 · 左键发射 · 右键关闭瞄准器" : state.Realistic ? "左键航向 · 右键打开手动瞄准器" : "自动瞄准 · 左键航向 · 5 / 空格发射";
-            DrawHudBanner(g, ref hudTipBitmap, ref hudTipText, ref hudTipSize, controls + " · 中键拖动 · Home 回艇", tip, Font,
+            string tipText = ReplayMode ? "拖动平移 · 滚轮缩放 · 单击跟随船只 · Home 回艇" : controls + " · 中键拖动 · Home 回艇";
+            DrawHudBanner(g, ref hudTipBitmap, ref hudTipText, ref hudTipSize, tipText, tip, Font,
                 Color.WhiteSmoke, hudBgBrush, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
         if (state.EncounterFlashSeconds > 0 && (int)(state.Seconds * 1000 / 256) % 2 == 1)
@@ -332,7 +337,9 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
     {
         double range = game.State.Submarine.OffscreenMarkerRange;
         if (range <= 0) return;
-        double scale = 2 * Math.Max(1, Math.Round(InterfacePixelScale)), padding = 2 * scale;
+        // Phone replay scales the completed 176 × 156 sea image, including contacts.
+        double scale = NativeContactMarkers ? 1 : 2 * Math.Max(1, Math.Round(InterfacePixelScale));
+        double padding = NativeContactMarkers ? 0 : 2 * scale;
         double margin = art.VesselCullRadius * Camera.Zoom;
         foreach (var vessel in game.State.Vessels)
         {

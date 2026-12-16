@@ -8,6 +8,7 @@ public enum TubeBank { Front, Rear, Unavailable }
 public readonly record struct GameCommand(CommandKind Kind, double Value = 0);
 public sealed class Vessel
 {
+    internal Vessel ReplayCopy() => (Vessel)MemberwiseClone();
     public int Id { get; set; }
     public int Type { get; set; }
     public WorldPoint Position { get; set; }
@@ -62,6 +63,14 @@ public sealed class Torpedo
 public readonly record struct Effect(WorldPoint Position, double Age = 0, int Animation = 1, double Duration = .8, int Repeats = 0);
 public sealed class GameState
 {
+    internal GameState RecordingCopy()
+    {
+        var copy = (GameState)MemberwiseClone();
+        copy.CustomMap = null; copy.RegionalPlaces = []; copy.CustomRoutes = [];
+        copy.CustomBriefing = copy.CustomObjectiveText = copy.CustomMissionSourcePath = "";
+        copy.Notices = [];
+        return copy;
+    }
     public bool WrapX { get; set; }
     public byte[]? CustomMap { get; set; }
     public RegionalPlace[] RegionalPlaces { get; set; } = [];
@@ -75,6 +84,8 @@ public sealed class GameState
     public FleetWaveSettings? CustomFleetWaves { get; set; }
     public int Version { get; set; } = 4;
     public bool InBattle { get; set; }
+    public int PendingNews { get; set; }
+    public int PendingPromotion { get; set; }
     public int PendingMedal { get; set; } = -1;
     public SubmarineParameters Submarine { get; set; } = new();
     public TubeLayout AutomaticTubes { get; set; } = new();
@@ -405,7 +416,7 @@ public sealed partial class Simulation
                 State.NoticeMode = (NoticeMode)(int)command.Value; State.NoticeRemaining = 3; return true;
             case CommandKind.ConfirmNotice:
                 if (State.Notices.Count == 0) return false;
-                var notice = DismissNotice();
+                var notice = DismissNotice(command.Value > 0);
                 if (notice.Action == NoticeAction.ReturnToBase)
                 {
                     if (command.Value <= 0) PresentNotice(Content.Chinese[121]);
@@ -505,11 +516,12 @@ public sealed partial class Simulation
 
     public void Step(double realSeconds)
     {
+        LastStepSeconds = 0;
         if (!double.IsFinite(realSeconds) || realSeconds < 0) throw new ArgumentOutOfRangeException(nameof(realSeconds));
         if (State.Paused || NoticePaused || State.Completed || State.Failed) return;
         // Fixed internal tick: collision accuracy does not depend on render rate or time acceleration.
         double scale = EffectiveTimeScale, remaining = Math.Min(realSeconds, .25) * scale;
-        while (remaining > .0000001) { double dt = Math.Min(remaining, 1d / 60); Tick(dt, dt / scale); remaining -= dt; if (NoticePaused || State.Completed || State.Failed) break; }
+        while (remaining > .0000001) { double dt = Math.Min(remaining, 1d / 60); Tick(dt, dt / scale); LastStepSeconds += dt / scale; remaining -= dt; if (NoticePaused || State.Completed || State.Failed) break; }
     }
 
     private void Tick(double dt, double realDt)
@@ -701,9 +713,10 @@ public sealed partial class Simulation
             !allowRepeat && State.Notices.Any(n => n.Text == text && n.Action == action)) return;
         State.Notices.Add(new(text, action)); Tell(text);
     }
-    private MissionNotice DismissNotice()
+    private MissionNotice DismissNotice(bool accepted = true)
     {
         var notice = State.Notices[0];
+        NoticeAnswered?.Invoke(notice, accepted);
         State.Notices.RemoveAt(0);
         State.NoticeRemaining = 3;
         return notice;
@@ -799,7 +812,7 @@ public sealed partial class Simulation
             !Enum.IsDefined(next.NoticeMode) || next.Notices == null || next.Notices.Count > 500 || next.Notices.Any(n => n == null || n.Text == null || !Enum.IsDefined(n.Action)) || !double.IsFinite(next.NoticeRemaining) ||
             !Enum.IsDefined(next.NavigationMode) || next.NavigationPath == null || next.NavigationPath.Count > 30000 || next.NavigationPath.Any(p => !InLoadedMap(p)) ||
             next.NavigationTarget is WorldPoint destination && !InLoadedMap(destination) || next.Career == null || next.Career.CompletedMissions == null || next.Career.Medals == null || next.Career.Medals.Length != 4 ||
-            next.PendingMedal is < -1 or > 3 || next.Career.News == null || next.Career.News.Count > 100 || next.Career.News.Any(n => n is < 0 or > 14) || next.Career.Stage is < 0 or > 14 || next.Career.Rank is < 0 or > 3 || (next.Career.Medals.Any(n => n < 0) || next.Career.Medals.Any(n => n > 3) && !next.Career.MedalLimitUnlocked && !next.Career.Medals.All(n => n >= 3)) ||
+            next.PendingNews is < 0 or > 4 || next.PendingPromotion is < 0 or > 3 || next.PendingPromotion > next.Career.Rank || next.PendingMedal is < -1 or > 3 || next.Career.News == null || next.Career.News.Count > 100 || next.Career.News.Any(n => n is < 0 or > 14) || next.Career.Stage is < 0 or > 14 || next.Career.Rank is < 0 or > 3 || (next.Career.Medals.Any(n => n < 0) || next.Career.Medals.Any(n => n > 3) && !next.Career.MedalLimitUnlocked && !next.Career.Medals.All(n => n >= 3)) ||
             next.Events == null || next.Events.Count > 2000 || next.Events.Any(e => !ValidEvent(e)) || next.Events.Select(e => e.Id).Distinct().Count() != next.Events.Count ||
             next.EnemyLastContact is WorldPoint last && !FiniteCoordinate(last) ||
             next.ReferenceCenter is WorldPoint reference && !InLoadedMap(reference) ||

@@ -7,7 +7,7 @@ namespace Torpedo.Desktop;
 internal sealed class TubePanel(Simulation game, OriginalArt art) : Control
 {
     private readonly bool[] compact = new bool[2];
-    public void LayoutOverlay(int canvasWidth, double interfacePixelScale)
+    public void LayoutOverlay(int canvasWidth, double interfacePixelScale, bool nativeRows = false)
     {
         double scale = Math.Max(1, Math.Round(interfacePixelScale));
         int available = Math.Max(1, canvasWidth - Left - (int)(8 * scale));
@@ -22,6 +22,7 @@ internal sealed class TubePanel(Simulation game, OriginalArt art) : Control
             int needed = compact[row] ? (int)((sprite.Width + 8) * scale) + TextRenderer.MeasureText($"{loaded}/{capacity}", Font).Width : full;
             width = Math.Max(width, needed); rowHeight = Math.Max(rowHeight, (int)((sprite.Height + 4) * scale));
         }
+        if (nativeRows) rowHeight = game.Content.Sprites[231].Height + 3;
         Size = new(Math.Min(available, width), rowHeight * 2);
     }
     public void DrawOverlay(Graphics graphics, double interfacePixelScale)

@@ -3,7 +3,7 @@ using Torpedo.Core;
 
 namespace Torpedo.Desktop;
 
-internal sealed class MainForm : Form
+internal sealed partial class MainForm : Form
 {
     private readonly LegacyContent content;
     private readonly string? customMissionPath;
@@ -107,6 +107,7 @@ internal sealed class MainForm : Form
         var area = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080);
         ClientSize = new(Math.Min((int)(1440 * dpi), area.Width - 50), Math.Min((int)(900 * dpi), area.Height - 100));
         MinimumSize = new(800, 600);
+        WindowState = FormWindowState.Maximized;
         Icon = GameIcon.Value;
         events.Dock = DockStyle.None;
         Controls.AddRange([toolbar, dashboard, sea, instruments, information, events, notice]);
@@ -148,6 +149,12 @@ internal sealed class MainForm : Form
         AddToolbar(preventSurface, 130);
         autoFast.Checked = game.State.AutoFastForward; autoFast.CheckedChanged += (_, _) => game.State.AutoFastForward = autoFast.Checked;
         AddToolbar(autoFast, 100);
+        if (!editorPreview)
+        {
+            recording.Checked = game.RecordingEnabled;
+            recording.CheckedChanged += (_, _) => ToggleRecording();
+            AddToolbar(recording, 175);
+        }
         hudOverlay.Checked = game.State.ShowHudOverlay;
         hudOverlay.CheckedChanged += (_, _) => { if (ready && game.State.ShowHudOverlay != hudOverlay.Checked) Send(CommandKind.HudOverlay); };
         AddToolbar(hudOverlay, 110);
@@ -182,7 +189,18 @@ internal sealed class MainForm : Form
         AddCommand("补满鱼雷", () => Send(CommandKind.Reload));
         AddCommand("作弊：任务成功", () => Send(CommandKind.Complete));
         AddCommand("作弊：任务失败", () => Send(CommandKind.Fail));
-        AddCommand("进入下一任务", () => { if (game.Execute(new(CommandKind.NextMission))) SyncVoyage(); });
+        AddCommand("进入下一任务", () =>
+        {
+            if (!game.State.Completed) return;
+            if (game.State.PendingNews > 0) { ShowCareer(); return; }
+            timer.Stop();
+            try
+            {
+                if (TransitionDialogs.Award(this, game, art, id => music.Play(content.AssetPath(content.Resources[id].File), false, game.State.MusicVolume))
+                    && game.Execute(new(CommandKind.NextMission))) SyncVoyage();
+            }
+            finally { previous = watch.Elapsed.TotalSeconds; UpdateMusic(); timer.Start(); }
+        });
         AddCommand("结算 / 军旅档案", ShowCareer);
         tips.SetToolTip(god, "原版按键序列：226666668；鼠标可直接切换。");
         AddPage("航海日志", log); AddPage("任务简报", briefing); AddPage("操作说明", help);
@@ -223,13 +241,14 @@ internal sealed class MainForm : Form
             else if (game.State.ReloadSeconds <= 0 && pressed.Any(IsFireKey))
                 game.RepeatFire();
             game.AdvancePresentation(dt); game.Step(dt);
+            AdvanceSeaCamera(dt);
+            RecordFrame();
             if (game.State.Completed || game.State.Failed && game.State.Notices.Count == 0)
             {
                 // The menu owns the result window. Close and dispose this
                 // battle first, rather than leaving a modal battle behind it.
                 OutcomeRequested = true; timer.Stop(); Close(); return;
             }
-            AdvanceSeaCamera(dt);
             if (!game.State.Paused && !game.NoticePaused)
             {
                 sea.Invalidate();
@@ -246,7 +265,8 @@ internal sealed class MainForm : Form
             }
         };
         ready = true; ApplyScale(); UpdateBriefing(); UpdateStatus(); RefreshLog();
-        Shown += (_, _) => { previous = watch.Elapsed.TotalSeconds; timer.Start(); sea.Focus(); };
+        FormClosed += (_, _) => FinishRecording();
+        Shown += (_, _) => { RecordFrame(true); previous = watch.Elapsed.TotalSeconds; timer.Start(); sea.Focus(); };
     }
 
     private static TextBox TextBox() => new() { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical,
@@ -633,6 +653,8 @@ internal sealed class MainForm : Form
     protected override bool ProcessCmdKey(ref System.Windows.Forms.Message msg, Keys keyData)
     {
         // Arrow keys otherwise become WinForms focus-navigation keys.
+        if (!editorPreview && keyData == (Keys.Control | Keys.R))
+        { if ((msg.LParam.ToInt64() & (1L << 30)) == 0) recording.Checked = !recording.Checked; return true; }
         if (!InputHasFocus() && keyData is Keys.Left or Keys.Right or Keys.Up or Keys.Down)
         { HandleKeyDown(this, new KeyEventArgs(keyData)); return true; }
         return base.ProcessCmdKey(ref msg, keyData);
@@ -711,7 +733,7 @@ internal sealed class MainForm : Form
     }
     protected override void Dispose(bool disposing)
     {
-        if (disposing) { timer.Stop(); timer.Dispose(); tips.Dispose(); music.Dispose(); art.Dispose(); }
+        if (disposing) { FinishRecording(); timer.Stop(); timer.Dispose(); tips.Dispose(); music.Dispose(); art.Dispose(); }
         base.Dispose(disposing); if (disposing) uiFont?.Dispose();
     }
 }

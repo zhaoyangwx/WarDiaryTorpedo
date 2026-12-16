@@ -1,5 +1,7 @@
 {
   "Language": "\u7B80\u4F53\u4E2D\u6587",
+  "RecordingEnabled": false,
+  "ReplayNoticeSeconds": 1,
   "Music": true,
   "Volume": 60,
   "SystemMidi": true,

@@ -4,45 +4,58 @@ namespace Torpedo.Desktop;
 
 internal static class TransitionDialogs
 {
-    public static bool? ShootingMode(IWin32Window owner, OriginalArt art)
-    {
-        using var window = new Form { Icon = GameIcon.Value, Text = "选择射击模式", ClientSize = new(360, 250),
-            AutoScaleMode = AutoScaleMode.Dpi, StartPosition = FormStartPosition.CenterParent,
-            BackColor = Color.FromArgb(17, 35, 41), ForeColor = Color.Wheat,
-            Font = new Font("Microsoft YaHei UI", 11), FormBorderStyle = FormBorderStyle.FixedDialog,
-            MaximizeBox = false, MinimizeBox = false };
-        var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown,
-            WrapContents = false, Padding = new Padding(20) };
-        bool? manual = null;
-        var automatic = new OriginalButton(art) { Text = "自动射击", Size = new(310, 54), Margin = new Padding(4, 6, 4, 6) };
-        var aim = new OriginalButton(art) { Text = "手动射击", Size = new(310, 54), Margin = automatic.Margin };
-        var cancel = new OriginalButton(art) { Text = "返回", Size = new(310, 54), Margin = automatic.Margin, DialogResult = DialogResult.Cancel };
-        automatic.Click += (_, _) => { manual = false; window.DialogResult = DialogResult.OK; };
-        aim.Click += (_, _) => { manual = true; window.DialogResult = DialogResult.OK; };
-        panel.Controls.AddRange([automatic, aim, cancel]); window.Controls.Add(panel); window.CancelButton = cancel;
-        return window.ShowDialog(owner) == DialogResult.OK ? manual : null;
-    }
-
     public static bool Award(IWin32Window owner, Simulation game, OriginalArt art, Action<int>? selectMusic = null)
     {
-        int medal = game.State.PendingMedal;
-        if (medal is < 0 or > 3) return true;
-        using var window = new Form { Icon = GameIcon.Value, Text = "授勋", ClientSize = new(520, 420), AutoScaleMode = AutoScaleMode.Dpi,
-            StartPosition = FormStartPosition.CenterParent, BackColor = Color.FromArgb(17, 35, 41), ControlBox = false };
-        var picture = new Panel { Dock = DockStyle.Fill };
-        picture.Paint += (_, e) =>
-        {
-            OriginalArt.Configure(e.Graphics); int scale = Math.Max(1, window.DeviceDpi / 96);
-            int id = new[] { 851, 853, 854, 855 }[medal]; var sprite = game.Content.Sprites[id];
-            art.Draw(e.Graphics, id, picture.Width / 2 + (sprite.AnchorX - sprite.Width / 2) * scale, 45 * scale + sprite.AnchorY * scale, scale);
-            TextRenderer.DrawText(e.Graphics, game.Content.Chinese[34].Replace("%1", game.Content.Chinese[35 + medal]),
-                window.Font, new Rectangle(20, picture.Height - 100, picture.Width - 40, 90), Color.Wheat, TextFormatFlags.WordBreak | TextFormatFlags.HorizontalCenter);
-        };
-        var confirm = new OriginalButton(art) { Text = "确认", Dock = DockStyle.Bottom, Height = 48, DialogResult = DialogResult.OK };
-        window.Controls.Add(picture); window.Controls.Add(confirm); window.AcceptButton = confirm;
+        if (game.State.PendingPromotion == 0 && game.State.PendingMedal < 0) return true;
+        using var window = AwardWindow(game, art);
         if (game.State.MusicEnabled) selectMusic?.Invoke(25);
         if (window.ShowDialog(owner) != DialogResult.OK) return false;
-        game.State.PendingMedal = -1; return true;
+        game.State.PendingPromotion = 0;
+        game.State.PendingMedal = -1;
+        return true;
+    }
+
+    internal static Form AwardWindow(Simulation game, OriginalArt art)
+    {
+        int rank = game.State.PendingPromotion, medal = game.State.PendingMedal;
+        var text = game.Content.Chinese;
+        var entries = new List<(int Sprite, string Text)>();
+        if (rank > 0)
+            entries.Add((860 + rank, text[32].Replace("%1", text[24 + rank]).Replace("%2", text[32 - rank])));
+        if (medal >= 0)
+            entries.Add((new[] { 851, 853, 854, 855 }[medal], text[34].Replace("%1", text[35 + medal])));
+        var window = new Form { Icon = GameIcon.Value, Text = rank == 0 ? "授勋" : medal < 0 ? "晋升" : "晋升与授勋",
+            AutoScaleMode = AutoScaleMode.None, FormBorderStyle = FormBorderStyle.FixedDialog,
+            StartPosition = FormStartPosition.CenterParent, BackColor = Color.FromArgb(17, 35, 41), ControlBox = false };
+        int Px(int n) => (int)Math.Round(n * window.DeviceDpi / 96d);
+        int width = Px(480), inset = Px(20);
+        const TextFormatFlags flags = TextFormatFlags.WordBreak | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPrefix;
+        int scale = CareerWindow.SpriteScale(window.DeviceDpi);
+        int y = inset;
+        foreach (var entry in entries)
+        {
+            var sprite = game.Content.Sprites[entry.Sprite];
+            int height = TextRenderer.MeasureText(entry.Text, window.Font, new Size(width - 2 * inset, int.MaxValue), flags).Height;
+            var label = new Label { AutoSize = false, Text = entry.Text, ForeColor = Color.Wheat,
+                TextAlign = ContentAlignment.MiddleCenter, UseMnemonic = false, Padding = Padding.Empty };
+            label.SetBounds(inset, y, width - 2 * inset, height + Px(8));
+            window.Controls.Add(label);
+            y = label.Bottom + Px(6);
+            var icon = new Panel();
+            icon.SetBounds(0, y, width, sprite.Height * scale);
+            icon.Paint += (_, e) =>
+            {
+                OriginalArt.Configure(e.Graphics);
+                art.Draw(e.Graphics, entry.Sprite, (icon.Width - sprite.Width * scale) / 2 + sprite.AnchorX * scale,
+                    sprite.AnchorY * scale, scale);
+            };
+            window.Controls.Add(icon);
+            y = icon.Bottom + inset;
+        }
+        var confirm = new OriginalButton(art) { Text = "确认", Dock = DockStyle.Bottom, Height = Px(42), DialogResult = DialogResult.OK };
+        window.ClientSize = new(width, y + confirm.Height);
+        window.Controls.Add(confirm); window.AcceptButton = confirm;
+        return window;
     }
     public static bool Briefing(IWin32Window owner, Simulation game, OriginalArt art)
     {

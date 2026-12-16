@@ -19,6 +19,58 @@ using (var archive = ZipFile.OpenRead(jar))
         Assert(buffer.ToArray().AsSpan().SequenceEqual(File.ReadAllBytes(content.AssetPath(entry.FullName))), "原资源字节不同：" + entry.FullName);
     }
 }
+{
+    var battle = new Simulation(content);
+    battle.StartRegion(LegacyMap.CreateBlank(64,64), "录像独立测试", true);
+    battle.State.Events.Clear(); battle.State.Notices.Clear();
+    battle.State.NoticeMode = NoticeMode.OriginalPause;
+    var home = battle.Player.Position;
+    var view = new RecordedView(home, 1, 28);
+    string path;
+    using (var writer = new BattleRecorder(battle,Path.Combine(root,"work","checks"),Path.Combine(root,"pc-port","content","audio"),
+        new("test","录像测试",battle.PlayerName,content.Language,DateTime.Now),view))
+    {
+        path = writer.PathName;
+        battle.State.Paused = true; battle.Step(.2);
+        Assert(battle.LastStepSeconds == 0, "游戏暂停不应录入");
+        battle.State.Paused = false;
+        battle.PresentNotice("返航测试",NoticeAction.ReturnToBase); writer.Capture(.5,view);
+        battle.Step(.2); Assert(battle.LastStepSeconds == 0,"弹窗时间不应录入");
+        battle.Execute(new(CommandKind.ConfirmNotice,0)); battle.State.Notices.Clear();
+        battle.Player.Position = new(150.125,100.25);
+        battle.State.Vessels.Add(new Vessel { Id=8, Type=8, Position=new(360,600), Health=10 });
+        battle.State.TerrainEdits.Add(new(2,2,0xaa));
+        writer.Capture(1,view);
+        battle.State.Vessels.RemoveAt(1);
+        writer.Capture(1,view);
+        battle.State.GodMode = true;
+        writer.Capture(.25,view);
+    }
+    try
+    {
+        using (var file = new BattleReplay(path))
+        {
+            var clock = new ReplayClock(file);
+            clock.Advance(.8);
+            Assert(file.Position == .5 && clock.Popup is { Choice:true, Accepted:false }, "回放确认选项及时间冻结");
+            clock.Advance(.8);
+            Assert(Math.Abs(file.Position-.6)<.0001 && clock.Popup == null,"关闭横幅后继续回放");
+            file.Seek(file.Duration);
+            Assert(file.Duration==2.75 && file.Game.State.GodMode && file.Game.State.Vessels.Count==1 && file.Game.Map.WrapX, "跨录像关键帧");
+            file.Seek(1.5);
+            Assert(file.Game.State.Vessels.Count==2 && file.Game.Map.DepthAt(48,48)==2 &&
+                file.Game.Player.Position==new WorldPoint(150.125,100.25),"录像单位和地形恢复");
+            file.Seek(0);
+            Assert(file.Game.Map.DepthAt(48,48)==0 && file.Game.Player.Position==home && !file.Game.State.GodMode,"倒退恢复初始状态");
+            Assert(File.Exists(Path.Combine(file.Audio,"WindowsGM.sf2")) && File.Exists(Path.Combine(file.Audio,"TimGM6mb.sf2")) &&
+                file.Game.Content.DirectoryPath != content.DirectoryPath,"素材独立性");
+        }
+        using (var damaged = File.OpenWrite(path)) damaged.SetLength(damaged.Length-7);
+        using var recovered = new BattleReplay(path);
+        Assert(recovered.Recovered && recovered.Duration==2.75,"不完整尾部恢复");
+    }
+    finally { File.Delete(path); }
+}
 Assert(content.Sprites.Count == 907, "精灵数量");
 Assert(content.Chinese.Length == 194 && content.Chinese[8] == "鱼雷战纪", "简体中文解析");
 Assert(content.Map.Columns == 50 && content.Map.Rows == 100, "原版地图尺寸");
@@ -285,6 +337,43 @@ Assert(cheat?.Kind == CommandKind.Complete && cheat.Value.Value == 2, "原版跳
 Console.WriteLine("PASS: 相机投影、锚点缩放、大屏视野、16 关初始化、深度、暂停、发射间隔、鱼雷击沉与作弊序列。");
 
 string scratch = Path.Combine(root, "work", "checks"); Directory.CreateDirectory(scratch);
+{
+    var career = new Simulation(content);
+    career.Start(2, false);
+    for (int level = 1; level <= 14; level++)
+    {
+        career.Execute(new(CommandKind.Complete));
+        int issue = level switch { 1 => 1, 8 => 2, 13 => 3, 14 => 4, _ => 0 };
+        Assert(career.State.PendingNews == issue && career.State.Career.CurrentIssue() ==
+            (level < 8 ? 1 : level < 13 ? 2 : level == 13 ? 3 : 4), "快报期次错误");
+        int rank = level switch { 1 => 1, 4 => 2, 10 => 3, _ => 0 };
+        Assert(career.State.PendingPromotion == rank, $"晋升时机错误 {level}");
+        if (rank != 0)
+        {
+            string path = Path.Combine(scratch, "promotion.json");
+            career.Save(path);
+            career = new Simulation(content);
+            career.Load(path);
+            Assert(career.State.PendingPromotion == rank && career.State.Career.Rank == rank, "读档丢失晋升");
+            career.State.PendingPromotion = 0;
+        }
+        Assert(career.State.PendingNews == issue, "结算读档丢失快报");
+        career.State.PendingNews = 0;
+        if (level == 14) break;
+        Assert(career.Execute(new(CommandKind.NextMission)) && career.State.PendingPromotion == 0 &&
+            career.Player.Type == (level >= 10 ? 2 : level >= 4 ? 1 : 0), "推进后船型错误");
+    }
+    career.Start(5, false);
+    career.Execute(new(CommandKind.Complete));
+    Assert(career.State.PendingPromotion == 0 && career.State.PendingNews == 0 && career.State.Career.CurrentIssue() == 4, "重打重复晋升或快报");
+    career.State.Career = new();
+    career.Start(5, false);
+    career.State.BoatId = "custom-test";
+    career.Execute(new(CommandKind.Complete));
+    Assert(career.State.PendingPromotion == 2 && career.Execute(new(CommandKind.NextMission)) &&
+        career.State.BoatId == "custom-test", "晋升替换自定义艇");
+    Console.WriteLine("PASS: 战役晋升、存档恢复、授艇与重打。");
+}
 string save = Path.Combine(scratch, "roundtrip.json"); simulation.Save(save);
 var clone = new Simulation(content); clone.Load(save);
 Assert(clone.State.Seconds == simulation.State.Seconds && clone.Player.Position == simulation.Player.Position && clone.State.ShipsSunk == 1, "存档状态丢失");

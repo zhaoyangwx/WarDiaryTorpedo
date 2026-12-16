@@ -41,6 +41,7 @@ internal sealed partial class MissionEditor : Form
         AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Microsoft YaHei UI", 11);
         ClientSize = new(1680, 1040); StartPosition = FormStartPosition.CenterParent; KeyPreview = true;
+        WindowState = FormWindowState.Maximized;
         BackColor = Color.FromArgb(17, 33, 39); ForeColor = Color.Wheat;
         var tools = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
             WrapContents = true, Padding = new Padding(6) };

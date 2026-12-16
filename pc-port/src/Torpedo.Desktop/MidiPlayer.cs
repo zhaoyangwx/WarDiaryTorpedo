@@ -13,6 +13,9 @@ internal sealed class MidiPlayer : IDisposable
     private static Engine? engine;
     public static bool UseWindowsSoundFont { get; set; } = true;
     private bool disposed;
+    private Engine? replayEngine;
+    public bool? RecordedFont { get; set; }
+    public void OpenReplay(LegacyContent content, string soundFont) => replayEngine = new Engine(content, soundFont);
     public static void Initialize(LegacyContent content, string soundFont)
     {
         if (engine != null) throw new InvalidOperationException("Audio already initialized.");
@@ -20,9 +23,9 @@ internal sealed class MidiPlayer : IDisposable
     }
     public static void Shutdown() { var current = engine; engine = null; current?.Dispose(); }
     public bool Play(string path, bool loop = false, int volume = 60)
-        => !disposed && engine?.Request(this, path, loop, volume) == true;
-    public void Stop() => engine?.Stop(this);
-    public void Dispose() { if (disposed) return; disposed = true; Stop(); }
+        => !disposed && (replayEngine ?? engine)?.Request(this, path, loop, volume) == true;
+    public void Stop() => (replayEngine ?? engine)?.Stop(this);
+    public void Dispose() { if (disposed) return; disposed = true; Stop(); replayEngine?.Dispose(); }
 
     private sealed class Engine : ISampleProvider, IDisposable
     {
@@ -71,7 +74,7 @@ internal sealed class MidiPlayer : IDisposable
             lock (gate)
             {
                 if (closed) return false;
-                var next = new Command(owner, path, file, loop, Math.Clamp(volume, 0, 100), UseWindowsSoundFont);
+                var next = new Command(owner, path, file, loop, Math.Clamp(volume, 0, 100), owner.RecordedFont ?? UseWindowsSoundFont);
                 if (requested == next) return true;
                 requested = next; version++; return true;
             }

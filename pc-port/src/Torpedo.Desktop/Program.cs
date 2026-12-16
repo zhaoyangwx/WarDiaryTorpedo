@@ -14,6 +14,13 @@ internal static class Program
         string root = FindRoot(args);
         try
         {
+            if (args.Length == 1 && args[0].EndsWith(".wdtrec", StringComparison.OrdinalIgnoreCase))
+            {
+                using var replay = new BattleReplay(args[0]);
+                using var player = new ReplayWindow(replay, 1);
+                Application.Run(player);
+                return 0;
+            }
             string target = Path.Combine(root, "pc-port", "content", "original");
             LegacyContent.Import(Path.Combine(root, "prototype", "鱼雷战纪.jar"), target);
             var content = new LegacyContent(target);
@@ -31,7 +38,17 @@ internal static class Program
             }
             if (args.Contains("--smoke"))
             {
+                ReplayWindow.Smoke(content, root, args.Contains("--video-smoke"));
+                if (args.Contains("--video-smoke")) return 0;
                 using var form = new MainForm(content, root);
+                static void PrepareWindowCapture(Form window)
+                {
+                    if (window.WindowState != FormWindowState.Maximized)
+                        throw new InvalidOperationException(window.GetType().Name + " 未默认最大化");
+                    // The existing layout snapshots exercise explicit client sizes.
+                    window.WindowState = FormWindowState.Normal;
+                }
+                PrepareWindowCapture(form);
                 // WinForms omits invisible child windows in DrawToBitmap. Create
                 // a real offscreen window so smoke captures exercise their paint.
                 form.StartPosition = FormStartPosition.Manual;
@@ -162,6 +179,7 @@ internal static class Program
                     StartPosition = FormStartPosition.CenterScreen, ClientSize = new(1440, 900), Opacity = 0,
                     ShowInTaskbar = false,
                 };
+                PrepareWindowCapture(missionEditor);
                 missionEditor.Show();
                 Application.DoEvents();
                 missionEditor.SmokeClipboard(Path.Combine(root, "pc-port", "outputs", "smoke", "mission-editor-clipboard.png"));
@@ -169,6 +187,7 @@ internal static class Program
                 using (var gpuEditor = new MissionEditor(content, root, RenderEngine.Direct2D)
                     { ClientSize = new(1440, 900), Opacity = 0, ShowInTaskbar = false })
                 {
+                    PrepareWindowCapture(gpuEditor);
                     gpuEditor.Show();
                     Application.DoEvents();
                     gpuEditor.SmokeClipboard(null);
@@ -180,6 +199,7 @@ internal static class Program
                     {
                         StartPosition = FormStartPosition.CenterScreen, Opacity = 0, ShowInTaskbar = false,
                     };
+                    PrepareWindowCapture(mapEditor);
                     mapEditor.Show();
                     Application.DoEvents();
                     mapEditor.SmokeEdit(Path.Combine(root, "pc-port", "outputs", "smoke",

@@ -12,6 +12,8 @@
   "CustomFleetWaves": null,
   "Version": 4,
   "InBattle": false,
+  "PendingNews": 0,
+  "PendingPromotion": 0,
   "PendingMedal": -1,
   "Submarine": {
     "MaximumSpeed": 15,
