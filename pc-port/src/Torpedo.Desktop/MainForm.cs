@@ -137,6 +137,7 @@ internal sealed partial class MainForm : Form
         AddToolbar(missionBox, 180); AddToolbar(modeBox, 108);
         AddToolbar(boatBox, 130);
         AddToolbar(Button("海图 F1", ShowMap), 80);
+        AddToolbar(Button("原版视图 F4", ToggleOriginalView), 116);
         AddToolbar(Button("数据编辑", ShowEditor), 90);
         navigationBox.Items.AddRange(["原版操控", "目标操控"]); navigationBox.SelectedIndex = (int)game.State.NavigationMode;
         navigationBox.SelectedIndexChanged += (_, _) => { if (ready) Send(CommandKind.NavigationMode, navigationBox.SelectedIndex); };
@@ -204,7 +205,7 @@ internal sealed partial class MainForm : Form
         AddCommand("结算 / 军旅档案", ShowCareer);
         tips.SetToolTip(god, "原版按键序列：226666668；鼠标可直接切换。");
         AddPage("航海日志", log); AddPage("任务简报", briefing); AddPage("操作说明", help);
-        help.Text = "航行：2/8 或 W/S 调速；4/6 或 A/D 持续转向。\r\n深度：1/7 或 Q/E 上浮、下潜。\r\n攻击：按住 5/空格/回车连续发射；手动模式下 9 / 右键开关瞄准器，鼠标跟随瞄准、左键发射。\r\n非瞄准状态：原版操控左键指定航向；目标操控左键选择目的地，自动转向和调速，到达停车。键盘操舵可接管。\r\n中键拖动视野；滚轮缩放世界；Ctrl+滚轮缩放界面；Home 恢复跟随。\r\nP 暂停；F5 保存；F9 读取；F1 独立海图；Esc 返回场景或取消返航。\r\n任务横幅可切换暂停确认或三秒消失。返航可用按钮或 Enter 确认。\r\n数据编辑器可修改管数、速度、转向、耐久、鱼雷速度和射程并保存。\r\n禁止自动上浮：默认关闭，开启后在需要被迫上浮的位置停止。\r\n\r\n原版作弊序列：\r\n226666668：无敌\r\n344488833NN：任务成功及跳关\r\n23338：任务失败\r\n2288777744：地形破坏\r\n\r\n完整迁移差异见 outputs/原版功能核对.md。";
+        help.Text = "航行：2/8 或 W/S 调速；4/6 或 A/D 持续转向。\r\n深度：1/7 或 Q/E 上浮、下潜。\r\n攻击：按住 5/空格/回车连续发射；手动模式下 9 / 右键开关瞄准器，鼠标跟随瞄准、左键发射。\r\n非瞄准状态：原版操控左键指定航向；目标操控左键选择目的地，自动转向和调速，到达停车。键盘操舵可接管。\r\n中键拖动视野；滚轮缩放世界；Ctrl+滚轮缩放界面；Home 恢复跟随。\r\nP 暂停；F5 保存；F9 读取；F1 独立海图；F4 切换原版视图；Esc 返回场景或取消返航。\r\n任务横幅可切换暂停确认或三秒消失。返航可用按钮或 Enter 确认。\r\n数据编辑器可修改管数、速度、转向、耐久、鱼雷速度和射程并保存。\r\n禁止自动上浮：默认关闭，开启后在需要被迫上浮的位置停止。\r\n\r\n原版作弊序列：\r\n226666668：无敌\r\n344488833NN：任务成功及跳关\r\n23338：任务失败\r\n2288777744：地形破坏\r\n\r\n完整迁移差异见 outputs/原版功能核对.md。";
         void OnSeaChanged()
         {
             int idx = SeaCamera.IsFit ? 0 : 1 + Camera.ScaleSteps.TakeWhile(level => level < SeaCamera.Zoom).Count();
@@ -241,7 +242,12 @@ internal sealed partial class MainForm : Form
             else if (game.State.ReloadSeconds <= 0 && pressed.Any(IsFireKey))
                 game.RepeatFire();
             game.AdvancePresentation(dt); game.Step(dt);
-            AdvanceSeaCamera(dt);
+            if (originalView == null) AdvanceSeaCamera(dt);
+            else
+            {
+                originalView.Advance(dt);
+                UpdateOriginalCaption();
+            }
             RecordFrame();
             if (game.State.Completed || game.State.Failed && game.State.Notices.Count == 0)
             {
@@ -312,6 +318,18 @@ internal sealed partial class MainForm : Form
     {
         if (!ready || ClientSize.Width < 1 || ClientSize.Height < 1) return;
         int width = ClientSize.Width, height = ClientSize.Height, gap = Px(6);
+        if (originalView != null)
+        {
+            int buttonHeightPx = Px(32);
+            int scale = Math.Max(1, Math.Min(width / 176, (height - buttonHeightPx - gap) / 208));
+            int left = (width - 176 * scale) / 2, top = (height - 208 * scale - buttonHeightPx - gap) / 2;
+            originalView.SetBounds(left, top, 176 * scale, 208 * scale);
+            exitOriginal!.SetBounds(left, originalView.Bottom + gap, originalView.Width, buttonHeightPx);
+            int banner = Math.Min(156 * scale, Px(210));
+            notice.SetBounds(left, top + (156 * scale - banner) / 2, originalView.Width, banner);
+            notice.Synchronize();
+            return;
+        }
         if (fullscreen)
         {
             sea.SetBounds(0, 0, width, height);
@@ -605,9 +623,14 @@ internal sealed partial class MainForm : Form
 
     private void HandleKeyDown(object? sender, KeyEventArgs e)
     {
+        if (e.KeyData == Keys.F4)
+        {
+            if (pressed.Add(Keys.F4)) ToggleOriginalView();
+            e.SuppressKeyPress = true; return;
+        }
         if (e.KeyCode == Keys.F11)
         {
-            if (pressed.Add(e.KeyCode)) ToggleFullscreen();
+            if (pressed.Add(e.KeyCode)) { if (originalView != null) ToggleOriginalView(); ToggleFullscreen(); }
             e.SuppressKeyPress = true; return;
         }
         if (e.KeyCode is Keys.F1 or Keys.F2 or Keys.F3)
@@ -625,7 +648,8 @@ internal sealed partial class MainForm : Form
         }
         if (e.KeyCode == Keys.Escape)
         {
-            if (fullscreen) ToggleFullscreen();
+            if (originalView != null) ToggleOriginalView();
+            else if (fullscreen) ToggleFullscreen();
             sea.Focus(); pressed.Clear(); e.SuppressKeyPress = true; return;
         }
         if (InputHasFocus()) return;
@@ -645,7 +669,7 @@ internal sealed partial class MainForm : Form
             Keys.P => CommandKind.Pause, _ => null
         };
         if (kind != null) Send(kind.Value, e.KeyCode is Keys.D8 or Keys.NumPad8 or Keys.S or Keys.Down ? -1 : 1);
-        if (e.KeyCode == Keys.Home) RecenterSea();
+        if (e.KeyCode == Keys.Home && originalView == null) RecenterSea();
         if (e.KeyCode == Keys.F5) Guard(() => game.Save(savePath));
         if (e.KeyCode == Keys.F9) Guard(LoadGame);
         e.SuppressKeyPress = true;
@@ -676,6 +700,17 @@ internal sealed partial class MainForm : Form
             bitmap.Save(Path.Combine(directory, item.Item1 + ".png"));
             records.Add(new { Name = item.Item1, ClientWidth = ClientSize.Width, ClientHeight = ClientSize.Height, DeviceDpi, InterfaceScale = interfaceScale, Compact = compact, Scene = sea.Bounds, Dashboard = dashboard.Bounds });
         }
+        var priorCenter = SeaCamera.Center;
+        double priorZoom = SeaCamera.Zoom;
+        ToggleOriginalView();
+        using (var original = new Bitmap(originalView!.Width, originalView.Height))
+        {
+            originalView.DrawToBitmap(original, new Rectangle(Point.Empty, original.Size));
+            original.Save(Path.Combine(directory, "battle-original.png"));
+        }
+        ToggleOriginalView();
+        if (SeaCamera.Center != priorCenter || SeaCamera.Zoom != priorZoom)
+            throw new InvalidOperationException("原版视图改变了普通镜头");
         // All 907 source rectangles are validated by OriginalArt's constructor.
         using var atlas = new Bitmap(1100, 1500); using (var g = Graphics.FromImage(atlas))
         {

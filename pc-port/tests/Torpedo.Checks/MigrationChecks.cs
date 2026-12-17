@@ -156,6 +156,22 @@ internal static class MigrationChecks
         Check(!game.Encounter, "缩小视野改变遇敌范围");
         enemy.Position = new(water.X + 60, water.Y);
         Check(game.Encounter && !game.AutomaticFastForward, "原版范围内遇敌没有退出自动快进");
+        var photos = new Simulation(content);
+        photos.Start(3, false);
+        foreach (var dock in new[] { new WorldPoint(852, 144), new WorldPoint(1104, 1068) })
+        {
+            var ship = photos.State.Vessels.First(v => v.Anchored && v.Position == dock);
+            photos.Player.Position = new(dock.X - 60, dock.Y);
+            var expected = new WorldPoint(dock.X - 30, dock.Y);
+            Check(camera.FollowTarget(photos) == expected, "拍摄任务应向最近的停泊船偏移");
+            foreach (var ev in photos.State.Events) ev.Enabled = false;
+            Check(camera.FollowTarget(photos) == expected, "拍摄事件关闭不应改变取景");
+            ship.Active = false;
+            Check(camera.FollowTarget(photos) != expected, "停泊船消失后不应继续锁定原泊位");
+        }
+        enemy.Position = new(water.X + 88, water.Y);
+        Check(camera.FollowTarget(game) == water, "放大视野不能扩大原版取景阈值");
+        enemy.Position = new(water.X + 60, water.Y);
         var midpoint = camera.FollowTarget(game);
         Check(midpoint.X > game.Player.Position.X, "遇敌时没有调整取景中心");
 

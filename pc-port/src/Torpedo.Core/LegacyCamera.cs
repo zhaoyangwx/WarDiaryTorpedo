@@ -16,26 +16,32 @@ public sealed partial class Simulation
         double x = Math.Min(88, Map.Width / 2d), y = Math.Min(104, Map.Height / 2d);
         return new(Map.WrapX ? Map.NormalizeX(point.X) : Math.Clamp(point.X, x, Map.Width - x), Math.Clamp(point.Y, y, Map.Height - y));
     }
-    private void UpdateOriginalCamera(double dt)
+    // a.N() selects the closest ship before a.z() tests its projected midpoint.
+    // The port photograph events only advance the objective, even at an empty dock.
+    internal WorldPoint OriginalFollowTarget()
     {
-        // a.z()/a.void_b: the original reference viewport has its own smoothed
-        // center. Free PC camera movement never feeds back into this state.
-        var player = Player.Position; var target = player;
-        Vessel? nearest = null;
-        double nearestSq = double.PositiveInfinity;
+        var player = Player.Position;
+        int px = (int)player.X, py = (int)player.Y;
+        int dx = 0, dy = 0;
+        double best = double.PositiveInfinity;
         for (int i = 1; i < State.Vessels.Count; i++)
         {
             var v = State.Vessels[i];
             if (!v.Active || v.Friendly || v.Health <= 0) continue;
-            double dx = Map.DeltaX(v.Position.X - player.X), dy = v.Position.Y - player.Y;
-            double sq = dx * dx + dy * dy;
-            if (sq < nearestSq) { nearest = v; nearestSq = sq; }
+            int x = (int)Map.DeltaX((int)v.Position.X - px), y = (int)v.Position.Y - py;
+            double distance = (double)x * x + (double)y * y;
+            if (distance >= best) continue;
+            best = distance;
+            dx = x; dy = y;
         }
-        if (nearest != null)
-        {
-            double dx = (Map.DeltaX(nearest.Position.X - player.X)) / 2, dy = (nearest.Position.Y - player.Y) * 3 / 8;
-            if (dx * dx + dy * dy < 1936) target = new(player.X + dx, player.Y + (nearest.Position.Y - player.Y) / 2);
-        }
+        int halfX = dx >> 1, projectedY = (3 * dy) >> 3;
+        if ((double)halfX * halfX + (double)projectedY * projectedY >= 44 * 44) return player;
+        return new(player.X + halfX, player.Y + (dy >> 1));
+    }
+
+    private void UpdateOriginalCamera(double dt)
+    {
+        var target = OriginalFollowTarget();
         var center = OriginalReferenceCenter;
         double x = Map.DeltaX(target.X - center.X), y = (target.Y - center.Y) * .75;
         if (Math.Abs(x) < 2 && Math.Abs(y) < 2) { State.ReferenceCenter = ClampOriginalCenter(target); return; }

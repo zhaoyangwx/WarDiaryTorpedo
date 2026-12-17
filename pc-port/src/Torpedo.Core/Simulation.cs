@@ -963,16 +963,13 @@ public sealed partial class Camera
     }
     public WorldPoint FollowTarget(Simulation game)
     {
+        var target = game.OriginalFollowTarget();
         var player = game.Player.Position;
-        var enemy = game.State.Vessels.Skip(1).Where(v => v.Health > 0 && !v.Friendly && game.InOriginalEncounterRange(v))
-            .OrderBy(v => game.Map.Distance(v.Position, player)).FirstOrDefault();
-        if (enemy == null) return player;
-        double x = game.Map.DeltaX(enemy.Position.X - player.X) / 2, y = (enemy.Position.Y - player.Y) / 2;
-        // a.z(): choose the player/nearest-enemy midpoint only when its
-        // projected offset fits the 44px camera budget. Adapt that budget to
-        // the PC viewport rather than hard-coding the original 176px window.
-        double budget = Math.Max(0, Math.Min(Width, Height) / Zoom / 4);
-        return x * x + y * y * .75 * .75 < budget * budget ? new(player.X + x, player.Y + y) : player;
+        // A very small, magnified PC viewport must still keep the player in frame.
+        if (Width > 0 && Height > 0 &&
+            (Math.Abs(target.X - player.X) * Zoom >= Width / 2 ||
+             Math.Abs(target.Y - player.Y) * Zoom * .75 >= Height / 2)) return player;
+        return target;
     }
     public void UpdateFollow(Simulation game, double seconds, bool snap = false)
     {

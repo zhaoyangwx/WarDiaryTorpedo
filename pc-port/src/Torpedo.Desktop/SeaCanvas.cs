@@ -247,7 +247,7 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
             fpsWatch.Restart();
         }
         int px = Math.Max(8, (int)Math.Round(12 * DeviceDpi / 96f));
-        if (state.ShowHudOverlay)
+        if (state.ShowHudOverlay && (!NativeContactMarkers || ReplayMode))
         {
             if (hudFont != Font || hudDpi != DeviceDpi)
             {
@@ -270,11 +270,6 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
             string tipText = ReplayMode ? "拖动平移 · 滚轮缩放 · 单击跟随船只 · Home 回艇" : controls + " · 中键拖动 · Home 回艇";
             DrawHudBanner(g, ref hudTipBitmap, ref hudTipText, ref hudTipSize, tipText, tip, Font,
                 Color.WhiteSmoke, hudBgBrush, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-        }
-        if (state.EncounterFlashSeconds > 0 && (int)(state.Seconds * 1000 / 256) % 2 == 1)
-        {
-            g.DrawRectangle(GetPen(Color.Red, Math.Max(1, DeviceDpi / 96f)), 1, 1, Math.Max(1, Width - 3), Math.Max(1, Height - 3));
-            TextRenderer.DrawText(g, "遇敌", Font, new Point(Math.Max(px, Width - px - Font.Height * 3), px), Color.OrangeRed);
         }
         TubeOverlay?.DrawOverlay(g, InterfacePixelScale);
         DrawOffscreenMarkers(g);
@@ -355,6 +350,11 @@ internal sealed partial class SeaCanvas : SeaCanvasBase
             if (right < left || bottom < top) continue;
             art.Draw(g, id, Math.Clamp(point.X, left, right), Math.Clamp(point.Y, top, bottom), scale);
         }
+    }
+    internal void NativePointer(MouseEventArgs e, bool down)
+    {
+        if (down) OnMouseDown(e);
+        else OnMouseMove(e);
     }
     protected override void OnMouseDown(MouseEventArgs e)
     {

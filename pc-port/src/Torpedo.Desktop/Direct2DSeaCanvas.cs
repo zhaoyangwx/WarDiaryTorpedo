@@ -1076,11 +1076,6 @@ internal sealed class Direct2DSeaCanvas : SeaCanvasBase
             DrawText(renderTarget, controls + " · 中键拖动 · Home 回艇", textFormat, new D2D1_RECT_F(tipRect.Left + 4, tipRect.Top + 4, tipRect.Right, tipRect.Bottom), Brush(Color.WhiteSmoke));
         }
 
-        if (state.EncounterFlashSeconds > 0 && (int)(state.Seconds * 1000 / 256) % 2 == 1)
-        {
-            DrawRectangle(renderTarget, new D2D1_RECT_F(1, 1, Math.Max(2, Width - 2), Math.Max(2, Height - 2)), Brush(Color.Red), Math.Max(1f, DeviceDpi / 96f));
-            DrawText(renderTarget, "遇敌", textFormat, new D2D1_RECT_F(Math.Max(px, Width - px - Font.Height * 3), px, Width - px, px + Font.Height + 4), Brush(Color.OrangeRed));
-        }
     }
 
     private void RenderTubeOverlay()

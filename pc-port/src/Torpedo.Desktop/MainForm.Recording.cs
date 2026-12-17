@@ -6,9 +6,10 @@ internal sealed partial class MainForm
 {
     private BattleRecorder? recorder;
     private readonly CheckBox recording = new() { Text = "启用录制 Ctrl+R", ForeColor = Ink };
-    private RecordedView CurrentView() => new(SeaCamera.Center, SeaCamera.IsFit ? 0 : SeaCamera.Zoom,
+    private RecordedView CurrentView() => new(originalView?.Canvas.Camera.Center ?? SeaCamera.Center,
+        originalView != null ? 1 : SeaCamera.IsFit ? 0 : SeaCamera.Zoom,
         !game.State.MusicEnabled ? 0 : game.State.Failed ? 30 : game.State.Completed ? 26 : game.Encounter ? 29 : 28,
-        (gdiSea?.navigationRipples ?? d2dSea!.navigationRipples).ToArray());
+        (originalView?.Canvas.navigationRipples ?? gdiSea?.navigationRipples ?? d2dSea!.navigationRipples).ToArray());
     private void ToggleRecording()
     {
         game.RecordingEnabled = recording.Checked;
